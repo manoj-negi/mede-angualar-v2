@@ -1,0 +1,28 @@
+/* Styles for Add Quiz actions and layout */
+
+.actions-row-quiz {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Publish button states: grey when disabled, green when enabled */
+.actions-row-quiz .btn-publish[disabled] {
+  background-color: #6c757d !important; /* bootstrap secondary grey */
+  border-color: #6c757d !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+
+.actions-row-quiz .btn-publish:not([disabled]) {
+  background-color: #28a745 !important; /* green */
+  border-color: #28a745 !important;
+  color: #ffffff !important;
+}
+
+.actions-row-quiz .btn-publish:not([disabled]):hover {
+  background-color: #218838 !important;
+}
+
+.me-2 { margin-right: 8px; }

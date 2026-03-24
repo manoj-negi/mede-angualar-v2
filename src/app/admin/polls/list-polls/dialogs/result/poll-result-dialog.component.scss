@@ -1,0 +1,29 @@
+.dialog-header {
+    display: flex;
+    justify-content: space-between; // Pushes title and button to opposite ends
+    align-items: center;           // Vertically aligns them in the middle
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); // Optional: adds a separator line
+    padding-bottom: 8px;
+  }
+  
+  // Remove default margins from the title that can interfere with alignment
+  h2[mat-dialog-title] {
+    margin: 0;
+  }
+  
+  .dialog-content {
+    padding-top: 16px;
+    min-width: 300px;
+  }
+  
+  .total-votes {
+    font-weight: bold;
+    font-size: 1.1em;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .option-result {
+    line-height: 1.7;
+    font-size: 1em;
+  }

@@ -1,0 +1,240 @@
+<section class="content">
+  <div class="content-block">
+    <div class="block-header">
+      <app-breadcrumb
+        [title]="'QUIZ_FORM.ADD.PAGE_TITLE'"
+        [items]="['MENUITEMS.QUIZ.TEXT']"
+        [active_item]="'QUIZ_FORM.ADD.PAGE_TITLE'"
+        [itemLinks]="['/admin/quiz/list']"
+        [activeItemLink]="'/admin/quiz/add-quiz'">
+      </app-breadcrumb>
+    </div>
+
+    <div class="row clearfix">
+      <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+        <div class="row">
+          <div class="col-xl-9 col-lg-8 col-md-12 col-sm-12">
+            <div class="card">
+          <div class="header">
+            <h2>{{ 'QUIZ_FORM.ADD.PAGE_TITLE' | translate }}</h2>
+          </div>
+          <div class="body">
+            <form class="m-4" [formGroup]="quizForm" (ngSubmit)="onSubmit()">
+
+              <!-- Question -->
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'QUIZ_FORM.FIELDS.QUESTION' | translate }}</mat-label>
+                    <input matInput formControlName="question" maxlength="150" required />
+                    <mat-error *ngIf="quizForm.get('question')?.hasError('required')">
+                      {{ 'QUIZ_FORM.MESSAGES.QUESTION_REQUIRED' | translate }}
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <!-- Knowledge Area & Category -->
+              <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'QUIZ_FORM.FIELDS.KNOWLEDGE_AREA' | translate }}</mat-label>
+                    <mat-select formControlName="knowledgeArea" (selectionChange)="onKnowledgeAreaChange()" required>
+                      <mat-option *ngFor="let area of knowledgeAreas" [value]="area.knowledge_area_id">
+                        {{ area.knowledge_area_name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'QUIZ_FORM.FIELDS.CATEGORY' | translate }}</mat-label>
+                    <mat-select formControlName="category" required [disabled]="categories.length === 0">
+                      <mat-option *ngFor="let cat of categories" [value]="cat.quiz_category_id">
+                        {{ cat.quiz_category_name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <!-- Question Type -->
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-3">
+                  <label class="fw-bold">{{ 'QUIZ_FORM.FIELDS.QUESTION_TYPE' | translate }}</label>
+                  <mat-radio-group formControlName="question_type" class="d-block mt-2">
+                    <mat-radio-button [value]="1" class="me-3">{{ 'QUIZ_FORM.FIELDS.TYPE_TEXT' | translate }}</mat-radio-button>
+                    <mat-radio-button [value]="0">{{ 'QUIZ_FORM.FIELDS.TYPE_PICTURE' | translate }}</mat-radio-button>
+                  </mat-radio-group>
+                </div>
+              </div>
+
+              <!-- Answers Count -->
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-3">
+                  <label class="fw-bold">{{ 'QUIZ_FORM.FIELDS.ANSWERS_COUNT' | translate }}</label>
+                  <mat-radio-group formControlName="answersCount" class="d-block mt-2">
+                    <mat-radio-button [value]="2" class="me-3">2</mat-radio-button>
+                    <mat-radio-button [value]="3" class="me-3">3</mat-radio-button>
+                    <mat-radio-button [value]="4">4</mat-radio-button>
+                  </mat-radio-group>
+                </div>
+              </div>
+
+              <!-- Correct & Wrong Answer -->
+              <div class="row">
+                <label class="fw-bold mb-3">{{ 'QUIZ_FORM.FIELDS.ANSWERS_SECTION' | translate }}</label>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'QUIZ_FORM.FIELDS.CORRECT_ANSWER' | translate }}</mat-label>
+                    <input matInput formControlName="correct_answer" maxlength="150" required />
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'QUIZ_FORM.FIELDS.WRONG_ANSWER' | translate }}</mat-label>
+                    <input matInput formControlName="wrong_answer1" maxlength="150" required />
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <!-- Conditionally visible extra wrong answers -->
+              <div class="row" *ngIf="quizForm.get('answersCount')?.value >= 3">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'QUIZ_FORM.FIELDS.WRONG_ANSWER_2' | translate }}</mat-label>
+                    <input matInput formControlName="wrong_answer2" maxlength="150" />
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3" *ngIf="quizForm.get('answersCount')?.value >= 4">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'QUIZ_FORM.FIELDS.WRONG_ANSWER_3' | translate }}</mat-label>
+                    <input matInput formControlName="wrong_answer3" maxlength="150" />
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <!-- Explanation -->
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'QUIZ_FORM.FIELDS.EXPLANATION' | translate }}</mat-label>
+                    <textarea matInput formControlName="answer_explanation" rows="3" maxlength="500"></textarea>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <!-- Image Upload -->
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-3">
+                  <label class="fw-bold mb-2">{{ 'QUIZ_FORM.FIELDS.UPLOAD_IMAGE' | translate }}</label>
+                  <input type="file" accept="image/*" (change)="onImageUpload($event)" />
+                </div>
+              </div>
+
+              <!-- Status -->
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-3 d-flex align-items-center">
+                  <span class="fw-bold me-3">{{ 'QUIZ_FORM.FIELDS.ACTIVE' | translate }}</span>
+                  <mat-slide-toggle
+                    color="primary"
+                    [checked]="quizForm.get('is_active')?.value === 1"
+                    (change)="quizForm.get('is_active')?.setValue($event.checked ? 1 : 0)">
+                  </mat-slide-toggle>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mt-4 actions-row-quiz">
+                  <button mat-flat-button color="warn" type="button" (click)="onCancel()">
+                    {{ 'QUIZ_FORM.ACTIONS.CANCEL' | translate }}
+                  </button>
+                  <button mat-flat-button color="primary" class="btn-publish" [disabled]="!quizForm.valid" type="submit">
+                    {{ 'QUIZ_FORM.ACTIONS.PUBLISH' | translate }}
+                  </button>
+                </div>
+              </div>
+
+            </form>
+          </div>
+        </div>
+          </div>
+          <div class="col-xl-3 col-lg-4 col-md-12 col-sm-12">
+            <div class="card">
+              <div class="header">
+                <h2>{{ 'QUIZ_FORM.SUMMARY_TITLE' | translate }}</h2>
+              </div>
+              <div class="body">
+                <div class="mb-3">
+                  <div class="fw-bold">{{ 'QUIZ_FORM.SUMMARY.QUESTION' | translate }}</div>
+                  <div>{{ quizForm.get('question')?.value || '-' }}</div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="fw-bold">{{ 'QUIZ_FORM.SUMMARY.KNOWLEDGE_AREA' | translate }}</div>
+                  <div>{{ getAreaName(quizForm.get('knowledgeArea')?.value) || '-' }}</div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="fw-bold">{{ 'QUIZ_FORM.SUMMARY.CATEGORY' | translate }}</div>
+                  <div>{{ getCategoryName(quizForm.get('category')?.value) || '-' }}</div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="fw-bold">{{ 'QUIZ_FORM.SUMMARY.TYPE' | translate }}</div>
+                  <div>
+                    {{
+                      quizForm.get('question_type')?.value === 0
+                        ? ('QUIZ_FORM.FIELDS.TYPE_PICTURE' | translate)
+                        : ('QUIZ_FORM.FIELDS.TYPE_TEXT' | translate)
+                    }}
+                  </div>
+                </div>
+
+                <div class="mb-3" *ngIf="quizForm.get('question_type')?.value === 0">
+                  <div class="fw-bold">{{ 'QUIZ_FORM.SUMMARY.IMAGE' | translate }}</div>
+                  <div>
+                    <img *ngIf="(quizForm.get('question_path')?.value || '').startsWith('http')"
+                         [src]="quizForm.get('question_path')?.value" alt="question image" style="max-width:100%; border-radius:6px;"/>
+                    <span *ngIf="!(quizForm.get('question_path')?.value || '').startsWith('http')">
+                      {{ quizForm.get('question_path')?.value || '—' }}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="fw-bold">{{ 'QUIZ_FORM.SUMMARY.ANSWERS' | translate }}</div>
+                  <div>1. {{ quizForm.get('correct_answer')?.value || '-' }} {{ 'QUIZ_FORM.SUMMARY.CORRECT_LABEL' | translate }}</div>
+                  <div>2. {{ quizForm.get('wrong_answer1')?.value || '-' }}</div>
+                  <div *ngIf="quizForm.get('answersCount')?.value >= 3">3. {{ quizForm.get('wrong_answer2')?.value || '-' }}</div>
+                  <div *ngIf="quizForm.get('answersCount')?.value >= 4">4. {{ quizForm.get('wrong_answer3')?.value || '-' }}</div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="fw-bold">{{ 'QUIZ_FORM.SUMMARY.EXPLANATION' | translate }}</div>
+                  <div>
+                    {{ quizForm.get('answer_explanation')?.value || '—' }}
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="fw-bold">{{ 'QUIZ_FORM.SUMMARY.STATUS' | translate }}</div>
+                  <div>
+                    {{
+                      (quizForm.get('is_active')?.value === 1)
+                        ? ('QUIZ_FORM.STATUS.ACTIVE' | translate)
+                        : ('QUIZ_FORM.STATUS.INACTIVE' | translate)
+                    }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

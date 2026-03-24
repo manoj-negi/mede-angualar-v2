@@ -1,0 +1,31 @@
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+    <ul class="breadcrumb">
+      <li>
+        <h4 class="page-title">{{title() | translate}}</h4>
+      </li>
+      <li class="breadcrumb-item bcrumb-1">
+        <a [routerLink]="'/admin/dashboard/main'">
+          <!-- <i class="fas fa-home"></i>   -->
+          <i-feather name="home" class="breadcrumb-icon"></i-feather>
+        </a>
+      </li>
+      @for (item of items(); track $index) {
+      <li class="breadcrumb-item">
+        @if (itemLinks().length > $index && itemLinks()[$index]) {
+          <a [routerLink]="itemLinks()[$index]">{{item | translate}}</a>
+        } @else {
+          {{item | translate}}
+        }
+      </li>
+      }
+      <li class="breadcrumb-item active">
+        @if (activeItemLink()) {
+          <a [routerLink]="activeItemLink()">{{active_item() | translate}}</a>
+        } @else {
+          {{active_item() | translate}}
+        }
+      </li>
+    </ul>
+  </div>
+</div>

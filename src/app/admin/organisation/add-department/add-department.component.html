@@ -1,0 +1,62 @@
+<section class="content">
+  <div class="content-block">
+    @for (breadscrum of breadscrums; track breadscrum) {
+    <div class="block-header">
+      <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active" [itemLinks]="breadscrum.itemLinks || []" [activeItemLink]="breadscrum.activeItemLink || null">
+      </app-breadcrumb>
+    </div>
+    }
+    <div class="row clearfix">
+      <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+        <div class="card">
+          <div class="header">
+            <h2>{{ 'ORGANISATION_PAGE.ADD_DEPARTMENT.TITLE' | translate }}</h2>
+          </div>
+          <div class="body">
+            <form class="m-4" [formGroup]="form" (ngSubmit)="onSubmit()">
+              <div class="row">
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12 mb-2">
+                  <mat-form-field class="example-full-width mb-3 w-100" appearance="outline">
+                    <mat-label>{{ 'ORGANISATION_PAGE.ADD_DEPARTMENT.NAME' | translate }}</mat-label>
+                    <input matInput formControlName="name" required />
+                    @if (form.get('name')?.hasError('required')) {
+                    <mat-error>
+                      {{ 'ORGANISATION_PAGE.ADD_DEPARTMENT.NAME_REQUIRED' | translate }}
+                    </mat-error>
+                    }
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12 mb-2">
+                  <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>{{ 'ORGANISATION_PAGE.ADD_DEPARTMENT.BUSINESS_UNIT' | translate }}</mat-label>
+                    <mat-select formControlName="businessUnitId" required>
+                      <mat-option *ngFor="let bu of businessUnits" [value]="bu.business_unit_id">
+                        {{ bu.business_unit_name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 mb-2 d-flex align-items-center">
+                  <mat-slide-toggle formControlName="active">{{ 'ORGANISATION_PAGE.ADD_DEPARTMENT.ACTIVE' | translate }}</mat-slide-toggle>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                  <button class="btn-space" [disabled]="!form.valid || submitting" mat-flat-button color="accent">
+                    {{ 'ORGANISATION_PAGE.ADD_DEPARTMENT.SAVE' | translate }}
+                  </button>
+                  <button type="button" mat-flat-button class="formCancelBtn" (click)="cancel()">
+                    {{ 'ORGANISATION_PAGE.ADD_DEPARTMENT.CANCEL' | translate }}
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+

@@ -1,0 +1,615 @@
+/* ====== Theme-aware styling ====== */
+/* Using CSS custom properties that will be overridden by theme classes */
+
+/* Layout */
+.add-news-dashboard {
+  min-height: calc(100vh - 0px);
+}
+
+.dashboard-header {
+  padding: 16px 8px 12px;
+}
+
+.add-news-body {
+  display: flex;
+  justify-content: center;
+  padding: 0 16px 32px;
+}
+
+/* ===== Main Card ===== */
+.add-news-card {
+  width: 100%;
+  max-width: 1200px;
+  border-radius: 8px;
+  overflow: hidden;
+
+  .card-title {
+    padding: 14px 18px;
+    font-weight: 600;
+    border-bottom: 1px solid;
+  }
+
+  mat-card-content {
+    padding: 18px;
+  }
+}
+
+/* Inputs row (Title / Subtitle / Author) */
+// .inputs-row {
+//   display: grid;
+//   grid-template-columns: 1fr 1fr 1fr;
+//   gap: 12px;
+//   margin-bottom: 12px;
+// }
+
+.field-with-counter {
+  position: relative;
+  margin-bottom: 16px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  .counter {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+    font-size: 12px;
+    pointer-events: none;
+  }
+}
+
+/* Material fields - theme aware */
+mat-form-field.news-field {
+  width: 100%;
+}
+
+/* Tabs header - theme aware */
+.news-tabs {
+  margin-top: 6px;
+
+  :host ::ng-deep .mat-mdc-tab-header {
+    border-radius: 8px;
+    border: 2px solid;
+    margin-bottom: 10px;
+    background: transparent;
+  }
+
+  :host ::ng-deep .mdc-tab {
+    min-height: 48px !important;
+    margin: 4px;
+    border-radius: 8px;
+    border: 2px solid;
+    background: transparent;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  :host ::ng-deep .mdc-tab__text-label,
+  :host ::ng-deep .mat-mdc-tab .mdc-tab__content .mdc-tab__text-label {
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+  /* Enhanced active tab styling - More specific selectors */
+  :host ::ng-deep .mat-mdc-tab.mdc-tab--active,
+  :host ::ng-deep .mdc-tab.mdc-tab--active {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+    border-color: #007bff !important;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4), 0 2px 4px rgba(0, 123, 255, 0.2) !important;
+    transform: translateY(-2px) !important;
+  }
+
+  :host ::ng-deep .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label,
+  :host ::ng-deep .mdc-tab.mdc-tab--active .mdc-tab__text-label {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  }
+
+  :host ::ng-deep .mat-mdc-tab.mdc-tab--active .mat-icon,
+  :host ::ng-deep .mdc-tab.mdc-tab--active .mat-icon {
+    color: #ffffff !important;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2)) !important;
+  }
+
+  /* Hover effects for inactive tabs */
+  :host ::ng-deep .mdc-tab:not(.mdc-tab--active):hover {
+    background-color: rgba(0, 123, 255, 0.1) !important;
+    border-color: rgba(0, 123, 255, 0.3) !important;
+    transform: translateY(-1px);
+  }
+
+  :host ::ng-deep .mat-mdc-tab .mat-icon {
+    font-size: 18px;
+    height: 18px;
+    width: 18px;
+    margin-right: 6px;
+    transition: all 0.3s ease;
+  }
+
+  /* Additional targeting for active tab - ensuring it's visible */
+  :host ::ng-deep .mat-mdc-tab-group .mat-mdc-tab.mdc-tab--active {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+    border-color: #007bff !important;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4), 0 2px 4px rgba(0, 123, 255, 0.2) !important;
+    transform: translateY(-2px) !important;
+  }
+
+  :host ::ng-deep .mat-mdc-tab-group .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  }
+
+  :host ::ng-deep .mat-mdc-tab-group .mat-mdc-tab.mdc-tab--active .mat-icon {
+    color: #ffffff !important;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2)) !important;
+  }
+
+  /* Force override any conflicting styles */
+  :host ::ng-deep .mat-mdc-tab.mdc-tab--active .mdc-tab__ripple {
+    background-color: transparent !important;
+  }
+
+  .tab-section {
+    border: 1px solid;
+    border-radius: 6px;
+    padding: 12px;
+  }
+
+  .content-tab {
+    padding: 0;
+    background: transparent;
+    border: none;
+  }
+}
+
+/* Users tab layout */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* TinyMCE editor - theme aware */
+editor {
+  display: block;
+  border: 1px solid;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+:host ::ng-deep .tox-tinymce {
+  border: 1px solid !important;
+  border-radius: 6px !important;
+}
+
+:host ::ng-deep .tox .tox-toolbar__primary,
+:host ::ng-deep .tox .tox-menubar,
+:host ::ng-deep .tox-edit-area__iframe {
+  background: inherit !important;
+}
+
+:host ::ng-deep .tox .tox-statusbar {
+  background: inherit !important;
+}
+
+:host ::ng-deep .tox .tox-toolbar__primary,
+:host ::ng-deep .tox .tox-toolbar-overlord {
+  border-bottom: 1px solid !important;
+}
+
+:host ::ng-deep .tox .tox-statusbar__text-container {
+  color: inherit !important;
+}
+
+/* File chips */
+.chips {
+  margin-top: 8px;
+}
+
+.file-chip {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid;
+  border-radius: 4px;
+  margin-right: 6px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+/* Settings rows */
+.setting-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px dashed;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  .setting-title {
+    font-weight: 500;
+  }
+
+  .radio-group {
+    display: flex;
+    gap: 18px;
+  }
+
+  .date-field {
+    grid-column: 1 / -1;
+    max-width: 360px;
+  }
+}
+
+/* Actions bar at bottom */
+.actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid;
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 14px;
+
+  .btn-cancel {
+    border-color: inherit !important;
+  }
+
+  .btn-publish {
+    font-weight: 700;
+    min-width: 160px;
+  }
+}
+
+
+/* Responsiveness */
+@media (max-width: 1200px) {
+  .add-news-card {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 820px) {
+  .add-news-body {
+    padding: 0 8px 16px;
+  }
+  
+  .add-news-card {
+    mat-card-content {
+      padding: 12px;
+    }
+  }
+}
+
+/* ===== Theme-specific styling ===== */
+
+/* Dark theme styles */
+:host-context(.dark) {
+  .add-news-dashboard {
+    background: #232b3e;
+    color: #96a2b4;
+  }
+
+  .dashboard-header {
+    background: #232b3e;
+  }
+
+  .add-news-card {
+    background: #1a202e !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+
+    .card-title {
+      background: #1a202e;
+      color: #96a2b4;
+      border-bottom-color: #3a424d;
+    }
+  }
+
+  .field-with-counter .counter {
+    color: #a5abb1;
+  }
+
+  .news-tabs {
+    :host ::ng-deep .mat-mdc-tab-header {
+      background: #1a202e;
+      border-color: #3a424d;
+    }
+
+    :host ::ng-deep .mdc-tab {
+      border-color: #3a424d;
+      background: #1a202e;
+    }
+
+    :host ::ng-deep .mdc-tab__text-label,
+    :host ::ng-deep .mat-mdc-tab .mdc-tab__content .mdc-tab__text-label {
+      color: #a5abb1 !important;
+    }
+
+    /* Enhanced active tab styling for dark theme */
+    :host ::ng-deep .mat-mdc-tab.mdc-tab--active,
+    :host ::ng-deep .mdc-tab.mdc-tab--active,
+    :host ::ng-deep .mat-mdc-tab-group .mat-mdc-tab.mdc-tab--active {
+      background: linear-gradient(135deg, #43bda9 0%, #2a8b7a 100%) !important;
+      border-color: #43bda9 !important;
+      box-shadow: 0 4px 12px rgba(67, 189, 169, 0.4), 0 2px 4px rgba(67, 189, 169, 0.2) !important;
+      transform: translateY(-2px) !important;
+    }
+
+    :host ::ng-deep .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label,
+    :host ::ng-deep .mdc-tab.mdc-tab--active .mdc-tab__text-label,
+    :host ::ng-deep .mat-mdc-tab-group .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+      color: #ffffff !important;
+      font-weight: 700 !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    :host ::ng-deep .mat-mdc-tab.mdc-tab--active .mat-icon,
+    :host ::ng-deep .mdc-tab.mdc-tab--active .mat-icon,
+    :host ::ng-deep .mat-mdc-tab-group .mat-mdc-tab.mdc-tab--active .mat-icon {
+      color: #ffffff !important;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3)) !important;
+    }
+
+    /* Hover effects for inactive tabs in dark theme */
+    :host ::ng-deep .mdc-tab:not(.mdc-tab--active):hover {
+      background-color: rgba(67, 189, 169, 0.1) !important;
+      border-color: rgba(67, 189, 169, 0.3) !important;
+      transform: translateY(-1px);
+    }
+
+    :host ::ng-deep .mat-mdc-tab .mat-icon {
+      color: #a5abb1;
+    }
+
+    .tab-section {
+      background: #1a202e;
+      border-color: #3a424d;
+    }
+  }
+
+  .file-chip {
+    border-color: #3a424d;
+    background: #232b3e;
+    color: #96a2b4;
+  }
+
+  .setting-row {
+    border-bottom-color: #3a414b;
+
+    .setting-title {
+      color: #a5abb1;
+    }
+  }
+
+  .actions-row {
+    background: #1a202e;
+    border-color: #3a424d;
+
+    .btn-cancel {
+      color: #96a2b4;
+    }
+
+    .btn-publish {
+      background: #43bda9 !important;
+      color: #0f1619 !important;
+    }
+  }
+
+
+  /* TinyMCE Dark Theme */
+  :host ::ng-deep .tox-tinymce {
+    background: #1a202e !important;
+    border-color: #3a424d !important;
+    color: #96a2b4 !important;
+  }
+
+  :host ::ng-deep .tox .tox-toolbar__primary,
+  :host ::ng-deep .tox .tox-menubar,
+  :host ::ng-deep .tox-edit-area__iframe {
+    background: #1a202e !important;
+    color: #96a2b4 !important;
+  }
+
+  :host ::ng-deep .tox .tox-statusbar {
+    background: #1a202e !important;
+    color: #a5abb1 !important;
+  }
+
+  :host ::ng-deep .tox .tox-toolbar__primary,
+  :host ::ng-deep .tox .tox-toolbar-overlord {
+    border-bottom-color: #3a424d !important;
+  }
+
+  :host ::ng-deep .tox .tox-statusbar__text-container {
+    color: #a5abb1 !important;
+  }
+
+  /* Material Form Fields Dark Theme */
+  :host ::ng-deep .mat-mdc-form-field {
+    --mdc-filled-text-field-container-color: #1a202e !important;
+    --mdc-filled-text-field-focus-active-indicator-color: #5b6572 !important;
+    --mdc-filled-text-field-hover-active-indicator-color: #49525c !important;
+    --mdc-filled-text-field-input-text-color: #96a2b4 !important;
+    --mdc-filled-text-field-label-text-color: #a5abb1 !important;
+    --mdc-outlined-text-field-outline-color: #48515b !important;
+    --mdc-filled-text-field-caret-color: #96a2b4 !important;
+  }
+}
+
+/* Light theme styles */
+:host-context(.theme-white) {
+  .add-news-dashboard {
+    background: #f8f9fa;
+    color: #495057;
+  }
+
+  .dashboard-header {
+    background: #f8f9fa;
+  }
+
+  .add-news-card {
+    background: #ffffff !important;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+
+    .card-title {
+      background: #ffffff;
+      color: #495057;
+      border-bottom-color: #e9ecef;
+    }
+  }
+
+  .field-with-counter .counter {
+    color: #6c757d;
+  }
+
+  .news-tabs {
+    :host ::ng-deep .mat-mdc-tab-header {
+      background: #ffffff;
+      border-color: #e9ecef;
+    }
+
+    :host ::ng-deep .mdc-tab {
+      border-color: #e9ecef;
+      background: #ffffff;
+    }
+
+    :host ::ng-deep .mdc-tab__text-label,
+    :host ::ng-deep .mat-mdc-tab .mdc-tab__content .mdc-tab__text-label {
+      color: #6c757d !important;
+    }
+
+    /* Enhanced active tab styling for light theme */
+    :host ::ng-deep .mat-mdc-tab.mdc-tab--active,
+    :host ::ng-deep .mdc-tab.mdc-tab--active,
+    :host ::ng-deep .mat-mdc-tab-group .mat-mdc-tab.mdc-tab--active {
+      background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%) !important;
+      border-color: #00bcd4 !important;
+      box-shadow: 0 4px 12px rgba(0, 188, 212, 0.4), 0 2px 4px rgba(0, 188, 212, 0.2) !important;
+      transform: translateY(-2px) !important;
+    }
+
+    :host ::ng-deep .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label,
+    :host ::ng-deep .mdc-tab.mdc-tab--active .mdc-tab__text-label,
+    :host ::ng-deep .mat-mdc-tab-group .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+      color: #ffffff !important;
+      font-weight: 700 !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    :host ::ng-deep .mat-mdc-tab.mdc-tab--active .mat-icon,
+    :host ::ng-deep .mdc-tab.mdc-tab--active .mat-icon,
+    :host ::ng-deep .mat-mdc-tab-group .mat-mdc-tab.mdc-tab--active .mat-icon {
+      color: #ffffff !important;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2)) !important;
+    }
+
+    /* Hover effects for inactive tabs in light theme */
+    :host ::ng-deep .mdc-tab:not(.mdc-tab--active):hover {
+      background-color: rgba(0, 188, 212, 0.1) !important;
+      border-color: rgba(0, 188, 212, 0.3) !important;
+      transform: translateY(-1px);
+    }
+
+    :host ::ng-deep .mat-mdc-tab .mat-icon {
+      color: #6c757d;
+    }
+
+    .tab-section {
+      background: #ffffff;
+      border-color: #e9ecef;
+    }
+  }
+
+  .file-chip {
+    border-color: #dee2e6;
+    background: #f8f9fa;
+    color: #495057;
+  }
+
+  .setting-row {
+    border-bottom-color: #dee2e6;
+
+    .setting-title {
+      color: #6c757d;
+    }
+  }
+
+  .actions-row {
+    background: #ffffff;
+    border-color: #e9ecef;
+
+    .btn-cancel {
+      color: #495057;
+    }
+
+    .btn-publish {
+      background: #00bcd4 !important;
+      color: #ffffff !important;
+    }
+  }
+
+
+  /* TinyMCE Light Theme */
+  :host ::ng-deep .tox-tinymce {
+    background: #ffffff !important;
+    border-color: #dee2e6 !important;
+    color: #495057 !important;
+  }
+
+  :host ::ng-deep .tox .tox-toolbar__primary,
+  :host ::ng-deep .tox .tox-menubar,
+  :host ::ng-deep .tox-edit-area__iframe {
+    background: #ffffff !important;
+    color: #495057 !important;
+  }
+
+  :host ::ng-deep .tox .tox-statusbar {
+    background: #ffffff !important;
+    color: #6c757d !important;
+  }
+
+  :host ::ng-deep .tox .tox-toolbar__primary,
+  :host ::ng-deep .tox .tox-toolbar-overlord {
+    border-bottom-color: #dee2e6 !important;
+  }
+
+  :host ::ng-deep .tox .tox-statusbar__text-container {
+    color: #6c757d !important;
+  }
+
+  /* Material Form Fields Light Theme */
+  :host ::ng-deep .mat-mdc-form-field {
+    --mdc-filled-text-field-container-color: #ffffff !important;
+    --mdc-filled-text-field-focus-active-indicator-color: #00bcd4 !important;
+    --mdc-filled-text-field-hover-active-indicator-color: #6c757d !important;
+    --mdc-filled-text-field-input-text-color: #495057 !important;
+    --mdc-filled-text-field-label-text-color: #6c757d !important;
+    --mdc-outlined-text-field-outline-color: #dee2e6 !important;
+    --mdc-filled-text-field-caret-color: #495057 !important;
+  }
+}
+
+/* Maximum specificity override for active tabs - should work regardless of theme */
+:host ::ng-deep .news-tabs .mat-mdc-tab-group .mat-mdc-tab.mdc-tab--active {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+  border-color: #007bff !important;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4), 0 2px 4px rgba(0, 123, 255, 0.2) !important;
+  transform: translateY(-2px) !important;
+}
+
+:host ::ng-deep .news-tabs .mat-mdc-tab-group .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+:host ::ng-deep .news-tabs .mat-mdc-tab-group .mat-mdc-tab.mdc-tab--active .mat-icon {
+  color: #ffffff !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2)) !important;
+}

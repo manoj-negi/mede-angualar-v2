@@ -1,0 +1,79 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Make add icon green across list headers */
+.add-icon {
+	color: #28a745;
+}
+
+/* Generic utility color used in templates */
+.col-green {
+	color: #28a745 !important;
+}
+
+/* Ensure mat-icon inside header buttons also shows green when using col-green */
+.tbl-header-btn.col-green mat-icon,
+.tbl-header-btn.col-green .mat-icon,
+.action-btn.add-btn .mat-icon,
+.action-btn.add-btn mat-icon {
+	color: #28a745 !important;
+}
+
+/* Utility for red action icons (delete) */
+.col-red {
+	color: #dc3545 !important;
+}
+
+.tbl-header-btn.col-red mat-icon,
+.tbl-header-btn.col-red .mat-icon,
+.action-btn.delete-btn .mat-icon,
+.action-btn.delete-btn mat-icon {
+	color: #dc3545 !important;
+}
+
+/* Make Angular Material sort header arrows visible in dark theme
+	 Targets the arrow container and underlying SVG/path to ensure
+	 the icon becomes light (white) when body has the .dark class. */
+body.dark .mat-sort-header-arrow,
+body.dark .mat-sort-header-arrow svg,
+body.dark .mat-sort-header-arrow svg path,
+body.dark .mat-sort-header-button .mat-icon,
+body.dark .mat-sort-header-button .mat-icon svg,
+body.dark .mat-sort-header-button .mat-icon svg path {
+	color: #ffffff !important;
+	fill: #ffffff !important;
+	stroke: #ffffff !important;
+}
+
+/* Ensure sorted/aria-sort states are styled specifically so only the active
+	 direction arrow becomes visible and updates on first click. Avoid forcing
+	 opacity here so Material's built-in show/hide/transition logic still works. */
+body.dark .mat-sort-header-sorted .mat-sort-header-arrow,
+body.dark .mat-sort-header-button[aria-sort="ascending"] .mat-sort-header-arrow,
+body.dark .mat-sort-header-button[aria-sort="descending"] .mat-sort-header-arrow {
+	color: #ffffff !important;
+	fill: #ffffff !important;
+	stroke: #ffffff !important;
+}
+
+/* Some table header variants render the arrow inside a button element */
+body.dark .mat-sort-header-button {
+	color: #ffffff !important;
+}
+
+/* Make MDC-based material table cells pure white in dark theme so text is
+	 clearly visible. We include header cells too. Use !important to override
+	 any theme rules that set a slightly off-white color. */
+body.dark .mat-mdc-cell,
+body.dark .mat-mdc-header-cell {
+	color: #ffffff !important;
+}
+tab__text-label {
+    color: #96a2b4 !important;
+}
+/* Make tab labels white in dark theme to ensure visibility across components */
+body.dark .mat-mdc-tab .mdc-tab__text-label,
+body.dark .mat-mdc-tab .mat-mdc-tab .mdc-tab__text-label,
+body.dark .mat-mdc-tab .mat-mdc-tab .mdc-tab__content .mdc-tab__text-label,
+body.dark .mat-mdc-tab-group .mat-mdc-tab .mdc-tab__text-label {
+	color: #ffffff !important;
+}

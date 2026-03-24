@@ -1,0 +1,244 @@
+<section class="portal-create content">
+  <div class="portal-wrapper">
+    <div class="portal-header">
+      <app-breadcrumb
+        [title]="breadscrums[0].title"
+        [items]="breadscrums[0].items"
+        [active_item]="breadscrums[0].active"
+        [itemLinks]="breadscrums[0].itemLinks || []"
+        [activeItemLink]="breadscrums[0].activeItemLink || null"
+      ></app-breadcrumb>
+    </div>
+
+    <div class="portal-main">
+      <mat-card class="portal-card">
+        <mat-card-content>
+          <form [formGroup]="portalForm" (ngSubmit)="onSubmit()" class="portal-form">
+            <div class="heading-row">
+              <h2>{{ 'PORTAL_FORM.ADD.CARD_TITLE' | translate }}</h2>
+            </div>
+
+            <div class="basic-fields">
+              <div class="field-group">
+                <mat-form-field appearance="outline" class="portal-field">
+                  <mat-label>{{ 'PORTAL_FORM.FIELDS.TITLE' | translate }}</mat-label>
+                  <input matInput formControlName="portalTitle" maxlength="150" />
+                  <mat-hint align="end">
+                    {{ portalForm.get('portalTitle')?.value?.length || 0 }}/150
+                  </mat-hint>
+                </mat-form-field>
+              </div>
+              <div class="field-group">
+                <mat-form-field appearance="outline" class="portal-field">
+                  <mat-label>{{ 'PORTAL_FORM.FIELDS.DESCRIPTION' | translate }}</mat-label>
+                  <input matInput formControlName="portalDescription" maxlength="150" />
+                  <mat-hint align="end">
+                    {{ portalForm.get('portalDescription')?.value?.length || 0 }}/150
+                  </mat-hint>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <mat-tab-group class="portal-tabs" animationDuration="0ms">
+              <mat-tab [label]="'PORTAL_FORM.TABS.SETUP' | translate">
+                <div class="tab-content">
+                  <div class="tab-row">
+                    <div class="tab-label">{{ 'PORTAL_FORM.FIELDS.TYPE' | translate }}</div>
+                    <mat-radio-group formControlName="portalType" class="radio-group">
+                      <mat-radio-button value="app">{{ 'PORTAL_FORM.TYPE.APP' | translate }}</mat-radio-button>
+                      <mat-radio-button value="website">{{ 'PORTAL_FORM.TYPE.WEBSITE' | translate }}</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+
+                  <div class="tab-row" *ngIf="isAppType">
+                    <mat-form-field appearance="outline" class="portal-field">
+                      <mat-label>{{ 'PORTAL_FORM.FIELDS.ANDROID_LINK' | translate }}</mat-label>
+                      <input matInput formControlName="androidLink" />
+                    </mat-form-field>
+                  </div>
+                  <div class="tab-row" *ngIf="isAppType">
+                    <mat-form-field appearance="outline" class="portal-field">
+                      <mat-label>{{ 'PORTAL_FORM.FIELDS.IOS_LINK' | translate }}</mat-label>
+                      <input matInput formControlName="iosLink" />
+                    </mat-form-field>
+                  </div>
+
+                  <div class="tab-row" *ngIf="!isAppType">
+                    <mat-form-field appearance="outline" class="portal-field">
+                      <mat-label>{{ 'PORTAL_FORM.FIELDS.WEBSITE_LINK' | translate }}</mat-label>
+                      <input matInput formControlName="websiteLink" />
+                    </mat-form-field>
+                  </div>
+                </div>
+              </mat-tab>
+
+              <mat-tab [label]="'PORTAL_FORM.TABS.IMAGE' | translate">
+                <div class="tab-content">
+                  <div class="tab-label">{{ 'PORTAL_FORM.IMAGE.HELPER' | translate }}</div>
+                  <div class="upload-row">
+                    <input
+                      type="file"
+                      #fileInput
+                      accept="image/*"
+                      (change)="onImageUpload($event)"
+                      hidden
+                    />
+                    <button type="button" mat-stroked-button (click)="fileInput.click()">
+                      {{ 'PORTAL_FORM.IMAGE.BROWSE' | translate }}
+                    </button>
+                    <span class="file-name" *ngIf="selectedImage">{{ selectedImage }}</span>
+                  </div>
+                </div>
+              </mat-tab>
+
+              <mat-tab [label]="'PORTAL_FORM.TABS.USERS' | translate">
+                <div class="tab-content users-tab">
+                  <div class="tab-row assign-row">
+                    <div class="tab-label">{{ 'PORTAL_FORM.USERS.ASSIGN_LABEL' | translate }}</div>
+                    <mat-radio-group
+                      class="radio-group"
+                      formControlName="assignBy"
+                      [attr.aria-label]="'PORTAL_FORM.USERS.ASSIGN_LABEL' | translate"
+                    >
+                      <mat-radio-button value="departments">{{ 'PORTAL_FORM.USERS.DEPARTMENTS' | translate }}</mat-radio-button>
+                      <mat-radio-button value="roles">{{ 'PORTAL_FORM.USERS.ROLES' | translate }}</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+
+                  <div class="tab-row toggle-row">
+                    <div class="tab-label">{{ 'PORTAL_FORM.USERS.ALL_STAFF' | translate }}</div>
+                    <mat-slide-toggle formControlName="allStaff"></mat-slide-toggle>
+                  </div>
+
+                  <ng-container *ngIf="selectedAssignment === 'departments'">
+                    <div class="tab-row toggle-row">
+                      <div class="tab-label">{{ 'PORTAL_FORM.USERS.ALL_DEPARTMENTS' | translate }}</div>
+                      <mat-slide-toggle formControlName="allDepartments"></mat-slide-toggle>
+                    </div>
+                    <div class="tab-row">
+                      <mat-form-field appearance="outline" class="portal-field">
+                        <mat-label>{{ 'PORTAL_FORM.USERS.DEPARTMENTS' | translate }}</mat-label>
+                        <mat-select formControlName="department" multiple>
+                          <mat-option
+                            *ngFor="let dept of departments"
+                            [value]="dept.department_id"
+                          >
+                            {{ dept.department_name }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                  </ng-container>
+
+                  <ng-container *ngIf="selectedAssignment === 'roles'">
+                    <div class="tab-row toggle-row">
+                      <div class="tab-label">{{ 'PORTAL_FORM.USERS.ALL_ROLES' | translate }}</div>
+                      <mat-slide-toggle formControlName="allRoles"></mat-slide-toggle>
+                    </div>
+                    <div class="tab-row">
+                      <mat-form-field appearance="outline" class="portal-field">
+                        <mat-label>{{ 'PORTAL_FORM.USERS.ROLES' | translate }}</mat-label>
+                        <mat-select formControlName="role" multiple>
+                          <mat-option
+                            *ngFor="let role of roles"
+                            [value]="role.user_role_id"
+                          >
+                            {{ role.user_role_name }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                  </ng-container>
+                </div>
+              </mat-tab>
+
+              <mat-tab [label]="'PORTAL_FORM.TABS.STATUS' | translate">
+                <div class="tab-content status-tab">
+                  <div class="tab-row toggle-row">
+                    <div class="tab-label">{{ 'PORTAL_FORM.STATUS.ACTIVE' | translate }}</div>
+                    <mat-slide-toggle formControlName="isActive"></mat-slide-toggle>
+                  </div>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+
+            <div class="form-actions">
+              <button mat-stroked-button type="button" (click)="onCancel()">{{ 'COMMON.CANCEL' | translate }}</button>
+              <button mat-flat-button color="primary" type="submit" [disabled]="portalForm.invalid">
+                {{ 'PORTAL_FORM.ACTIONS.PUBLISH' | translate }}
+              </button>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="portal-summary">
+        <mat-card-content>
+          <div class="summary-header">{{ 'PORTAL_FORM.SUMMARY.TITLE' | translate }}</div>
+          <div class="summary-block">
+            <div class="summary-title">{{ 'PORTAL_FORM.SUMMARY.SETUP' | translate }}</div>
+            <div class="summary-item">
+              <span class="summary-label">{{ 'PORTAL_FORM.FIELDS.TITLE' | translate }}</span>
+              <span>{{ portalForm.get('portalTitle')?.value || ('COMMON.NONE' | translate) }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">{{ 'PORTAL_FORM.FIELDS.DESCRIPTION' | translate }}</span>
+              <span>{{ portalForm.get('portalDescription')?.value || ('COMMON.NONE' | translate) }}</span>
+            </div>
+          </div>
+
+          <div class="summary-block">
+            <div class="summary-title">{{ 'PORTAL_FORM.SUMMARY.TYPE' | translate }}</div>
+            <div class="summary-item">
+              <span>{{ isAppType ? ('PORTAL_FORM.TYPE.APP' | translate) : ('PORTAL_FORM.TYPE.WEBSITE' | translate) }}</span>
+            </div>
+          </div>
+
+          <div class="summary-block">
+            <div class="summary-title">{{ 'PORTAL_FORM.SUMMARY.LINKS' | translate }}</div>
+            <div class="summary-item" *ngIf="isAppType">
+              <span class="summary-label">{{ 'PORTAL_FORM.FIELDS.ANDROID_LINK' | translate }}:</span>
+              <span>{{ portalForm.get('androidLink')?.value || ('COMMON.NONE' | translate) }}</span>
+            </div>
+            <div class="summary-item" *ngIf="isAppType">
+              <span class="summary-label">{{ 'PORTAL_FORM.FIELDS.IOS_LINK' | translate }}:</span>
+              <span>{{ portalForm.get('iosLink')?.value || ('COMMON.NONE' | translate) }}</span>
+            </div>
+            <div class="summary-item" *ngIf="!isAppType">
+              <span class="summary-label">{{ 'PORTAL_FORM.FIELDS.WEBSITE_LINK' | translate }}:</span>
+              <span>{{ portalForm.get('websiteLink')?.value || ('COMMON.NONE' | translate) }}</span>
+            </div>
+          </div>
+
+          <div class="summary-block">
+            <div class="summary-title">{{ 'PORTAL_FORM.SUMMARY.USERS' | translate }}</div>
+            <div class="summary-item status-row">
+              <span class="summary-label">{{ 'PORTAL_FORM.USERS.ALL_STAFF' | translate }}</span>
+              <mat-icon *ngIf="portalForm.get('allStaff')?.value" color="primary">check_circle</mat-icon>
+              <mat-icon *ngIf="!portalForm.get('allStaff')?.value" color="warn">cancel</mat-icon>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">{{ 'PORTAL_FORM.SUMMARY.BASED_ON' | translate }}</span>
+              <span>{{ selectedAssignment === 'departments' ? ('PORTAL_FORM.USERS.DEPARTMENTS' | translate) : ('PORTAL_FORM.USERS.ROLES' | translate) }}</span>
+            </div>
+            <div class="summary-item" *ngIf="selectedAssignment === 'departments'">
+              <span>{{ summaryDepartments }}</span>
+            </div>
+            <div class="summary-item" *ngIf="selectedAssignment === 'roles'">
+              <span>{{ summaryRoles }}</span>
+            </div>
+          </div>
+
+          <div class="summary-block">
+            <div class="summary-title">{{ 'PORTAL_FORM.SUMMARY.STATUS' | translate }}</div>
+            <div class="summary-item status-row">
+              <span>{{ portalForm.get('isActive')?.value ? ('COMMON.ACTIVE' | translate) : ('COMMON.INACTIVE' | translate) }}</span>
+              <mat-icon color="primary" *ngIf="portalForm.get('isActive')?.value">check_circle</mat-icon>
+              <mat-icon color="warn" *ngIf="!portalForm.get('isActive')?.value">cancel</mat-icon>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</section>

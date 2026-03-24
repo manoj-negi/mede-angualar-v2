@@ -1,0 +1,186 @@
+<section class="content">
+  <div class="content-block">
+    <div class="block-header">
+      <app-breadcrumb [title]="breadscrums[0].title" [items]="breadscrums[0].items"
+        [active_item]="breadscrums[0].active" [itemLinks]="breadscrums[0].itemLinks || []" [activeItemLink]="breadscrums[0].activeItemLink || null">
+      </app-breadcrumb>
+    </div>
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="card">
+          <div class="body">
+            <div class="responsive_table">
+              <div class="materialTableHeader">
+                <div class="left">
+                  <ul class="header-buttons-left ms-0">
+                    <li class="tbl-title">
+                      <h2>{{ 'PORTAL_PAGE.TITLE' | translate }}</h2>
+                    </li>
+                    <li class="tbl-search-box">
+                      <label for="search-input"><i class="material-icons search-icon">search</i></label>
+                      <input [placeholder]="'PORTAL_PAGE.SEARCH_PLACEHOLDER' | translate" type="text" #filter
+                        class="browser-default search-field" (keyup)="applyFilter($event)"
+                        [attr.aria-label]="'PORTAL_PAGE.SEARCH_PLACEHOLDER' | translate">
+                    </li>
+                  </ul>
+                </div>
+                <div class="right">
+                  <div class="right-side-btn">
+                    <button mat-icon-button [hidden]="!selection.hasValue()" (click)="removeSelectedRows()"
+                      class="tbl-header-btn col-red" [matTooltip]="'COMMON.DELETE' | translate">
+                      <mat-icon>delete_outline</mat-icon>
+                    </button>
+
+                    <!-- Add (green) -->
+                    <button mat-icon-button (click)="addNew()" class="tbl-header-btn col-green"
+                      [matTooltip]="'PORTAL_PAGE.TOOLTIPS.ADD' | translate">
+                      <mat-icon class="add-icon">add_circle_outline</mat-icon>
+                    </button>
+
+                    <!-- Refresh -->
+                    <button mat-icon-button (click)="refresh()" class="tbl-header-btn col-black"
+                      [matTooltip]="'PORTAL_PAGE.TOOLTIPS.REFRESH' | translate">
+                      <mat-icon>refresh</mat-icon>
+                    </button>
+
+                    <!-- Show / Hide columns -->
+                    <app-table-show-hide-column [columnDefinitions]="columnDefinitions"></app-table-show-hide-column>
+
+                    <!-- Export / Download -->
+                    <button mat-icon-button (click)="exportExcel()" class="tbl-header-btn col-blue"
+                      [matTooltip]="'PORTAL_PAGE.TOOLTIPS.EXPORT' | translate">
+                      <mat-icon class="material-icons-outlined">file_download</mat-icon>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="overflow-auto">
+                <div class="responsive_table">
+                  <table mat-table [dataSource]="dataSource" matSort class="mat-cell advance-table">
+                    <!-- Checkbox Column -->
+                    <ng-container matColumnDef="select">
+                      <mat-header-cell *matHeaderCellDef>
+                        <mat-checkbox (change)="$event ? masterToggle() : null"
+                          [checked]="selection.hasValue() && isAllSelected()" color="primary"
+                          [indeterminate]="selection.hasValue() && !isAllSelected()" class="tbl-checkbox">
+                        </mat-checkbox>
+                      </mat-header-cell>
+                      <mat-cell *matCellDef="let row">
+                        <mat-checkbox (click)="$event.stopPropagation()"
+                          (change)="$event ? selection.toggle(row) : null" [checked]="selection.isSelected(row)"
+                          class="tbl-checkbox" color="primary">
+                        </mat-checkbox>
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Portal Icon Column -->
+                    <ng-container matColumnDef="portal_icon">
+                      <mat-header-cell *matHeaderCellDef>{{ 'PORTAL_PAGE.TABLE.PORTAL_ICON' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let row">
+                        <img [src]="row.portal_icon" style="max-width: 35px;max-height: 30px;min-height: 30px;" alt=""
+                          class="portal-icon">
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Portal Name Column -->
+                    <ng-container matColumnDef="portal_name">
+                      <mat-header-cell *matHeaderCellDef>{{ 'PORTAL_PAGE.TABLE.PORTAL_NAME' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let row">
+                        <span class="truncate-text">{{ row.portal_name }}</span>
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Creation Date Column -->
+                    <ng-container matColumnDef="creation_datetime">
+                      <mat-header-cell *matHeaderCellDef>{{ 'PORTAL_PAGE.TABLE.CREATED_DATE' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let row">
+                        {{ row.creation_datetime | date:'EEE dd MMM yyyy' }}
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Description Column -->
+                    <ng-container matColumnDef="portal_description">
+                      <mat-header-cell *matHeaderCellDef>{{ 'PORTAL_PAGE.TABLE.DESCRIPTION' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let row">
+                        <span class="truncate-text">{{ row.portal_description || ('COMMON.NONE' | translate) }}</span>
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Portal Type Column -->
+                    <ng-container matColumnDef="portal_type">
+                      <mat-header-cell *matHeaderCellDef>{{ 'PORTAL_PAGE.TABLE.PORTAL_TYPE' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let row">
+                        <span class="portal-type-badge" [ngClass]="row.portal_type === 1 ? 'website' : 'app'">
+                          {{ getPortalTypeKey(row) | translate }}
+                        </span>
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- User Roles Column -->
+                    <ng-container matColumnDef="user_roles">
+                      <mat-header-cell *matHeaderCellDef>{{ 'PORTAL_PAGE.TABLE.USER_ROLES' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let row">
+                        <span class="count-badge">{{ getUserRolesCount(row) }}</span>
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Departments Column -->
+                    <ng-container matColumnDef="departments">
+                      <mat-header-cell *matHeaderCellDef>{{ 'PORTAL_PAGE.TABLE.DEPARTMENTS' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let row">
+                        <span class="count-badge">{{ getDepartmentsCount(row) }}</span>
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Active Status Column -->
+                    <ng-container matColumnDef="is_active">
+                      <mat-header-cell *matHeaderCellDef>{{ 'PORTAL_PAGE.TABLE.ACTIVE' | translate }}</mat-header-cell>
+                      <mat-cell *matCellDef="let row">
+                        <mat-slide-toggle [checked]="row.is_active === 1" (change)="onStatusToggle(row, $event)"
+                          color="primary">
+                        </mat-slide-toggle>
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Actions Column -->
+                    <ng-container matColumnDef="actions">
+                      <mat-header-cell *matHeaderCellDef>{{ 'COMMON.ACTIONS' | translate }}</mat-header-cell>
+                      <mat-cell *matCellDef="let row">
+                        <button mat-icon-button color="accent" (click)="$event.stopPropagation(); editPortal(row)"
+                          class="tbl-action-btn" [matTooltip]="'COMMON.EDIT' | translate">
+                          <app-feather-icons [icon]="'edit'" [class]="'tbl-fav-edit'"></app-feather-icons>
+                        </button>
+                        <button mat-icon-button color="accent" (click)="$event.stopPropagation(); deletePortal(row)"
+                          class="tbl-action-btn" [matTooltip]="'COMMON.DELETE' | translate">
+                          <app-feather-icons [icon]="'trash-2'" [class]="'tbl-fav-delete'"></app-feather-icons>
+                        </button>
+                      </mat-cell>
+                    </ng-container>
+
+                    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                    <mat-row *matRowDef="let row; columns: displayedColumns;" [style.cursor]="'pointer'" matRipple
+                      (click)="onRowClick($event, row)">
+                    </mat-row>
+                  </table>
+
+                  <div class="no-results" [style.display]="dataSource.filteredData.length === 0 ? '' : 'none'">
+                    {{ 'PORTAL_PAGE.NO_RESULTS' | translate }}
+                  </div>
+
+                  <mat-paginator #paginator [pageSizeOptions]="[10, 25, 50, 100]" showFirstLastButtons></mat-paginator>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

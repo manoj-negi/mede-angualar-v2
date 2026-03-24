@@ -1,0 +1,11 @@
+.mat-column-title .truncate-text {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Emphasize table header labels (Title, Author, Like Count, etc.) */
+.advance-table .mat-mdc-header-cell {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}

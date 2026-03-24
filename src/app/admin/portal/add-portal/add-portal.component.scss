@@ -1,0 +1,237 @@
+@use 'sass:color';
+
+$bg-dark: #101820;
+$panel-dark: #1c2836;
+$panel-darker: #15202c;
+$accent: #00b16a;
+$border: rgba(255, 255, 255, 0.1);
+
+.portal-create {
+  padding: 24px;
+  background-color: $bg-dark;
+  min-height: 100vh;
+  color: #f5f7fa;
+
+  ::ng-deep {
+    .mat-mdc-tab-group.mat-primary .mdc-tab__text-label {
+      color: inherit;
+    }
+
+    .mat-mdc-tab-header {
+      border-bottom: 1px solid $border;
+    }
+
+    .mat-mdc-form-field-subscript-wrapper {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .mat-mdc-unelevated-button.mat-primary {
+      background-color: $accent;
+    }
+
+    .mat-mdc-stroked-button {
+      border-color: $border;
+      color: #f5f7fa;
+    }
+
+    .mat-mdc-slide-toggle .mdc-switch__track {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+  }
+}
+
+.portal-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.portal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.portal-main {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.portal-card {
+  flex: 1 1 640px;
+  background-color: $panel-dark;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: inherit;
+
+  .mat-mdc-card-content {
+    padding: 24px;
+  }
+}
+
+.portal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h2 {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.basic-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.portal-field {
+  width: 100%;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.portal-tabs {
+  background-color: $panel-darker;
+  border-radius: 12px;
+  overflow: hidden;
+
+  ::ng-deep .mdc-tab {
+    text-transform: none;
+    font-weight: 500;
+  }
+}
+
+.tab-content {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tab-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tab-label {
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.radio-group {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.upload-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.file-name {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.users-tab .toggle-row,
+.status-tab .toggle-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+
+  button {
+    min-width: 140px;
+  }
+}
+
+.portal-summary {
+  flex: 0 0 320px;
+  background-color: $panel-dark;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  color: inherit;
+
+  .mat-mdc-card-content {
+    padding: 24px;
+  }
+}
+
+.summary-header {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.summary-block {
+  background-color: color.scale($panel-darker, $lightness: 5%);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.summary-title {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+
+  .summary-label {
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.status-row {
+  align-items: center;
+
+  mat-icon {
+    font-size: 18px;
+    height: 18px;
+    width: 18px;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .portal-main {
+    flex-direction: column;
+  }
+
+  .portal-summary {
+    width: 100%;
+  }
+}
+

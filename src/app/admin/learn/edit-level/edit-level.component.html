@@ -1,0 +1,275 @@
+<section class="content">
+  <div class="content-block">
+    <div class="block-header">
+      <app-breadcrumb 
+        title="Level" 
+        [items]="['Learn']" 
+        active_item="Edit Level"
+        [itemLinks]="['/admin/learn/list']"
+        [activeItemLink]="editLevelBreadcrumbLink">
+      </app-breadcrumb>
+    </div>
+
+    <div class="row clearfix">
+      <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+        <div class="card">
+          <div class="header">
+            <h2>Edit Level</h2>
+          </div>
+          <div class="body">
+            <form class="m-4" [formGroup]="levelForm" (ngSubmit)="onSubmit()">
+
+              <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>Select Learn Course</mat-label>
+                    <mat-select formControlName="selectedLearn" required (selectionChange)="onCourseSelectionChange($event.value)">
+                      <mat-option *ngFor="let course of learningCourses" [value]="course.course_id">{{ course.course_name }}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>Select Module</mat-label>
+                    <mat-select formControlName="selectedModule" required>
+                      <mat-option *ngIf="modules.length === 0" disabled>Select a course to load modules...</mat-option>
+                      <mat-option *ngFor="let module of modules" [value]="module.module_id">{{ module.module_name }}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>Level Name</mat-label>
+                    <input matInput formControlName="levelName" maxlength="150" required />
+                    <mat-hint align="end">{{ levelForm.get('levelName')?.value?.length || 0 }} / 150</mat-hint>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                  <mat-tab-group
+                    class="level-tabs"
+                    mat-stretch-tabs
+                    [selectedIndex]="contentTypeIndex"
+                    (selectedIndexChange)="onContentTypeTabChange($event)"
+                  >
+                    <mat-tab label="Content">
+                      <div class="tab-section">
+                        <label class="fw-bold d-block mb-3">Header Type</label>
+                        <div class="pill-button-group">
+                          <button
+                            type="button"
+                            class="pill-button"
+                            *ngFor="let header of headerTypes"
+                            [class.active]="isHeaderTypeSelected(header.value)"
+                            (click)="onHeaderTypeSelect(header.value)"
+                          >
+                            {{ header.label }}
+                          </button>
+                        </div>
+
+                        <div class="header-tabs-container" *ngIf="levelForm.get('headerType')?.value as headerType">
+                          <ng-container [ngSwitch]="headerType">
+                            <div *ngSwitchCase="'top-picture-text'">
+                              <mat-tab-group class="header-tabs" mat-stretch-tabs>
+                                <mat-tab label="Image">
+                                  <div class="header-tab-section">
+                                    <div class="file-upload-box">
+                                      <div class="file-display">
+                                        {{ headerImageName || 'Choose image - Dim. 300 x 200px.' }}
+                                      </div>
+                                      <button mat-stroked-button type="button" (click)="headerImageInput.click()">Browse</button>
+                                      <input #headerImageInput type="file" accept="image/*" (change)="onHeaderImageChange($event)" hidden />
+                                    </div>
+                                    <div class="error-text" *ngIf="levelForm.get('headerImage')?.invalid && levelForm.get('headerImage')?.touched">
+                                      Image is required.
+                                    </div>
+                                  </div>
+                                </mat-tab>
+                                <mat-tab label="HTML above">
+                                  <div class="header-tab-section">
+                                    <mat-form-field appearance="outline" class="full-width-field">
+                                      <mat-label>HTML Above</mat-label>
+                                      <textarea matInput rows="6" formControlName="htmlAbove"></textarea>
+                                    </mat-form-field>
+                                  </div>
+                                </mat-tab>
+                                <mat-tab label="HTML below">
+                                  <div class="header-tab-section">
+                                    <mat-form-field appearance="outline" class="full-width-field">
+                                      <mat-label>HTML Below</mat-label>
+                                      <textarea matInput rows="6" formControlName="htmlBelow"></textarea>
+                                    </mat-form-field>
+                                  </div>
+                                </mat-tab>
+                                <mat-tab label="Status">
+                                  <div class="header-tab-section status-tab">
+                                    <span class="me-3">{{ isStatusActive() ? 'Active' : 'Inactive' }}</span>
+                                    <mat-slide-toggle color="primary" formControlName="status"></mat-slide-toggle>
+                                  </div>
+                                </mat-tab>
+                              </mat-tab-group>
+                            </div>
+
+                            <div *ngSwitchCase="'movie'">
+                              <mat-tab-group class="header-tabs" mat-stretch-tabs>
+                                <mat-tab label="Movie">
+                                  <div class="header-tab-section">
+                                    <div class="movie-type-row">
+                                      <span class="me-3 fw-bold">Type</span>
+                                      <mat-radio-group formControlName="movieSource" class="movie-type-group">
+                                        <mat-radio-button value="upload" class="me-4">Upload</mat-radio-button>
+                                        <mat-radio-button value="external">External Link</mat-radio-button>
+                                      </mat-radio-group>
+                                    </div>
+
+                                    <div class="file-upload-box" *ngIf="levelForm.get('movieSource')?.value === 'upload'">
+                                      <div class="file-display">
+                                        {{ movieFileName || 'Choose file' }}
+                                      </div>
+                                      <button mat-stroked-button type="button" (click)="movieFileInput.click()">Browse</button>
+                                      <input #movieFileInput type="file" accept="video/*" (change)="onMovieFileChange($event)" hidden />
+                                    </div>
+                                    <div
+                                      class="error-text"
+                                      *ngIf="levelForm.get('movieSource')?.value === 'upload' && levelForm.get('movieFileName')?.invalid && levelForm.get('movieFileName')?.touched"
+                                    >
+                                      Movie file is required.
+                                    </div>
+
+                                    <mat-form-field
+                                      appearance="outline"
+                                      class="full-width-field"
+                                      *ngIf="levelForm.get('movieSource')?.value === 'external'"
+                                    >
+                                      <mat-label>External Link</mat-label>
+                                      <input matInput placeholder="https://" formControlName="movieExternalLink" />
+                                      <mat-error *ngIf="levelForm.get('movieExternalLink')?.hasError('required')">
+                                        Link is required.
+                                      </mat-error>
+                                    </mat-form-field>
+                                  </div>
+                                </mat-tab>
+
+                                <mat-tab label="HTML above">
+                                  <div class="header-tab-section">
+                                    <mat-form-field appearance="outline" class="full-width-field">
+                                      <mat-label>HTML Above</mat-label>
+                                      <textarea matInput rows="6" formControlName="htmlAbove"></textarea>
+                                    </mat-form-field>
+                                  </div>
+                                </mat-tab>
+
+                                <mat-tab label="HTML below">
+                                  <div class="header-tab-section">
+                                    <mat-form-field appearance="outline" class="full-width-field">
+                                      <mat-label>HTML Below</mat-label>
+                                      <textarea matInput rows="6" formControlName="htmlBelow"></textarea>
+                                    </mat-form-field>
+                                  </div>
+                                </mat-tab>
+
+                                <mat-tab label="Status">
+                                  <div class="header-tab-section status-tab">
+                                    <span class="me-3">{{ isStatusActive() ? 'Active' : 'Inactive' }}</span>
+                                    <mat-slide-toggle color="primary" formControlName="status"></mat-slide-toggle>
+                                  </div>
+                                </mat-tab>
+                              </mat-tab-group>
+                            </div>
+
+                            <div *ngSwitchCase="'free-format'">
+                              <mat-tab-group class="header-tabs" mat-stretch-tabs>
+                                <mat-tab label="Free Format">
+                                  <div class="header-tab-section">
+                                    <editor formControlName="freeFormatContent" [init]="editorInit"></editor>
+                                  </div>
+                                </mat-tab>
+                                <mat-tab label="Status">
+                                  <div class="header-tab-section status-tab">
+                                    <span class="me-3">{{ isStatusActive() ? 'Active' : 'Inactive' }}</span>
+                                    <mat-slide-toggle color="primary" formControlName="status"></mat-slide-toggle>
+                                  </div>
+                                </mat-tab>
+                              </mat-tab-group>
+                            </div>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </mat-tab>
+
+                    <mat-tab label="Quiz">
+                      <div class="tab-section">
+                        <div class="row">
+                          <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+                            <mat-form-field class="example-full-width" appearance="outline">
+                              <mat-label>Select Knowledge Areas</mat-label>
+                              <mat-select formControlName="knowledgeArea">
+                                <mat-option *ngFor="let area of knowledgeAreas" [value]="area.knowledge_area_id">{{ area.knowledge_area_name }}</mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                          </div>
+                          <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+                            <mat-form-field class="example-full-width" appearance="outline">
+                              <mat-label>Select Category</mat-label>
+                              <mat-select formControlName="category">
+                                <mat-option value="general">General</mat-option>
+                                <mat-option value="technical">Technical</mat-option>
+                                <mat-option value="business">Business</mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                          </div>
+                          <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+                            <mat-form-field class="example-full-width" appearance="outline">
+                              <mat-label>Number of Questions</mat-label>
+                              <input matInput type="number" min="0" formControlName="numberOfQuestions" />
+                            </mat-form-field>
+                          </div>
+                        </div>
+                      </div>
+                    </mat-tab>
+
+                    <mat-tab label="Poll">
+                      <div class="tab-section">
+                        <mat-form-field class="example-full-width" appearance="outline">
+                          <mat-label>Select Poll</mat-label>
+                          <mat-select formControlName="poll">
+                            <mat-option *ngFor="let poll of polls" [value]="poll.poll_id">{{ poll.poll_title }}</mat-option>
+                          </mat-select>
+                        </mat-form-field>
+                      </div>
+                    </mat-tab>
+                  </mat-tab-group>
+                </div>
+              </div>
+
+              <div class="row" *ngIf="!isContentTypeSelected('content')">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                  <div class="status-panel mt-4">
+                    <span class="me-3 fw-bold">Status</span>
+                    <mat-slide-toggle color="primary" formControlName="status">Active</mat-slide-toggle>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mt-4">
+                  <button mat-flat-button color="primary" type="submit" [disabled]="!levelForm.valid" class="me-2">Update</button>
+                  <button mat-stroked-button type="button" (click)="onCancel()">Cancel</button>
+                </div>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+

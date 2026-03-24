@@ -1,0 +1,22 @@
+<div class="dialog-container">
+    <div class="dialog-header">
+      <h2 mat-dialog-title>Result</h2>
+      <button mat-icon-button mat-dialog-close matTooltip="Close">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  
+    <mat-dialog-content class="dialog-content">
+      <p class="total-votes">Aantal stemmen: {{ totalVotes }}</p>
+  
+      <div *ngIf="options.length > 0; else noOptions">
+        <div *ngFor="let option of options" class="option-result">
+          {{ option.option_name }} - {{ option.count }} stemmen ({{ calculatePercentage(option.count) }}%)
+        </div>
+      </div>
+  
+      <ng-template #noOptions>
+        <p class="text-muted">No results available for this poll.</p>
+      </ng-template>
+    </mat-dialog-content>
+  </div>

@@ -1,0 +1,283 @@
+<section class="add-news-dashboard content">
+  <div class="add-news-main">
+    <div class="dashboard-header">
+      <app-breadcrumb
+        [title]="'NEWS_FORM.ADD.PAGE_TITLE'"
+        [items]="['MENUITEMS.NEWS.TEXT']"
+        [active_item]="'NEWS_FORM.ADD.PAGE_TITLE'"
+        [itemLinks]="['/admin/news/list']"
+        [activeItemLink]="'/admin/news/add-news'">
+      </app-breadcrumb>
+    </div>
+
+    <div class="add-news-body">
+      <!-- Form card -->
+      <mat-card class="add-news-card">
+        <div class="card-title">
+          <span>{{ 'NEWS_FORM.CARD_TITLE' | translate }}</span>
+          <button mat-flat-button color="primary" class="btn-publish-top" type="submit" form="newsForm" [disabled]="!newsForm.valid">
+            {{ 'NEWS_FORM.ACTIONS.PUBLISH' | translate }}
+          </button>
+        </div>
+        <mat-card-content>
+          <form id="newsForm" [formGroup]="newsForm" (ngSubmit)="onPublish()" class="add-news-form">
+
+            <!-- Tabs -->
+            <mat-tab-group class="news-tabs" [class.step-valid]="isTabValid(currentStep)" animationDuration="0"
+              [(selectedIndex)]="currentStep" (selectedIndexChange)="onTabChange({index: $event})">
+              <!-- Title Tab -->
+              <mat-tab>
+                <ng-template mat-tab-label>
+                  <mat-icon>title</mat-icon>
+                  <span>{{ 'NEWS_FORM.TABS.TITLE' | translate }}</span>
+                </ng-template>
+                <div class="tab-section">
+                  <div class="field-with-counter">
+                    <mat-form-field appearance="fill" class="news-field">
+                      <input matInput [placeholder]="'NEWS_FORM.FIELDS.TITLE' | translate" formControlName="title"
+                        maxlength="150" required />
+                    </mat-form-field>
+                    <span class="counter">{{ 150 - (newsForm.get('title')?.value?.length || 0) }}</span>
+                  </div>
+
+                  <div class="field-with-counter">
+                    <mat-form-field appearance="fill" class="news-field">
+                      <input matInput [placeholder]="'NEWS_FORM.FIELDS.SUBTITLE' | translate"
+                        formControlName="sub_title" maxlength="150" required />
+                    </mat-form-field>
+                    <span class="counter">{{ 150 - (newsForm.get('sub_title')?.value?.length || 0) }}</span>
+                  </div>
+
+                  <div class="field-with-counter">
+                    <mat-form-field appearance="fill" class="news-field">
+                      <input matInput [placeholder]="'NEWS_FORM.FIELDS.AUTHOR' | translate" formControlName="author"
+                        maxlength="150" required />
+                    </mat-form-field>
+                    <span class="counter">{{ 150 - (newsForm.get('author')?.value?.length || 0) }}</span>
+                  </div>
+                </div>
+              </mat-tab>
+
+              <!-- Content Tab -->
+              <mat-tab>
+                <ng-template mat-tab-label>
+                  <mat-icon>layers</mat-icon>
+                  <span>{{ 'NEWS_FORM.TABS.CONTENT' | translate }}</span>
+                </ng-template>
+                <div class="tab-section content-tab">
+                  <editor apiKey="cdyglulwg203lsogqo87dknfrs03vhhmgqcg59z9o0up2q6s" [init]="editorInit"
+                    formControlName="description"></editor>
+                </div>
+              </mat-tab>
+              <!-- image  -->
+              <mat-tab>
+                <ng-template mat-tab-label>
+                  <mat-icon>image</mat-icon>
+                  <span>{{ 'NEWS_FORM.TABS.IMAGE' | translate }}</span>
+                </ng-template>
+                <div class="tab-section">
+                  <label class="tab-label">{{ 'NEWS_FORM.FIELDS.UPLOAD_IMAGE' | translate }}</label>
+                  <input type="file" accept="image/*" (change)="onImageUpload($event)"
+                    [attr.aria-label]="'NEWS_FORM.FIELDS.UPLOAD_IMAGE' | translate" />
+                  <div class="image-upload-preview" *ngIf="imagePreviewUrl || selectedImage">
+                    <div class="image-preview-box" *ngIf="imagePreviewUrl">
+                      <img [src]="imagePreviewUrl" alt="preview" />
+                    </div>
+                    <div class="image-meta">
+                      <div class="name">{{ selectedImage }}</div>
+                      <button mat-icon-button color="warn" type="button" (click)="removeImage()">
+                        <mat-icon>close</mat-icon>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </mat-tab>
+
+              <!-- user  -->
+              <mat-tab>
+                <ng-template mat-tab-label>
+                  <mat-icon>group</mat-icon>
+                  <span>{{ 'NEWS_FORM.TABS.USERS' | translate }}</span>
+                </ng-template>
+                <div class="tab-section grid-1">
+                  <mat-radio-group (change)="onSelectionChange($event)" [value]="selectedValue"
+                    [attr.aria-label]="'NEWS_FORM.FIELDS.ASSIGN_BASED_ON' | translate">
+                    <mat-label>{{ 'NEWS_FORM.FIELDS.ASSIGN_BASED_ON' | translate }}</mat-label>
+                    <mat-radio-button value="1">{{ 'NEWS_FORM.USERS.DEPARTMENTS' | translate }}</mat-radio-button>
+                    <mat-radio-button value="2">{{ 'NEWS_FORM.USERS.ROLES' | translate }}</mat-radio-button>
+                  </mat-radio-group>
+                  <div>
+                    <div *ngIf="selectedValue === '2'" class="users-row">
+                      <div class="label">{{ 'NEWS_FORM.FIELDS.ALL_ROLES' | translate }}</div>
+                      <mat-slide-toggle formControlName="allRoles"></mat-slide-toggle>
+
+                      <div class="label">{{ 'NEWS_FORM.FIELDS.ROLES' | translate }}</div>
+                      <mat-form-field>
+                        <mat-select formControlName="role" multiple [disabled]="newsForm.get('allRoles')?.value">
+                          <mat-option *ngFor="let role of roles"
+                            [value]="role.user_role_id">{{role.user_role_name}}</mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+
+                    <div *ngIf="selectedValue === '1'" class="users-row">
+                      <div class="label">{{ 'NEWS_FORM.FIELDS.ALL_DEPARTMENTS' | translate }}</div>
+                      <mat-slide-toggle formControlName="allDepartments"></mat-slide-toggle>
+
+                      <div class="label">{{ 'NEWS_FORM.FIELDS.DEPARTMENTS' | translate }}</div>
+                      <mat-form-field>
+                        <mat-select formControlName="department" multiple
+                          [disabled]="newsForm.get('allDepartments')?.value">
+                          <mat-option *ngFor="let dept of departments" [value]="dept.department_id">{{
+                            dept.department_name}}</mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+              </mat-tab>
+
+              <!-- attach_file -->
+              <mat-tab>
+                <ng-template mat-tab-label>
+                  <mat-icon>attach_file</mat-icon>
+                  <span>{{ 'NEWS_FORM.TABS.ATTACHMENTS' | translate }}</span>
+                </ng-template>
+                <div class="tab-section">
+                  <label class="tab-label">{{ 'NEWS_FORM.FIELDS.ATTACH_FILES' | translate }}</label>
+                  <input type="file" multiple (change)="onFileUpload($event)"
+                    [attr.aria-label]="'NEWS_FORM.FIELDS.ATTACH_FILES' | translate" />
+                  <div class="attachments-list" *ngIf="selectedAttachments?.length">
+                    <div class="attachment-item" *ngFor="let file of selectedAttachments; let i = index">
+                      <!-- Image preview for image attachments -->
+                      <div class="attachment-preview-box" *ngIf="attachmentPreviewUrls[i]">
+                        <img [src]="attachmentPreviewUrls[i]" [alt]="file.name" />
+                      </div>
+                      <!-- File icon for non-image attachments -->
+                      <mat-icon class="attachment-icon" *ngIf="!attachmentPreviewUrls[i]">insert_drive_file</mat-icon>
+                      <div class="meta">
+                        <div class="name">{{ file.name }}</div>
+                        <div class="size">{{ formatFileSize(file.size) }}</div>
+                      </div>
+                      <button mat-icon-button color="warn" type="button" (click)="removeAttachment(i)">
+                        <mat-icon>close</mat-icon>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </mat-tab>
+
+              <mat-tab>
+                <ng-template mat-tab-label>
+                  <mat-icon>settings</mat-icon>
+                  <span>{{ 'NEWS_FORM.TABS.SETTINGS' | translate }}</span>
+                </ng-template>
+                <div class="tab-section">
+                  <div class="setting-row">
+                    <div class="setting-title">{{ 'NEWS_FORM.SETTINGS.PUSH' | translate }}</div>
+                    <mat-radio-group formControlName="pushNotification" class="radio-group">
+                      <mat-radio-button value="yes">{{ 'NEWS_FORM.SETTINGS.PUSH_YES' | translate }}</mat-radio-button>
+                      <mat-radio-button value="no">{{ 'NEWS_FORM.SETTINGS.PUSH_NO' | translate }}</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+
+                  <div class="setting-row setting-row-publication">
+                    <div class="setting-title">{{ 'NEWS_FORM.SETTINGS.PUBLICATION_TIME' | translate }}</div>
+                    <div class="publication-time-inline">
+                      <mat-radio-group formControlName="publicationTime" class="radio-group">
+                        <mat-radio-button value="direct">{{ 'NEWS_FORM.SETTINGS.PUBLICATION_DIRECT' | translate
+                          }}</mat-radio-button>
+                        <mat-radio-button value="on_date">{{ 'NEWS_FORM.SETTINGS.PUBLICATION_ON_DATE' | translate
+                          }}</mat-radio-button>
+                      </mat-radio-group>
+                      <mat-form-field
+                        *ngIf="newsForm.get('publicationTime')?.value === 'on_date'"
+                        appearance="fill"
+                        class="publish-date-inline">
+                        <mat-label>{{ 'NEWS_FORM.FIELDS.PUBLISH_DATE' | translate }}</mat-label>
+                        <input matInput [matDatepicker]="publishPicker" formControlName="publishDate" />
+                        <mat-datepicker-toggle matSuffix [for]="publishPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #publishPicker></mat-datepicker>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+
+            <!-- Bottom action bar -->
+            <div class="actions-row">
+              <button mat-stroked-button color="warn" type="button" (click)="onCancel()" class="btn-cancel">
+                {{ 'NEWS_FORM.ACTIONS.CANCEL' | translate }}
+              </button>
+
+              <div class="action-right">
+                <!-- <button mat-stroked-button color="primary" type="button" (click)="nextStep()" *ngIf="currentStep < 5"
+                  class="btn-next">
+                  Next
+                </button> -->
+              </div>
+            </div>
+            <!-- Live preview panel (updates as user types) -->
+            <mat-card class="news-preview-panel" *ngIf="newsForm">
+              <mat-card-header>
+                <mat-card-title>Summary</mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="preview-row">
+                  <div class="preview-label">{{ 'NEWS_FORM.FIELDS.TITLE' | translate }}</div>
+                  <div class="preview-value">{{ newsForm.get('title')?.value || '-' }}</div>
+                </div>
+                <div class="preview-row">
+                  <div class="preview-label">{{ 'NEWS_FORM.FIELDS.SUBTITLE' | translate }}</div>
+                  <div class="preview-value">{{ newsForm.get('sub_title')?.value || '-' }}</div>
+                </div>
+                <div class="preview-row">
+                  <div class="preview-label">{{ 'NEWS_FORM.FIELDS.AUTHOR' | translate }}</div>
+                  <div class="preview-value">{{ newsForm.get('author')?.value || '-' }}</div>
+                </div>
+
+                <div class="preview-row" *ngIf="selectedImage">
+                  <div class="preview-label">{{ 'NEWS_FORM.FIELDS.IMAGE' | translate }}</div>
+                  <div class="preview-value image-preview">
+                    <!-- If selectedImage looks like a URL, show it; otherwise show filename -->
+                    <img *ngIf="selectedImage?.startsWith('http')" [src]="selectedImage" alt="preview" />
+                    <span *ngIf="!selectedImage?.startsWith('http')">{{ selectedImage }}</span>
+                  </div>
+                </div>
+
+                <div class="preview-row">
+                  <div class="preview-label">Content</div>
+                  <div class="preview-value preview-description"
+                    [innerHTML]="newsForm.get('description')?.value || ('-' )"></div>
+                </div>
+
+                <div class="preview-row">
+                  <div class="preview-label">Audience</div>
+                  <div class="preview-value">
+                    <div *ngIf="selectedValue === '1'">Department</div>
+                    <div *ngIf="selectedValue === '2'">Role</div>
+                  </div>
+                </div>
+
+                <div class="preview-row">
+                  <div class="preview-label">{{ 'NEWS_FORM.SETTINGS.PUSH' | translate }}</div>
+                  <div class="preview-value">{{ newsForm.get('pushNotification')?.value === 'yes' ? (
+                    'NEWS_FORM.SETTINGS.PUSH_YES' | translate ) : ( 'NEWS_FORM.SETTINGS.PUSH_NO' | translate ) }}</div>
+                </div>
+
+                <div class="preview-row">
+                  <div class="preview-label">{{ 'NEWS_FORM.SETTINGS.PUBLICATION_TIME' | translate }}</div>
+                  <div class="preview-value">
+                    {{ newsForm.get('publicationTime')?.value === 'on_date' ? (newsForm.get('publishDate')?.value |
+                    date:'EEE dd MMM yyyy') : ( 'NEWS_FORM.SETTINGS.PUBLICATION_DIRECT' | translate ) }}
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,114 @@
+<div class="main-content">
+  <div class="page-header">
+    <div class="header-wrapper row m-0">
+      <div class="header-list col">
+        <h3>{{ 'FEATURES_PAGE.ADD_PAGE.TITLE' | translate }}</h3>
+        <app-breadcrumb 
+          [title]="'FEATURES_PAGE.ADD_PAGE.TITLE' | translate" 
+          [items]="['FEATURES_PAGE.ADD_PAGE.BREADCRUMB.FEATURES']" 
+          [active_item]="'FEATURES_PAGE.ADD_PAGE.BREADCRUMB.ACTIVE'"
+          [itemLinks]="['/admin/features/list']"
+          [activeItemLink]="'/admin/features/add-features'">
+        </app-breadcrumb>
+      </div>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="card">
+          <div class="card-header">
+            <h5>{{ 'FEATURES_PAGE.ADD_PAGE.CARD_TITLE' | translate }}</h5>
+          </div>
+          <div class="card-body">
+            <form [formGroup]="featuresForm" (ngSubmit)="onSubmit()">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="name">{{ 'FEATURES_PAGE.ADD_PAGE.FEATURE_NAME' | translate }} <span class="text-danger">*</span></label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="name"
+                      formControlName="name"
+                      [ngClass]="{ 'is-invalid': submitted && f['name'].errors }"
+                      [placeholder]="'FEATURES_PAGE.ADD_PAGE.FEATURE_NAME_PLACEHOLDER' | translate"
+                    />
+                    <div *ngIf="submitted && f['name'].errors" class="invalid-feedback">
+                      <div *ngIf="f['name'].errors['required']">{{ 'FEATURES_PAGE.ADD_PAGE.FEATURE_NAME_REQUIRED' | translate }}</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="status">{{ 'FEATURES_PAGE.ADD_PAGE.STATUS' | translate }} <span class="text-danger">*</span></label>
+                    <select
+                      class="form-control"
+                      id="status"
+                      formControlName="status"
+                      [ngClass]="{ 'is-invalid': submitted && f['status'].errors }"
+                    >
+                      <option value="active">{{ 'FEATURES_PAGE.ADD_PAGE.OPTIONS.ACTIVE' | translate }}</option>
+                      <option value="inactive">{{ 'FEATURES_PAGE.ADD_PAGE.OPTIONS.INACTIVE' | translate }}</option>
+                      <option value="pending">{{ 'FEATURES_PAGE.ADD_PAGE.OPTIONS.PENDING' | translate }}</option>
+                    </select>
+                    <div *ngIf="submitted && f['status'].errors" class="invalid-feedback">
+                      <div *ngIf="f['status'].errors['required']">{{ 'FEATURES_PAGE.ADD_PAGE.STATUS_REQUIRED' | translate }}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="priority">{{ 'FEATURES_PAGE.ADD_PAGE.PRIORITY' | translate }} <span class="text-danger">*</span></label>
+                    <select
+                      class="form-control"
+                      id="priority"
+                      formControlName="priority"
+                      [ngClass]="{ 'is-invalid': submitted && f['priority'].errors }"
+                    >
+                      <option value="low">{{ 'FEATURES_PAGE.ADD_PAGE.OPTIONS.LOW' | translate }}</option>
+                      <option value="medium">{{ 'FEATURES_PAGE.ADD_PAGE.OPTIONS.MEDIUM' | translate }}</option>
+                      <option value="high">{{ 'FEATURES_PAGE.ADD_PAGE.OPTIONS.HIGH' | translate }}</option>
+                      <option value="critical">{{ 'FEATURES_PAGE.ADD_PAGE.OPTIONS.CRITICAL' | translate }}</option>
+                    </select>
+                    <div *ngIf="submitted && f['priority'].errors" class="invalid-feedback">
+                      <div *ngIf="f['priority'].errors['required']">{{ 'FEATURES_PAGE.ADD_PAGE.PRIORITY_REQUIRED' | translate }}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label for="description">{{ 'FEATURES_PAGE.ADD_PAGE.DESCRIPTION' | translate }} <span class="text-danger">*</span></label>
+                    <textarea
+                      class="form-control"
+                      id="description"
+                      rows="4"
+                      formControlName="description"
+                      [ngClass]="{ 'is-invalid': submitted && f['description'].errors }"
+                      [placeholder]="'FEATURES_PAGE.ADD_PAGE.DESCRIPTION_PLACEHOLDER' | translate"
+                    ></textarea>
+                    <div *ngIf="submitted && f['description'].errors" class="invalid-feedback">
+                      <div *ngIf="f['description'].errors['required']">{{ 'FEATURES_PAGE.ADD_PAGE.DESCRIPTION_REQUIRED' | translate }}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <button type="submit" class="btn btn-primary mr-2">{{ 'FEATURES_PAGE.ADD_PAGE.SAVE_FEATURE' | translate }}</button>
+                    <button type="button" class="btn btn-secondary" (click)="onCancel()">{{ 'FEATURES_PAGE.ADD_PAGE.CANCEL' | translate }}</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

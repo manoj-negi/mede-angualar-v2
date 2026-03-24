@@ -1,0 +1,61 @@
+<div class="edit-certification-dialog">
+  <div class="dialog-header">
+    <h2 mat-dialog-title>{{ 'PROFILE_PAGE.EDIT_CERTIFICATION.TITLE' | translate }}</h2>
+    <button mat-icon-button mat-dialog-close class="close-button" [attr.aria-label]="'COMMON.CLOSE' | translate">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content>
+    <div *ngIf="loading" class="loading-container">
+      <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+      <p class="mt-3">{{ 'PROFILE_PAGE.EDIT_CERTIFICATION.LOADING' | translate }}</p>
+    </div>
+
+    <form [formGroup]="certificationForm" *ngIf="!loading" (ngSubmit)="onSubmit()">
+      <div class="form-container">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'PROFILE_PAGE.EDIT_CERTIFICATION.NAME' | translate }} <span class="required">*</span></mat-label>
+          <input matInput formControlName="certificate_name" required />
+          <mat-icon matPrefix>label</mat-icon>
+          <mat-error *ngIf="certificationForm.get('certificate_name')?.hasError('required')">
+            {{ 'PROFILE_PAGE.EDIT_CERTIFICATION.NAME_REQUIRED' | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'PROFILE_PAGE.EDIT_CERTIFICATION.DESCRIPTION' | translate }} <span class="required">*</span></mat-label>
+          <textarea matInput formControlName="certificate_description" rows="4" required></textarea>
+          <mat-icon matPrefix>description</mat-icon>
+          <mat-error *ngIf="certificationForm.get('certificate_description')?.hasError('required')">
+            {{ 'PROFILE_PAGE.EDIT_CERTIFICATION.DESCRIPTION_REQUIRED' | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-slide-toggle formControlName="is_active" class="full-width">
+          <span>{{ 'PROFILE_PAGE.EDIT_CERTIFICATION.ACTIVE_STATUS' | translate }}</span>
+        </mat-slide-toggle>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" *ngIf="!loading">
+    <button mat-button mat-dialog-close type="button" [disabled]="submitting">
+      {{ 'PROFILE_PAGE.EDIT_CERTIFICATION.CANCEL' | translate }}
+    </button>
+    <button
+      mat-raised-button
+      color="primary"
+      type="submit"
+      [disabled]="certificationForm.invalid || submitting"
+      (click)="onSubmit()"
+    >
+      <span *ngIf="submitting">
+        <mat-progress-spinner mode="indeterminate" diameter="20" class="inline-spinner"></mat-progress-spinner>
+        {{ 'PROFILE_PAGE.EDIT_CERTIFICATION.UPDATING' | translate }}
+      </span>
+      <span *ngIf="!submitting">{{ 'PROFILE_PAGE.EDIT_CERTIFICATION.SAVE' | translate }}</span>
+    </button>
+  </mat-dialog-actions>
+</div>
+

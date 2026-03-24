@@ -1,0 +1,29 @@
+.container {
+  padding: 20px;
+  min-width: 300px;
+}
+
+h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+}
+
+p {
+  margin: 10px 0;
+  color: #666;
+}
+
+.formCancelBtn {
+  background-color: #f44336;
+  color: white;
+  margin-right: 10px;
+}
+
+.formCancelBtn:hover {
+  background-color: #d32f2f;
+}
+
+mat-dialog-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}

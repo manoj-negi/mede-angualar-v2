@@ -1,0 +1,23 @@
+// Minimal styling to match other sections
+.pagination-info {
+  font-size: 14px;
+  color: #666;
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+// Image styling
+img {
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+/* Stronger header typography to match other sections */
+.mat-mdc-header-cell {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}

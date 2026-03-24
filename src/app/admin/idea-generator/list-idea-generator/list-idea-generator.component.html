@@ -1,0 +1,202 @@
+<section class="content">
+  <div class="content-block">
+    <div class="block-header">
+      <app-breadcrumb [title]="breadscrums[0].title" [items]="breadscrums[0].items"
+        [active_item]="breadscrums[0].active" [itemLinks]="breadscrums[0].itemLinks || []" [activeItemLink]="breadscrums[0].activeItemLink || null">
+      </app-breadcrumb>
+    </div>
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="card">
+          <div class="body">
+            <div class="responsive_table">
+              <!-- Status Filter -->
+              <div class="status-filter mb-3">
+                <mat-form-field appearance="outline" class="status-select">
+                  <mat-label>{{ 'IDEA_GENERATOR_PAGE.FILTER.STATUS' | translate }}</mat-label>
+                  <mat-select (selectionChange)="onStatusFilterChange($event)" value="">
+                    <mat-option value="">{{ 'IDEA_GENERATOR_PAGE.FILTER.ALL' | translate }}</mat-option>
+                    <mat-option *ngFor="let status of statusList" [value]="status.id">
+                      {{ status.name | translate }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <!-- Header with search and actions -->
+              <div class="materialTableHeader">
+                <div class="left">
+                  <ul class="header-buttons-left ms-0">
+                    <li class="tbl-title">
+                      <h2>{{ 'IDEA_GENERATOR_PAGE.TITLE' | translate }}</h2>
+                    </li>
+                    <li class="tbl-search-box">
+                      <label for="search-input"><i class="material-icons search-icon">search</i></label>
+                      <input id="search-input" [placeholder]="'IDEA_GENERATOR_PAGE.SEARCH_PLACEHOLDER' | translate"
+                        type="text" #filter (keyup)="applyFilter($event)" class="browser-default search-field"
+                        [attr.aria-label]="'IDEA_GENERATOR_PAGE.SEARCH_PLACEHOLDER' | translate">
+                    </li>
+                  </ul>
+                </div>
+                <div class="right">
+                  <div class="right-side-btn">
+                    <button mat-icon-button [hidden]=!selection.hasValue() (click)="removeSelectedRows()"
+                      class="tbl-header-btn col-red" [matTooltip]="'IDEA_GENERATOR_PAGE.TOOLTIPS.DELETE' | translate">
+                      <mat-icon>delete_outline</mat-icon>
+                    </button>
+
+                    <app-table-show-hide-column [columnDefinitions]="columnDefinitions"></app-table-show-hide-column>
+                    <button mat-icon-button (click)="refresh()" class="tbl-header-btn col-black"
+                      [matTooltip]="'IDEA_GENERATOR_PAGE.TOOLTIPS.REFRESH' | translate">
+                      <mat-icon>refresh</mat-icon>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Table -->
+              <mat-table #table [dataSource]="dataSource" matSort class="mat-cell">
+                <!-- Checkbox Column -->
+                <ng-container matColumnDef="select">
+                  <mat-header-cell *matHeaderCellDef>
+                    <mat-checkbox (change)="$event ? masterToggle() : null"
+                      [checked]="selection.hasValue() && isAllSelected()"
+                      [indeterminate]="selection.hasValue() && !isAllSelected()">
+                    </mat-checkbox>
+                  </mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? selection.toggle(row) : null"
+                      [checked]="selection.isSelected(row)">
+                    </mat-checkbox>
+                  </mat-cell>
+                </ng-container>
+
+                <!-- Image Column -->
+                <ng-container matColumnDef="idea_image">
+                  <mat-header-cell *matHeaderCellDef>{{ 'IDEA_GENERATOR_PAGE.TABLE.IMAGE' | translate
+                    }}</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    <img [src]="row.idea_image"
+                      style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;" alt=""
+                      class="idea-image">
+                  </mat-cell>
+                </ng-container>
+
+                <!-- Title Column -->
+                <ng-container matColumnDef="idea_title">
+                  <mat-header-cell *matHeaderCellDef>{{ 'IDEA_GENERATOR_PAGE.TABLE.TITLE' | translate
+                    }}</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    <span class="idea-title">{{ row.idea_title }}</span>
+                  </mat-cell>
+                </ng-container>
+
+                <!-- Date Column -->
+                <ng-container matColumnDef="creation_datetime">
+                  <mat-header-cell *matHeaderCellDef>{{ 'IDEA_GENERATOR_PAGE.TABLE.DATE' | translate
+                    }}</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    {{ row.creation_datetime | date:'EEE dd MMM yyyy' }}
+                  </mat-cell>
+                </ng-container>
+
+                <!-- Name Column -->
+                <ng-container matColumnDef="user_name">
+                  <mat-header-cell *matHeaderCellDef>{{ 'IDEA_GENERATOR_PAGE.TABLE.NAME' | translate
+                    }}</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    {{ getUserFullName(row) }}
+                  </mat-cell>
+                </ng-container>
+
+                <!-- Department Column -->
+                <ng-container matColumnDef="department_name">
+                  <mat-header-cell *matHeaderCellDef>{{ 'IDEA_GENERATOR_PAGE.TABLE.DEPARTMENT' | translate
+                    }}</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    {{ row.department_name }}
+                  </mat-cell>
+                </ng-container>
+
+                <!-- Views Column -->
+                <ng-container matColumnDef="views_count">
+                  <mat-header-cell *matHeaderCellDef>{{ 'IDEA_GENERATOR_PAGE.TABLE.VIEWS' | translate
+                    }}</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    <span class="count-badge">{{ row.views_count }}</span>
+                  </mat-cell>
+                </ng-container>
+
+                <!-- Votes Column -->
+                <ng-container matColumnDef="votes_count">
+                  <mat-header-cell *matHeaderCellDef>{{ 'IDEA_GENERATOR_PAGE.TABLE.VOTES' | translate
+                    }}</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    <span class="count-badge">{{ row.votes_count }}</span>
+                  </mat-cell>
+                </ng-container>
+
+                <!-- Comments Column -->
+                <ng-container matColumnDef="comments_count">
+                  <mat-header-cell *matHeaderCellDef>{{ 'IDEA_GENERATOR_PAGE.TABLE.COMMENTS' | translate
+                    }}</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    <span class="count-badge">{{ row.comments_count }}</span>
+                  </mat-cell>
+                </ng-container>
+
+                <!-- Status Column -->
+                <ng-container matColumnDef="status">
+                  <mat-header-cell *matHeaderCellDef>{{ 'IDEA_GENERATOR_PAGE.TABLE.STATUS' | translate
+                    }}</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    <span class="status-badge" [class]="getStatusColor(row.status)">
+                      {{ getStatusDisplay(row.status) }}
+                    </span>
+                  </mat-cell>
+                </ng-container>
+
+                <!-- Active Status Column -->
+                <ng-container matColumnDef="is_active">
+                  <mat-header-cell *matHeaderCellDef>{{ 'IDEA_GENERATOR_PAGE.TABLE.ACTIVE' | translate
+                    }}</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    <mat-slide-toggle [checked]="row.is_active === 1" (change)="onStatusToggle(row, $event)"
+                      color="primary">
+                    </mat-slide-toggle>
+                  </mat-cell>
+                </ng-container>
+
+                <!-- Actions Column -->
+                <ng-container matColumnDef="actions">
+                  <mat-header-cell *matHeaderCellDef>{{ 'IDEA_GENERATOR_PAGE.TABLE.ACTIONS' | translate
+                    }}</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    <button mat-icon-button color="accent" (click)="$event.stopPropagation(); editIdea(row)"
+                      class="tbl-action-btn" [matTooltip]="'COMMON.EDIT' | translate">
+                      <app-feather-icons [icon]="'edit'" [class]="'tbl-fav-edit'"></app-feather-icons>
+                    </button>
+                    <button mat-icon-button color="accent" (click)="$event.stopPropagation(); deleteIdea(row)"
+                      class="tbl-action-btn" [matTooltip]="'COMMON.DELETE' | translate">
+                      <app-feather-icons [icon]="'trash-2'" [class]="'tbl-fav-delete'"></app-feather-icons>
+                    </button>
+                  </mat-cell>
+                </ng-container>
+
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns;" [style.cursor]="'pointer'" matRipple>
+                </mat-row>
+              </mat-table>
+
+              <div class="no-results" [style.display]="dataSource.filteredData.length === 0 ? '' : 'none'">
+                {{ 'IDEA_GENERATOR_PAGE.NO_RESULTS' | translate }}
+              </div>
+
+              <mat-paginator #paginator [pageSizeOptions]="[10, 25, 50, 100]" showFirstLastButtons></mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

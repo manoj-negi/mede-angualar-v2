@@ -1,0 +1,434 @@
+<section class="content">
+  <div class="content-block">
+    @for (breadscrum of breadscrums; track breadscrum) {
+    <div class="block-header">
+      <!-- breadcrumb -->
+      <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active" [itemLinks]="breadscrum.itemLinks || []" [activeItemLink]="breadscrum.activeItemLink || null">
+      </app-breadcrumb>
+    </div>
+    }
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="card">
+          <div class="materialTableHeader">
+            <div class="left">
+              <ul class="header-buttons-left ms-0">
+                <li class="tbl-title">
+                  <h2>{{ 'LEARN_PAGE.TITLE' | translate }}</h2>
+                </li>
+                <li class="tbl-search-box">
+                  <label for="search-input"><i class="material-icons search-icon">search</i></label>
+                  <input id="search-input" [placeholder]="'LEARN_PAGE.SEARCH_PLACEHOLDER' | translate" type="text"
+                    [(ngModel)]="filterQuery" (keyup)="applyFilter($event)" class="browser-default search-field"
+                    [attr.aria-label]="'LEARN_PAGE.SEARCH_PLACEHOLDER' | translate">
+                </li>
+                <li class="tbl-header-btn">
+                  <button mat-raised-button color="primary" (click)="createLearn()">
+                    {{ 'LEARN_PAGE.BUTTONS.CREATE_LEARN' | translate }}
+                  </button>
+                </li>
+                <li class="tbl-header-btn">
+                  <button mat-raised-button color="primary" (click)="createModule()">
+                    {{ 'LEARN_PAGE.BUTTONS.CREATE_MODULE' | translate }}
+                  </button>
+                </li>
+                <li class="tbl-header-btn">
+                  <button mat-raised-button color="primary" (click)="createLevel()">
+                    {{ 'LEARN_PAGE.BUTTONS.CREATE_LEVEL' | translate }}
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <div class="right">
+              <div class="right-side-btn">
+                <app-table-show-hide-column
+                  [columnDefinitions]="activeTabIndex === 0 ? learnColumnDefinitions : activeTabIndex === 1 ? moduleColumnDefinitions : levelColumnDefinitions">
+                </app-table-show-hide-column>
+
+                <button mat-icon-button
+                  (click)="activeTabIndex === 0 ? loadLearnData() : activeTabIndex === 1 ? loadModuleData() : loadLevelData()"
+                  class="tbl-header-btn col-black" [matTooltip]="'LEARN_PAGE.TOOLTIPS.REFRESH' | translate">
+                  <mat-icon>refresh</mat-icon>
+                </button>
+
+                <button mat-icon-button class="tbl-header-btn col-blue"
+                  [matTooltip]="'LEARN_PAGE.TOOLTIPS.EXPORT' | translate">
+                  <mat-icon class="material-icons-outlined">file_download</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabs Section -->
+          <mat-tab-group (selectedTabChange)="onTabChange($event)" [selectedIndex]="activeTabIndex">
+
+            <!-- Learns Tab -->
+            <mat-tab>
+              <ng-template mat-tab-label>
+                <mat-icon>book</mat-icon>
+                {{ 'LEARN_PAGE.TABS.LEARNS' | translate }}
+              </ng-template>
+
+              <div class="overflow-auto">
+                <div class="responsive_table">
+                  @if (isLoading) {
+                  <div class="loading-container">
+                    <mat-spinner diameter="50"></mat-spinner>
+                    <p>{{ 'LEARN_PAGE.LOADING.LEARNS' | translate }}</p>
+                  </div>
+                  } @else {
+                  <table mat-table [dataSource]="learnDataSource" matSort class="mat-cell advance-table">
+
+                    <!-- Checkbox Column -->
+                    <ng-container matColumnDef="select">
+                      <mat-header-cell *matHeaderCellDef>
+                        <mat-checkbox (change)="$event ? masterToggle(learnDataSource, learnSelection) : null"
+                          [checked]="learnSelection.hasValue() && isAllSelected(learnDataSource, learnSelection)"
+                          [indeterminate]="learnSelection.hasValue() && !isAllSelected(learnDataSource, learnSelection)"
+                          class="tbl-checkbox" color="primary">
+                        </mat-checkbox>
+                      </mat-header-cell>
+                      <mat-cell *matCellDef="let row">
+                        <mat-checkbox (click)="$event.stopPropagation()"
+                          (change)="$event ? learnSelection.toggle(row) : null"
+                          [checked]="learnSelection.isSelected(row)" class="tbl-checkbox" color="primary">
+                        </mat-checkbox>
+                      </mat-cell>
+                    </ng-container>
+                    <!-- Image -->
+                    <ng-container matColumnDef="knowledge_area_icon">
+                      <mat-header-cell *matHeaderCellDef>{{ 'LEARN_PAGE.TABLE.LEARN.IMAGE_KA' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let row">
+                        <img [src]="row.knowledge_area_icon" alt=" knowledge_area_icon" width="80" />
+                      </mat-cell>
+                    </ng-container>
+                    <!-- Name Column -->
+                    <ng-container matColumnDef="course_name">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'LEARN_PAGE.TABLE.LEARN.NAME' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let learn" (click)="onLearnRowClick(learn)" class="clickable">
+                        <span class="truncate-text">{{learn.course_name}}</span>
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Description Column -->
+                    <ng-container matColumnDef="course_description">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'LEARN_PAGE.TABLE.LEARN.DESCRIPTION' |
+                        translate }}</mat-header-cell>
+                      <mat-cell *matCellDef="let learn"> {{learn.course_description}} </mat-cell>
+                    </ng-container>
+
+                    <!-- Knowledge Area Column -->
+                    <ng-container matColumnDef="knowledge_area_name">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'LEARN_PAGE.TABLE.LEARN.KNOWLEDGE_AREA' |
+                        translate }}</mat-header-cell>
+                      <mat-cell *matCellDef="let learn"> {{learn.knowledge_area_name}} </mat-cell>
+                    </ng-container>
+
+                    <!-- Order Column -->
+                    <ng-container matColumnDef="sort_order">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'LEARN_PAGE.TABLE.LEARN.ORDER' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let learn"> {{learn.sort_order}} </mat-cell>
+                    </ng-container>
+
+                    <!-- Status Column -->
+                    <ng-container matColumnDef="is_active">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'LEARN_PAGE.TABLE.LEARN.STATUS' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let learn">
+                        <mat-slide-toggle [checked]="learn.is_active === 1" (change)="toggleLearnStatus(learn)">
+                          {{ learn.is_active === 1 ? ('COMMON.ACTIVE' | translate) : ('COMMON.INACTIVE' | translate) }}
+                        </mat-slide-toggle>
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Created Date Column -->
+                    <ng-container matColumnDef="updation_datetime">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'LEARN_PAGE.TABLE.LEARN.CREATED_DATE' |
+                        translate }}</mat-header-cell>
+                      <mat-cell *matCellDef="let learn"> {{learn.updation_datetime | date:'EEE dd MMM yyyy'}}
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Actions Column -->
+                    <ng-container matColumnDef="actions">
+                      <mat-header-cell *matHeaderCellDef>{{ 'LEARN_PAGE.TABLE.LEARN.ACTIONS' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let learn">
+                        <button mat-icon-button color="accent" (click)="$event.stopPropagation(); editLearn(learn)"
+                          class="tbl-action-btn">
+                          <app-feather-icons [icon]="'edit'" [class]="'tbl-fav-edit'"></app-feather-icons>
+                        </button>
+                        <button mat-icon-button color="accent" (click)="$event.stopPropagation(); deleteLearn(learn)"
+                          class="tbl-action-btn">
+                          <app-feather-icons [icon]="'trash-2'" [class]="'tbl-fav-delete'"></app-feather-icons>
+                        </button>
+                      </mat-cell>
+                    </ng-container>
+
+                    <mat-header-row *matHeaderRowDef="displayedLearnColumns"></mat-header-row>
+                    <mat-row [@rowsAnimation] *matRowDef="let row; columns: displayedLearnColumns;"></mat-row>
+                  </table>
+
+                  <mat-paginator #paginator [length]="totalRecords" [pageIndex]="currentPage" [pageSize]="pageSize"
+                    [pageSizeOptions]="pageSizeOptions">
+                  </mat-paginator>
+                  }
+                </div>
+              </div>
+            </mat-tab>
+
+            <!-- Modules Tab -->
+            <mat-tab>
+              <ng-template mat-tab-label>
+                <mat-icon>book</mat-icon>
+                {{ 'LEARN_PAGE.TABS.MODULES' | translate }}
+              </ng-template>
+
+              <div class="overflow-auto">
+                <div class="responsive_table">
+                  @if (isModuleLoading) {
+                  <div class="loading-container">
+                    <mat-spinner diameter="50"></mat-spinner>
+                    <p>{{ 'LEARN_PAGE.LOADING.MODULES' | translate }}</p>
+                  </div>
+                  } @else {
+                  <table mat-table [dataSource]="moduleDataSource" matSort class="mat-cell advance-table">
+
+                    <!-- Row Number Column -->
+                    <ng-container matColumnDef="row_number">
+                      <mat-header-cell *matHeaderCellDef>{{ 'LEARN_PAGE.TABLE.MODULE.ROW' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let module; let i = index"> {{i + 1}} </mat-cell>
+                    </ng-container>
+
+                    <!-- Image Column -->
+                    <ng-container matColumnDef="module_icon">
+                      <mat-header-cell *matHeaderCellDef>{{ 'LEARN_PAGE.TABLE.MODULE.IMAGE' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let module">
+                        <img [src]="module.module_icon || 'assets/images/default-module.png'" alt="module icon"
+                          width="50" height="50" style="object-fit: cover; border-radius: 4px;"
+                          onerror="this.src='assets/images/default-module.png'">
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Name Column -->
+                    <ng-container matColumnDef="module_name">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'LEARN_PAGE.TABLE.MODULE.NAME' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let module" (click)="onModuleRowClick(module)" class="clickable">
+                        <span class="truncate-text">{{module.module_name}}</span>
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Description Column -->
+                    <ng-container matColumnDef="module_description">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'LEARN_PAGE.TABLE.MODULE.DESCRIPTION' |
+                        translate }}</mat-header-cell>
+                      <mat-cell *matCellDef="let module"> {{module.module_description || '-'}} </mat-cell>
+                    </ng-container>
+
+                    <!-- Levels Count Column -->
+                    <ng-container matColumnDef="levels_count">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'LEARN_PAGE.TABLE.MODULE.LEVELS' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let module">
+                        {{(module.levels && module.levels.length) || (module.levels_data && module.levels_data.length)
+                        || 0}}
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Test Column (module_type) -->
+                    <ng-container matColumnDef="module_type">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'LEARN_PAGE.TABLE.MODULE.TEST' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let module">
+                        <mat-slide-toggle [checked]="module.module_type === 1" disabled>
+                          {{ module.module_type === 1 ? ('COMMON.YES' | translate) : ('COMMON.NO' | translate) }}
+                        </mat-slide-toggle>
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Pass Percentage Column -->
+                    <ng-container matColumnDef="pass_percentage">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'LEARN_PAGE.TABLE.MODULE.PASS_PERCENT' |
+                        translate }}</mat-header-cell>
+                      <mat-cell *matCellDef="let module"> {{module.pass_percentage || 0}} </mat-cell>
+                    </ng-container>
+
+                    <!-- Feedback Column -->
+                    <ng-container matColumnDef="is_feedback_required">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'LEARN_PAGE.TABLE.MODULE.FEEDBACK' |
+                        translate }}</mat-header-cell>
+                      <mat-cell *matCellDef="let module">
+                        <mat-slide-toggle [checked]="module.is_feedback_required === 1" disabled>
+                          {{ module.is_feedback_required === 1 ? ('COMMON.YES' | translate) : ('COMMON.NO' | translate)
+                          }}
+                        </mat-slide-toggle>
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Results Column -->
+                    <ng-container matColumnDef="is_show_result">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'LEARN_PAGE.TABLE.MODULE.RESULTS' |
+                        translate }}</mat-header-cell>
+                      <mat-cell *matCellDef="let module">
+                        <mat-slide-toggle [checked]="module.is_show_result === 1" disabled>
+                          {{ module.is_show_result === 1 ? ('COMMON.YES' | translate) : ('COMMON.NO' | translate) }}
+                        </mat-slide-toggle>
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Status Column -->
+                    <ng-container matColumnDef="is_active">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'LEARN_PAGE.TABLE.MODULE.STATUS' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let module">
+                        <mat-slide-toggle [checked]="module.is_active === 1" (change)="toggleModuleStatus(module)">
+                          {{ module.is_active === 1 ? ('COMMON.YES' | translate) : ('COMMON.NO' | translate) }}
+                        </mat-slide-toggle>
+                      </mat-cell>
+                    </ng-container>
+
+                    <!-- Actions Column -->
+                    <ng-container matColumnDef="actions">
+                      <mat-header-cell *matHeaderCellDef>{{ 'LEARN_PAGE.TABLE.MODULE.ACTIONS' | translate
+                        }}</mat-header-cell>
+                      <mat-cell *matCellDef="let module">
+                        <button mat-icon-button color="accent" (click)="$event.stopPropagation(); editModule(module)"
+                          class="tbl-action-btn" [matTooltip]="'COMMON.EDIT' | translate">
+                          <app-feather-icons [icon]="'edit'" [class]="'tbl-fav-edit'"></app-feather-icons>
+                        </button>
+                        <button mat-icon-button color="accent" (click)="$event.stopPropagation(); deleteModule(module)"
+                          class="tbl-action-btn" [matTooltip]="'COMMON.DELETE' | translate">
+                          <app-feather-icons [icon]="'trash-2'" [class]="'tbl-fav-delete'"></app-feather-icons>
+                        </button>
+                      </mat-cell>
+                    </ng-container>
+
+                    <mat-header-row *matHeaderRowDef="displayedModuleColumns"></mat-header-row>
+                    <mat-row [@rowsAnimation] *matRowDef="let row; columns: displayedModuleColumns;"></mat-row>
+                  </table>
+
+                  <mat-paginator #paginator [length]="totalRecords" [pageIndex]="currentPage" [pageSize]="pageSize"
+                    [pageSizeOptions]="pageSizeOptions">
+                  </mat-paginator>
+                  }
+                </div>
+              </div>
+            </mat-tab>
+
+            <!-- Levels Tab -->
+            <mat-tab>
+              <ng-template mat-tab-label>
+                <mat-icon>book</mat-icon>
+                {{ 'LEARN_PAGE.TABS.LEVELS' | translate }}
+              </ng-template>
+
+              <div class="levels-container">
+                <!-- Dropdowns Section -->
+                <div class="levels-dropdowns">
+                  <div class="dropdown-group">
+                    <mat-form-field appearance="outline" class="level-dropdown">
+                      <mat-label>{{ 'LEARN_PAGE.LEVEL.SELECT_COURSE' | translate }}</mat-label>
+                      <mat-select [(ngModel)]="selectedCourseForLevel" (selectionChange)="onCourseChangeForLevel()">
+                        <mat-option *ngFor="let course of availableCourses" [value]="course.course_id">
+                          {{course.course_name}}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="dropdown-group">
+                    <mat-form-field appearance="outline" class="level-dropdown">
+                      <mat-label>{{ 'LEARN_PAGE.LEVEL.SELECT_MODULE' | translate }}</mat-label>
+                      <mat-select [(ngModel)]="selectedModuleForLevel" (selectionChange)="onModuleChangeForLevel()">
+                        <mat-option *ngFor="let module of availableModules" [value]="module.module_id">
+                          {{module.module_name}}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </div>
+
+                <!-- Cards Section -->
+                <div class="levels-cards">
+                  @if (isLevelLoading) {
+                  <div class="loading-container">
+                    <mat-spinner diameter="50"></mat-spinner>
+                    <p>{{ 'LEARN_PAGE.LOADING.LEVELS' | translate }}</p>
+                  </div>
+                  } @else {
+                  <div class="level-cards-grid">
+                    @for (level of levelDataSource.data; track level.level_id) {
+                    <div class="level-card" [class.locked]="level.locked === 1" [class.inactive]="level.status === 0">
+                      <div class="level-card-header">
+                        <div class="level-icon">
+                          <mat-icon [class.intro-icon]="level.level_type === 'intro'"
+                            [class.content-icon]="level.level_type === 'content'"
+                            [class.end-icon]="level.level_type === 'end'">
+                            {{level.icon}}
+                          </mat-icon>
+                        </div>
+                        <div class="level-info">
+                          <h3 class="level-title">{{level.name}}</h3>
+                          <p class="level-subtitle">
+                            @if (level.level_type === 'intro') {
+                            {{ 'LEARN_PAGE.LEVEL.TYPES.INTRO' | translate }}
+                            } @else if (level.level_type === 'content') {
+                            {{ 'LEARN_PAGE.LEVEL.TYPES.LEVEL' | translate }}
+                            } @else if (level.level_type === 'end') {
+                            {{ 'LEARN_PAGE.LEVEL.TYPES.BADGE' | translate }}
+                            }
+                          </p>
+                        </div>
+                        @if (level.level_type === 'content') {
+                        <div class="level-actions">
+                          <button mat-icon-button [matMenuTriggerFor]="levelMenu" (click)="$event.stopPropagation()">
+                            <mat-icon>more_vert</mat-icon>
+                          </button>
+                          <mat-menu #levelMenu="matMenu">
+                            <button mat-menu-item (click)="editLevel(level)">
+                              <mat-icon>edit</mat-icon>
+                              <span>{{ 'COMMON.EDIT' | translate }}</span>
+                            </button>
+                            <button mat-menu-item (click)="deleteLevel(level)">
+                              <mat-icon>delete</mat-icon>
+                              <span>{{ 'COMMON.DELETE' | translate }}</span>
+                            </button>
+                          </mat-menu>
+                        </div>
+                        }
+                      </div>
+                      <div class="level-card-content">
+                        <p class="level-description">{{level.description}}</p>
+                        <div class="level-status">
+                          <span class="status-badge" [class.active]="level.status === 1"
+                            [class.inactive]="level.status === 0">
+                            {{ level.status === 1 ? ('COMMON.ACTIVE' | translate) : ('COMMON.INACTIVE' | translate) }}
+                          </span>
+                          @if (level.locked === 1) {
+                          <span class="locked-badge">
+                            <mat-icon>lock</mat-icon>
+                            {{ 'COMMON.LOCKED' | translate }}
+                          </span>
+                          }
+                        </div>
+                      </div>
+                    </div>
+                    }
+                  </div>
+                  }
+                </div>
+              </div>
+            </mat-tab>
+
+          </mat-tab-group>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

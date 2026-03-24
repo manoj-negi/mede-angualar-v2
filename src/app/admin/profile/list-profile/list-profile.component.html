@@ -1,0 +1,291 @@
+<div class="row clearfix mt-4">
+  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+    <section class="content">
+      <div class="content-block">
+        <div class="block-header">
+          @for (breadscrum of breadscrums; track breadscrum) {
+          <app-breadcrumb
+            [title]="breadscrum.title"
+            [items]="breadscrum.items"
+            [active_item]="breadscrum.active"
+            [itemLinks]="breadscrum.itemLinks || []"
+            [activeItemLink]="breadscrum.activeItemLink || null"
+          ></app-breadcrumb>
+          }
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <!-- Action Buttons -->
+          <div class="d-flex flex-wrap align-items-center mb-4">
+            <button mat-flat-button color="primary" class="me-2 mb-2" (click)="createExpertise()">
+              <mat-icon>add</mat-icon> {{ 'PROFILE_PAGE.BUTTONS.CREATE_EXPERTISE' | translate }}
+            </button>
+            <button mat-flat-button color="primary" class="me-2 mb-2" (click)="createQualification()">
+              <mat-icon>add</mat-icon> {{ 'PROFILE_PAGE.BUTTONS.CREATE_QUALIFICATION' | translate }}
+            </button>
+            <button mat-flat-button color="primary" class="me-2 mb-2" (click)="createCertification()">
+              <mat-icon>add</mat-icon> {{ 'PROFILE_PAGE.BUTTONS.CREATE_CERTIFICATION' | translate }}
+            </button>
+            <div class="flex-grow-1"></div>
+          </div>
+
+          <!-- Tabs -->
+          <mat-tab-group animationDuration="0ms" (selectedTabChange)="onTabChange($event)" [selectedIndex]="activeTabIndex">
+            <!-- Expertise Tab -->
+            <mat-tab>
+              <ng-template mat-tab-label>
+                <mat-icon class="me-2">school</mat-icon>
+                {{ 'PROFILE_PAGE.TABS.EXPERTISE' | translate }} ({{ expertiseDataSource.data.length }})
+              </ng-template>
+
+              <div class="d-flex flex-wrap align-items-center mb-4 mt-3">
+                <div class="flex-grow-1"></div>
+                <mat-form-field appearance="outline" class="mb-2" style="min-width: 300px;">
+                  <mat-label>{{ 'PROFILE_PAGE.SEARCH' | translate }}</mat-label>
+                  <mat-icon matPrefix>search</mat-icon>
+                  <input matInput #expertiseFilter (keyup)="applyExpertiseFilter($event)" [placeholder]="'PROFILE_PAGE.SEARCH_PLACEHOLDER' | translate">
+                </mat-form-field>
+              </div>
+
+              <!-- Loading State -->
+              <div *ngIf="expertiseLoading" class="text-center py-4">
+                <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+                <p class="mt-2">{{ 'PROFILE_PAGE.LOADING.EXPERTISE' | translate }}</p>
+              </div>
+
+              <!-- Error State -->
+              <div *ngIf="expertiseError && !expertiseLoading" class="alert alert-danger" role="alert">
+                <mat-icon>error</mat-icon>
+                {{ expertiseError }}
+              </div>
+
+              <!-- Data Table -->
+              <div *ngIf="!expertiseLoading && !expertiseError" class="table-responsive mat-elevation-z2">
+                <table mat-table [dataSource]="expertiseDataSource" matSort #expertiseSort="matSort">
+                  <ng-container matColumnDef="name">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PROFILE_PAGE.TABLE.NAME' | translate }}</th>
+                    <td mat-cell *matCellDef="let item" (click)="onExpertiseRowClick(item)" style="cursor: pointer;">{{ item.expertise_name }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="description">
+                    <th mat-header-cell *matHeaderCellDef>{{ 'PROFILE_PAGE.TABLE.DESCRIPTION' | translate }}</th>
+                    <td mat-cell *matCellDef="let item" (click)="$event.stopPropagation()">{{ item.expertise_description }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="active">
+                    <th mat-header-cell *matHeaderCellDef>{{ 'PROFILE_PAGE.TABLE.ACTIVE' | translate }}</th>
+                    <td mat-cell *matCellDef="let item" (click)="$event.stopPropagation()">
+                      <span class="badge" [ngClass]="item.isActive() ? 'badge-success' : 'badge-danger'">
+                        {{ item.isActive() ? ('PROFILE_PAGE.TABLE.ACTIVE' | translate) : ('PROFILE_PAGE.TABLE.INACTIVE' | translate) }}
+                      </span>
+                    </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef>{{ 'PROFILE_PAGE.TABLE.ACTIONS' | translate }}</th>
+                    <td mat-cell *matCellDef="let item" class="text-end" (click)="$event.stopPropagation()">
+                      <button mat-icon-button color="accent" (click)="editExpertise(item)" [matTooltip]="'PROFILE_PAGE.TABLE.EDIT_EXPERTISE' | translate">
+                        <mat-icon>edit</mat-icon>
+                      </button>
+                      <button mat-icon-button color="warn" (click)="deleteExpertise(item)" [matTooltip]="'PROFILE_PAGE.TABLE.DELETE_EXPERTISE' | translate">
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                    </td>
+                  </ng-container>
+
+                  <tr mat-header-row *matHeaderRowDef="expertiseColumns"></tr>
+                  <tr mat-row *matRowDef="let row; columns: expertiseColumns;"></tr>
+
+                  <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell p-4 text-center text-muted" [attr.colspan]="expertiseColumns.length">
+                      {{ 'PROFILE_PAGE.TABLE.NO_EXPERTISE' | translate }}
+                    </td>
+                  </tr>
+                </table>
+              </div>
+
+              <!-- Pagination -->
+              <mat-paginator 
+                *ngIf="!expertiseLoading && !expertiseError" 
+                #expertisePaginator
+                [length]="expertiseDataSource.data.length" 
+                [pageIndex]="0" 
+                [pageSize]="25"
+                [pageSizeOptions]="[10, 25, 50, 100]">
+              </mat-paginator>
+            </mat-tab>
+
+            <!-- Qualification Tab -->
+            <mat-tab>
+              <ng-template mat-tab-label>
+                <mat-icon class="me-2">workspace_premium</mat-icon>
+                {{ 'PROFILE_PAGE.TABS.QUALIFICATION' | translate }} ({{ qualificationDataSource.data.length }})
+              </ng-template>
+
+              <div class="d-flex flex-wrap align-items-center mb-4 mt-3">
+                <div class="flex-grow-1"></div>
+                <mat-form-field appearance="outline" class="mb-2" style="min-width: 300px;">
+                  <mat-label>{{ 'PROFILE_PAGE.SEARCH' | translate }}</mat-label>
+                  <mat-icon matPrefix>search</mat-icon>
+                  <input matInput #qualificationFilter (keyup)="applyQualificationFilter($event)" [placeholder]="'PROFILE_PAGE.SEARCH_PLACEHOLDER' | translate">
+                </mat-form-field>
+              </div>
+
+              <!-- Loading State -->
+              <div *ngIf="qualificationLoading" class="text-center py-4">
+                <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+                <p class="mt-2">{{ 'PROFILE_PAGE.LOADING.QUALIFICATION' | translate }}</p>
+              </div>
+
+              <!-- Error State -->
+              <div *ngIf="qualificationError && !qualificationLoading" class="alert alert-danger" role="alert">
+                <mat-icon>error</mat-icon>
+                {{ qualificationError }}
+              </div>
+
+              <!-- Data Table -->
+              <div *ngIf="!qualificationLoading && !qualificationError" class="table-responsive mat-elevation-z2">
+                <table mat-table [dataSource]="qualificationDataSource" matSort #qualificationSort="matSort">
+                  <ng-container matColumnDef="name">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PROFILE_PAGE.TABLE.NAME' | translate }}</th>
+                    <td mat-cell *matCellDef="let item" (click)="onQualificationRowClick(item)" style="cursor: pointer;">{{ item.qualification_name }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="description">
+                    <th mat-header-cell *matHeaderCellDef>{{ 'PROFILE_PAGE.TABLE.DESCRIPTION' | translate }}</th>
+                    <td mat-cell *matCellDef="let item" (click)="$event.stopPropagation()">{{ item.qualification_description }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="active">
+                    <th mat-header-cell *matHeaderCellDef>{{ 'PROFILE_PAGE.TABLE.ACTIVE' | translate }}</th>
+                    <td mat-cell *matCellDef="let item" (click)="$event.stopPropagation()">
+                      <span class="badge" [ngClass]="item.isActive() ? 'badge-success' : 'badge-danger'">
+                        {{ item.isActive() ? ('PROFILE_PAGE.TABLE.ACTIVE' | translate) : ('PROFILE_PAGE.TABLE.INACTIVE' | translate) }}
+                      </span>
+                    </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef>{{ 'PROFILE_PAGE.TABLE.ACTIONS' | translate }}</th>
+                    <td mat-cell *matCellDef="let item" class="text-end" (click)="$event.stopPropagation()">
+                      <button mat-icon-button color="accent" (click)="editQualification(item)" [matTooltip]="'PROFILE_PAGE.TABLE.EDIT_QUALIFICATION' | translate">
+                        <mat-icon>edit</mat-icon>
+                      </button>
+                      <button mat-icon-button color="warn" (click)="deleteQualification(item)" [matTooltip]="'PROFILE_PAGE.TABLE.DELETE_QUALIFICATION' | translate">
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                    </td>
+                  </ng-container>
+
+                  <tr mat-header-row *matHeaderRowDef="qualificationColumns"></tr>
+                  <tr mat-row *matRowDef="let row; columns: qualificationColumns;"></tr>
+
+                  <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell p-4 text-center text-muted" [attr.colspan]="qualificationColumns.length">
+                      {{ 'PROFILE_PAGE.TABLE.NO_QUALIFICATION' | translate }}
+                    </td>
+                  </tr>
+                </table>
+              </div>
+
+              <!-- Pagination -->
+              <mat-paginator 
+                *ngIf="!qualificationLoading && !qualificationError" 
+                #qualificationPaginator
+                [length]="qualificationDataSource.data.length" 
+                [pageIndex]="0" 
+                [pageSize]="25"
+                [pageSizeOptions]="[10, 25, 50, 100]">
+              </mat-paginator>
+            </mat-tab>
+
+            <!-- Certification Tab -->
+            <mat-tab>
+              <ng-template mat-tab-label>
+                <mat-icon class="me-2">verified</mat-icon>
+                {{ 'PROFILE_PAGE.TABS.CERTIFICATION' | translate }} ({{ certificationDataSource.data.length }})
+              </ng-template>
+
+              <div class="d-flex flex-wrap align-items-center mb-4 mt-3">
+                <div class="flex-grow-1"></div>
+                <mat-form-field appearance="outline" class="mb-2" style="min-width: 300px;">
+                  <mat-label>{{ 'PROFILE_PAGE.SEARCH' | translate }}</mat-label>
+                  <mat-icon matPrefix>search</mat-icon>
+                  <input matInput #certificationFilter (keyup)="applyCertificationFilter($event)" [placeholder]="'PROFILE_PAGE.SEARCH_PLACEHOLDER' | translate">
+                </mat-form-field>
+              </div>
+
+              <!-- Loading State -->
+              <div *ngIf="certificationLoading" class="text-center py-4">
+                <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+                <p class="mt-2">{{ 'PROFILE_PAGE.LOADING.CERTIFICATION' | translate }}</p>
+              </div>
+
+              <!-- Error State -->
+              <div *ngIf="certificationError && !certificationLoading" class="alert alert-danger" role="alert">
+                <mat-icon>error</mat-icon>
+                {{ certificationError }}
+              </div>
+
+              <!-- Data Table -->
+              <div *ngIf="!certificationLoading && !certificationError" class="table-responsive mat-elevation-z2">
+                <table mat-table [dataSource]="certificationDataSource" matSort #certificationSort="matSort">
+                  <ng-container matColumnDef="name">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PROFILE_PAGE.TABLE.NAME' | translate }}</th>
+                    <td mat-cell *matCellDef="let item" (click)="onCertificationRowClick(item)" style="cursor: pointer;">{{ item.certification_name }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="description">
+                    <th mat-header-cell *matHeaderCellDef>{{ 'PROFILE_PAGE.TABLE.DESCRIPTION' | translate }}</th>
+                    <td mat-cell *matCellDef="let item" (click)="$event.stopPropagation()">{{ item.certification_description }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="active">
+                    <th mat-header-cell *matHeaderCellDef>{{ 'PROFILE_PAGE.TABLE.ACTIVE' | translate }}</th>
+                    <td mat-cell *matCellDef="let item" (click)="$event.stopPropagation()">
+                      <span class="badge" [ngClass]="item.isActive() ? 'badge-success' : 'badge-danger'">
+                        {{ item.isActive() ? ('PROFILE_PAGE.TABLE.ACTIVE' | translate) : ('PROFILE_PAGE.TABLE.INACTIVE' | translate) }}
+                      </span>
+                    </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef>{{ 'PROFILE_PAGE.TABLE.ACTIONS' | translate }}</th>
+                    <td mat-cell *matCellDef="let item" class="text-end" (click)="$event.stopPropagation()">
+                      <button mat-icon-button color="accent" (click)="editCertification(item)" [matTooltip]="'PROFILE_PAGE.TABLE.EDIT_CERTIFICATION' | translate">
+                        <mat-icon>edit</mat-icon>
+                      </button>
+                      <button mat-icon-button color="warn" (click)="deleteCertification(item)" [matTooltip]="'PROFILE_PAGE.TABLE.DELETE_CERTIFICATION' | translate">
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                    </td>
+                  </ng-container>
+
+                  <tr mat-header-row *matHeaderRowDef="certificationColumns"></tr>
+                  <tr mat-row *matRowDef="let row; columns: certificationColumns;"></tr>
+
+                  <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell p-4 text-center text-muted" [attr.colspan]="certificationColumns.length">
+                      {{ 'PROFILE_PAGE.TABLE.NO_CERTIFICATION' | translate }}
+                    </td>
+                  </tr>
+                </table>
+              </div>
+
+              <!-- Pagination -->
+              <mat-paginator 
+                *ngIf="!certificationLoading && !certificationError" 
+                #certificationPaginator
+                [length]="certificationDataSource.data.length" 
+                [pageIndex]="0" 
+                [pageSize]="25"
+                [pageSizeOptions]="[10, 25, 50, 100]">
+              </mat-paginator>
+            </mat-tab>
+          </mat-tab-group>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

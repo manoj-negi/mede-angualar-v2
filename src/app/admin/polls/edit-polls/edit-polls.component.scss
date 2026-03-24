@@ -1,0 +1,89 @@
+.add-poll-dashboard {
+    padding: 20px;
+  }
+  
+  .add-poll-main {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .dashboard-header {
+    margin-bottom: 20px;
+  }
+  
+  .add-poll-body {
+    display: flex;
+    gap: 20px;
+  }
+  
+  .add-poll-card {
+    flex: 1;
+  }
+  
+  .add-poll-form {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .inputs-row {
+    margin-bottom: 20px;
+  }
+  
+  .poll-field {
+    width: 100%;
+  }
+  
+  .poll-tabs {
+    margin-bottom: 20px;
+  }
+  
+  .tab-section {
+    padding: 20px;
+  }
+  
+  .setup-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  
+  .setup-label {
+    margin-right: 20px;
+    font-weight: 500;
+  }
+  
+  .poll-type-group,
+  .answers-group,
+  .status-group {
+    display: flex;
+    gap: 20px;
+  }
+  
+  .actions-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  
+  .poll-summary-panel {
+    width: 300px;
+    border-left: 1px solid #ccc;
+    padding-left: 20px;
+  }
+  
+  .poll-summary {
+    h3 {
+      margin-top: 0;
+    }
+  }
+  
+  .summary-section {
+    margin-bottom: 20px;
+  }
+  
+  .summary-title {
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+  
+  

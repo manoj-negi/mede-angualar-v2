@@ -1,0 +1,86 @@
+<section class="content">
+    <div class="container-fluid">
+      <div class="dashboard-header">
+        <app-breadcrumb [title]="breadscrums[0].title" [items]="breadscrums[0].items" [active_item]="breadscrums[0].active" [itemLinks]="breadscrums[0].itemLinks || []" [activeItemLink]="breadscrums[0].activeItemLink || null">
+        </app-breadcrumb>
+      </div>
+  
+      <div class="card">
+        <div class="card-body">
+          <h2 class="card-title mb-4">{{ 'PUSH_NOTIFICATION_PAGE.TITLE' | translate }}</h2>
+  
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>{{ 'PUSH_NOTIFICATION_PAGE.FIELDS.TYPE' | translate }}</mat-label>
+                <mat-select [(ngModel)]="selectedType">
+                  <mat-option value="General">{{ 'PUSH_NOTIFICATION_PAGE.TYPE.GENERAL' | translate }}</mat-option>
+                  <mat-option value="Alert">{{ 'PUSH_NOTIFICATION_PAGE.TYPE.ALERT' | translate }}</mat-option>
+                  <mat-option value="Reminder">{{ 'PUSH_NOTIFICATION_PAGE.TYPE.REMINDER' | translate }}</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col-md-6 mb-3">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>{{ 'PUSH_NOTIFICATION_PAGE.FIELDS.TITLE' | translate }}</mat-label>
+                <input matInput [(ngModel)]="title" [placeholder]="'PUSH_NOTIFICATION_PAGE.FIELDS.TITLE_PLACEHOLDER' | translate">
+              </mat-form-field>
+            </div>
+          </div>
+  
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>{{ 'PUSH_NOTIFICATION_PAGE.FIELDS.SENDER' | translate }}</mat-label>
+                <mat-select [(ngModel)]="sender">
+                  <mat-option value="Admin">{{ 'PUSH_NOTIFICATION_PAGE.SENDER.ADMIN' | translate }}</mat-option>
+                  <mat-option value="System">{{ 'PUSH_NOTIFICATION_PAGE.SENDER.SYSTEM' | translate }}</mat-option>
+                  <mat-option value="HR Department">{{ 'PUSH_NOTIFICATION_PAGE.SENDER.HR_DEPARTMENT' | translate }}</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col-md-6 mb-3">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>{{ 'PUSH_NOTIFICATION_PAGE.FIELDS.MESSAGE' | translate }}</mat-label>
+                <textarea matInput [(ngModel)]="message" [placeholder]="'PUSH_NOTIFICATION_PAGE.FIELDS.MESSAGE_PLACEHOLDER' | translate" rows="3"></textarea>
+              </mat-form-field>
+            </div>
+          </div>
+  
+          <hr class="my-4">
+  
+          <div class="mb-3">
+            <label class="form-label d-block mb-2">{{ 'PUSH_NOTIFICATION_PAGE.FIELDS.ASSIGN_BASED_ON' | translate }}</label>
+            <mat-radio-group [(ngModel)]="assignmentType" (ngModelChange)="onAssignmentTypeChange()">
+              <mat-radio-button value="departments" class="me-4">{{ 'PUSH_NOTIFICATION_PAGE.FIELDS.DEPARTMENTS' | translate }}</mat-radio-button>
+              <mat-radio-button value="roles">{{ 'PUSH_NOTIFICATION_PAGE.FIELDS.ROLES' | translate }}</mat-radio-button>
+            </mat-radio-group>
+          </div>
+  
+          <div class="mb-3">
+            <mat-slide-toggle [(ngModel)]="assignToAll">
+              {{ getAllLabel() }}
+            </mat-slide-toggle>
+          </div>
+  
+          <div class="row">
+            <div class="col-md-12 mb-3">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>{{ getSelectLabel() }}</mat-label>
+                <mat-select [(ngModel)]="selectedItems" [disabled]="assignToAll" multiple>
+                  <mat-option *ngFor="let item of getAvailableItems()" [value]="item">
+                    {{ item }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+  
+          <div class="d-flex justify-content-end">
+            <button mat-stroked-button type="button" (click)="onCancel()" class="me-2">{{ 'COMMON.CANCEL' | translate }}</button>
+            <button mat-flat-button color="primary" type="button" (click)="onSend()">{{ 'PUSH_NOTIFICATION_PAGE.ACTIONS.SEND' | translate }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

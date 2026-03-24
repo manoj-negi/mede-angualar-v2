@@ -1,0 +1,230 @@
+<section class="content">
+  <div class="content-block">
+    @for (breadscrum of breadscrums; track breadscrum) {
+    <div class="block-header">
+      <!-- breadcrumb -->
+      <app-breadcrumb
+        [title]="breadscrum.title"
+        [items]="breadscrum.items"
+        [active_item]="breadscrum.active"
+        [itemLinks]="breadscrum.itemLinks || []"
+        [activeItemLink]="breadscrum.activeItemLink || null">
+      </app-breadcrumb>
+    </div>
+    }
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="card">
+          <div class="materialTableHeader">
+            <div class="left">
+              <ul class="header-buttons-left ms-0">
+                <li class="tbl-title">
+                  <h2>{{ 'NEWS_PAGE.TITLE' | translate }}</h2>
+                </li>
+                <li class="tbl-search-box">
+                  <label for="search-input"><i class="material-icons search-icon">search</i></label>
+                  <input id="search-input" [placeholder]="'NEWS_PAGE.SEARCH_PLACEHOLDER' | translate" type="text"
+                    #filter (keyup)="applyFilter($event)" class="browser-default search-field"
+                    [attr.aria-label]="'NEWS_PAGE.SEARCH_PLACEHOLDER' | translate">
+                </li>
+              </ul>
+            </div>
+            <div class="right">
+              <div class="right-side-btn">
+                <button mat-icon-button [hidden]=!selection.hasValue() (click)="removeSelectedRows()"
+                  class="tbl-header-btn col-red" [matTooltip]="'NEWS_PAGE.TOOLTIPS.DELETE' | translate">
+                  <mat-icon>delete_outline</mat-icon>
+                </button>
+
+                <!-- Add (green) -->
+                <button mat-icon-button (click)="addNew()" class="tbl-header-btn col-green"
+                  [matTooltip]="'NEWS_PAGE.TOOLTIPS.ADD' | translate">
+                  <mat-icon class="add-icon">add_circle_outline</mat-icon>
+                </button>
+
+                <!-- Refresh -->
+                <button mat-icon-button (click)="refresh()" class="tbl-header-btn col-black"
+                  [matTooltip]="'NEWS_PAGE.TOOLTIPS.REFRESH' | translate">
+                  <mat-icon>refresh</mat-icon>
+                </button>
+
+                <!-- Show / Hide columns -->
+                <app-table-show-hide-column [columnDefinitions]="columnDefinitions"></app-table-show-hide-column>
+
+                <!-- Export / Download -->
+                <button mat-icon-button (click)="exportExcel()" class="tbl-header-btn col-blue"
+                  [matTooltip]="'NEWS_PAGE.TOOLTIPS.EXPORT' | translate">
+                  <mat-icon class="material-icons-outlined">file_download</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="overflow-auto">
+            <div class="responsive_table">
+              <table mat-table [dataSource]="dataSource" matSort class="mat-cell advance-table">
+
+                <!-- Checkbox Column -->
+                <ng-container matColumnDef="select">
+                  <mat-header-cell *matHeaderCellDef>
+                    <mat-checkbox (change)="$event ? masterToggle() : null"
+                      [checked]="selection.hasValue() && isAllSelected()" color="primary"
+                      [indeterminate]="selection.hasValue() && !isAllSelected()" class="tbl-checkbox">
+                    </mat-checkbox>
+                  </mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? selection.toggle(row) : null"
+                      [checked]="selection.isSelected(row)" class="tbl-checkbox" color="primary">
+                    </mat-checkbox>
+                  </mat-cell>
+                </ng-container>
+
+                <!-- ID -->
+                <!-- <ng-container matColumnDef="id">
+    <mat-header-cell *matHeaderCellDef mat-sort-header> ID </mat-header-cell>
+    <mat-cell *matCellDef="let row">{{ row.id }}</mat-cell>
+  </ng-container> -->
+
+
+
+
+                <!-- Title -->
+                <ng-container matColumnDef="title">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'NEWS_PAGE.TABLE.TITLE' | translate
+                    }}</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    <span class="truncate-text">{{ row.title }}</span>
+                  </mat-cell>
+                </ng-container>
+
+                <!-- Author -->
+                <ng-container matColumnDef="owner_name">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'NEWS_PAGE.TABLE.AUTHOR' | translate
+                    }}</mat-header-cell>
+                  <mat-cell *matCellDef="let row">{{ row.owner_name }}</mat-cell>
+                </ng-container>
+
+                <!-- Like Count -->
+                <ng-container matColumnDef="like_count">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'NEWS_PAGE.TABLE.LIKE_COUNT' | translate
+                    }}</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    <span class="truncate-text">{{ row.like_count }}</span>
+                  </mat-cell>
+                </ng-container>
+
+                <!-- Comment Count -->
+                <ng-container matColumnDef="comment_count">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'NEWS_PAGE.TABLE.COMMENT_COUNT' | translate
+                    }}</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    <span class="truncate-text">{{ row.comment_count }}</span>
+                  </mat-cell>
+                </ng-container>
+                <!-- content_read_by -->
+                <ng-container matColumnDef="content_read_by">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'NEWS_PAGE.TABLE.CONTENT_READ_BY' | translate
+                    }}</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    <span class="truncate-text">{{ row.content_read_by }}</span>
+                  </mat-cell>
+                </ng-container>
+
+                <!-- Published Date -->
+                <ng-container matColumnDef="create_date">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>
+                    {{ 'NEWS_PAGE.TABLE.DATE' | translate }} </mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    {{ row.create_date | date:'EEE dd MMM yyyy' }}
+                  </mat-cell>
+                </ng-container>
+
+                <!-- Actions -->
+                <ng-container matColumnDef="actions">
+                  <mat-header-cell *matHeaderCellDef>{{ 'NEWS_PAGE.TABLE.ACTIONS' | translate }}</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    <button mat-icon-button color="accent" (click)="$event.stopPropagation(); editCall(row)">
+                      <app-feather-icons [icon]="'edit'" [class]="'tbl-fav-edit'"></app-feather-icons>
+                    </button>
+                    <button mat-icon-button color="accent" (click)="$event.stopPropagation(); deleteItem(row)">
+                      <app-feather-icons [icon]="'trash-2'" [class]="'tbl-fav-delete'"></app-feather-icons>
+                    </button>
+                  </mat-cell>
+                </ng-container>
+
+                <!-- Header + Row -->
+                <mat-header-row *matHeaderRowDef="getDisplayedColumns()"></mat-header-row>
+                <mat-row [@rowsAnimation] *matRowDef="let row; columns: getDisplayedColumns();" (click)="editCall(row)"
+                  matRipple>
+                </mat-row>
+              </table>
+
+              <!-- Loading spinner -->
+              @if (isLoading) {
+              <div class="tbl-spinner">
+                <mat-progress-spinner color="primary" [diameter]="40" mode="indeterminate">
+                </mat-progress-spinner>
+              </div>
+              }
+              <!-- context menu start -->
+              <div style="visibility: hidden; position: fixed" [style.left]="contextMenuPosition.x"
+                [style.top]="contextMenuPosition.y" [matMenuTriggerFor]="contextMenu">
+              </div>
+              <mat-menu #contextMenu="matMenu">
+                <ng-template matMenuContent let-item="item">
+                  <button mat-menu-item (click)="addNew()">
+                    <mat-icon>add_box</mat-icon>
+                    <span>{{ 'NEWS_PAGE.CONTEXT_MENU.ADD_RECORD' | translate }}</span>
+                  </button>
+                  <button mat-menu-item (click)="editCall(item)">
+                    <mat-icon>create</mat-icon>
+                    <span>{{ 'NEWS_PAGE.CONTEXT_MENU.EDIT_RECORD' | translate }}</span>
+                  </button>
+                  <button mat-menu-item (click)="deleteItem(item)">
+                    <mat-icon>delete</mat-icon>
+                    <span>{{ 'NEWS_PAGE.CONTEXT_MENU.DELETE_RECORD' | translate }}</span>
+                  </button>
+                  <button mat-menu-item (click)="refresh()">
+                    <mat-icon>refresh</mat-icon>
+                    <span>{{ 'NEWS_PAGE.CONTEXT_MENU.REFRESH_RECORD' | translate }}</span>
+                  </button>
+                  <button mat-menu-item disabled>
+                    <mat-icon>no_encryption</mat-icon>
+                    <span>{{ 'NEWS_PAGE.CONTEXT_MENU.DISABLE' | translate }}</span>
+                  </button>
+                  <button mat-menu-item [matMenuTriggerFor]="nestedmenu">
+                    <mat-icon>list_alt</mat-icon>
+                    <span>{{ 'NEWS_PAGE.CONTEXT_MENU.NESTED_MENU' | translate }}</span>
+                  </button>
+                </ng-template>
+              </mat-menu>
+              <mat-menu #nestedmenu="matMenu">
+                <button mat-menu-item>
+                  <mat-icon>mail_outline</mat-icon>
+                  <span>{{ 'NEWS_PAGE.CONTEXT_MENU.ITEM_1' | translate }}</span>
+                </button>
+                <button mat-menu-item>
+                  <mat-icon>call</mat-icon>
+                  <span>{{ 'NEWS_PAGE.CONTEXT_MENU.ITEM_2' | translate }}</span>
+                </button>
+                <button mat-menu-item>
+                  <mat-icon>chat</mat-icon>
+                  <span>{{ 'NEWS_PAGE.CONTEXT_MENU.ITEM_3' | translate }}</span>
+                </button>
+              </mat-menu>
+              <!-- context menu end -->
+
+              @if (isLoading) {
+              <div class="no-results" [style.display]="dataSource.data.length === 0 ? '' : 'none'">
+                {{ 'NEWS_PAGE.NO_RESULTS' | translate }}
+              </div>
+              }
+              <mat-paginator #paginator [length]="totalRecords" [pageIndex]="currentPage" [pageSize]="pageSize"
+                [pageSizeOptions]="pageSizeOptions">
+              </mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

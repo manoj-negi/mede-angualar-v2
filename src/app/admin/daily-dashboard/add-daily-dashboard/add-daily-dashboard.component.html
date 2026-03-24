@@ -1,0 +1,117 @@
+<section class="content">
+  <div class="content-block">
+    <div class="block-header">
+      <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <app-breadcrumb
+            [title]="'DAILY_DASHBOARD_FORM.TITLE'"
+            [items]="['DAILY_DASHBOARD_FORM.BREADCRUMB.DASHBOARD']"
+            [active_item]="'DAILY_DASHBOARD_FORM.BREADCRUMB.ACTIVE'"
+            [itemLinks]="['/admin/daily-dashboard/list']"
+            [activeItemLink]="'/admin/daily-dashboard/add'">
+          </app-breadcrumb>
+        </div>
+      </div>
+    </div>
+
+    <div class="row clearfix">
+      <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+        <div class="card">
+    <div class="header">
+            <h2>{{ 'DAILY_DASHBOARD_FORM.CARD_TITLE' | translate }}</h2>
+          </div>
+          <div class="body">
+            <form class="m-4" [formGroup]="dashboardForm" (ngSubmit)="onSubmit()">
+
+              <div class="row">
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'DAILY_DASHBOARD_FORM.FIELDS.DATE' | translate }}</mat-label>
+                    <input matInput [matDatepicker]="picker" formControlName="date" required />
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'DAILY_DASHBOARD_FORM.FIELDS.ARRIVING' | translate }}</mat-label>
+                    <input matInput type="number" formControlName="arrivingGuest" required />
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'DAILY_DASHBOARD_FORM.FIELDS.DEPARTING' | translate }}</mat-label>
+                    <input matInput type="number" formControlName="departingGuest" required />
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'DAILY_DASHBOARD_FORM.FIELDS.TOTAL' | translate }}</mat-label>
+                    <input matInput type="number" formControlName="totalGuest" required />
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <hr>
+
+              <div formArrayName="countries">
+                <div *ngFor="let countryGroup of countriesArray.controls; let i = index" 
+                     [formGroupName]="i"
+                     class="row align-items-center">
+
+                  <div class="col-xl-5 col-lg-5 col-md-12 col-sm-12 mb-3">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>{{ 'DAILY_DASHBOARD_FORM.FIELDS.COUNTRY' | translate }}</mat-label>
+                      <mat-select formControlName="country" required>
+                        <mat-option *ngFor="let country of countries" [value]="country.country_name || country.name">
+                          {{ country.country_name || country.name }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-xl-5 col-lg-5 col-md-12 col-sm-12 mb-3">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>{{ 'DAILY_DASHBOARD_FORM.FIELDS.COUNTRY_GUESTS' | translate }}</mat-label>
+                      <input matInput type="number" formControlName="countryGuests" required />
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-xl-2 col-lg-2 col-md-12 col-sm-12 mb-3">
+                    <button mat-icon-button type="button" (click)="removeCountry(i)" *ngIf="countriesArray.length > 1"
+                      [attr.aria-label]="'DAILY_DASHBOARD_FORM.BUTTONS.REMOVE_COUNTRY' | translate">
+                      <mat-icon color="warn">delete</mat-icon>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-3">
+                   <button mat-stroked-button color="primary" type="button" (click)="addCountry()">
+                      <mat-icon>add</mat-icon> {{ 'DAILY_DASHBOARD_FORM.BUTTONS.ADD_COUNTRY' | translate }}
+                    </button>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mt-3">
+                  <button mat-flat-button color="primary" type="submit" [disabled]="isLoading" class="me-2">
+                    {{ 'DAILY_DASHBOARD_FORM.BUTTONS.SAVE' | translate }}
+                  </button>
+                  <button mat-flat-button color="warn" type="button" (click)="onCancel()" [disabled]="isLoading">
+                    {{ 'DAILY_DASHBOARD_FORM.BUTTONS.CANCEL' | translate }}
+                  </button>
+                </div>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,203 @@
+<section class="add-poll-dashboard content">
+  <div class="add-poll-main">
+    <!-- Breadcrumb/Header -->
+    <div class="dashboard-header">
+      <app-breadcrumb
+        [title]="'POLL_FORM.ADD.PAGE_TITLE'"
+        [items]="['MENUITEMS.POLLS.TEXT']"
+        [active_item]="'POLL_FORM.ADD.PAGE_TITLE'"
+        [itemLinks]="['/admin/polls/list']"
+        [activeItemLink]="'/admin/polls/add-polls'">
+      </app-breadcrumb>
+    </div>
+
+    <div class="add-poll-body">
+      <!-- Poll Form Area -->
+      <mat-card class="add-poll-card">
+        <mat-card-header>
+          <mat-card-title>{{ 'POLL_FORM.CARD_TITLE' | translate }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <form [formGroup]="pollForm" (ngSubmit)="onSubmit()" class="add-poll-form">
+            <!-- Question Input -->
+            <div class="inputs-row">
+              <mat-form-field appearance="outline" class="poll-field">
+                <mat-label>{{ 'POLL_FORM.FIELDS.QUESTION' | translate }}</mat-label>
+                <input matInput formControlName="question" maxlength="150" required>
+                <mat-error *ngIf="pollForm.get('question')?.hasError('required')">
+                  {{ 'POLL_FORM.MESSAGES.QUESTION_REQUIRED' | translate }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- Tabbed Poll Sections -->
+            <mat-tab-group class="poll-tabs">
+              <mat-tab [label]="'POLL_FORM.TABS.SETUP' | translate">
+                <div class="tab-section">
+                  <!-- Poll Type Radio -->
+                  <div class="setup-row">
+                    <span class="setup-label">{{ 'POLL_FORM.FIELDS.TYPE' | translate }}</span>
+                    <mat-radio-group formControlName="type" class="poll-type-group">
+                      <mat-radio-button value="text">{{ 'POLL_FORM.FIELDS.TYPE_TEXT' | translate }}</mat-radio-button>
+                      <mat-radio-button value="picture">{{ 'POLL_FORM.FIELDS.TYPE_PICTURE' | translate }}</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                  <!-- Poll Answers Radio -->
+                  <div class="setup-row">
+                    <span class="setup-label">{{ 'POLL_FORM.FIELDS.ANSWERS' | translate }}</span>
+                    <mat-radio-group formControlName="answers" class="answers-group">
+                      <mat-radio-button value="2">2</mat-radio-button>
+                      <mat-radio-button value="3">3</mat-radio-button>
+                      <mat-radio-button value="4">4</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+                </div>
+              </mat-tab>
+              <mat-tab [label]="'POLL_FORM.TABS.ANSWERS' | translate">
+                <div class="tab-section">
+                  <mat-form-field *ngFor="let idx of answerIndices" class="poll-field">
+                    <mat-label>{{ 'POLL_FORM.FIELDS.ANSWER' | translate:{ index: idx } }}</mat-label>
+                    <input matInput [formControlName]="'answer'+idx" maxlength="150" required>
+                  </mat-form-field>
+                </div>
+              </mat-tab>
+              <!-- users -->
+              <mat-tab>
+                <ng-template mat-tab-label>
+                  <mat-icon>group</mat-icon>
+                  <span>{{ 'POLL_FORM.TABS.USERS' | translate }}</span>
+                </ng-template>
+                <div class="tab-section grid-1">
+                  <mat-radio-group (change)="onSelectionChange($event)" [value]="selectedValue"
+                    [attr.aria-label]="'POLL_FORM.FIELDS.USERS_BASED_ON' | translate">
+                    <mat-label>{{ 'POLL_FORM.FIELDS.USERS_BASED_ON' | translate }}</mat-label>
+                    <mat-radio-button value="1">{{ 'POLL_FORM.FIELDS.DEPARTMENTS' | translate }}</mat-radio-button>
+                    <mat-radio-button value="2">{{ 'POLL_FORM.FIELDS.ROLES' | translate }}</mat-radio-button>
+                  </mat-radio-group>
+                  <div>
+                    <div *ngIf="selectedValue === '2'" class="users-row">
+                      <div class="label">{{ 'POLL_FORM.FIELDS.ALL_ROLES' | translate }}</div>
+                      <mat-slide-toggle formControlName="allRoles"></mat-slide-toggle>
+
+                      <div class="label">{{ 'POLL_FORM.FIELDS.ROLES' | translate }}</div>
+                      <mat-form-field>
+                        <mat-select formControlName="role" multiple [disabled]="pollForm.get('allRoles')?.value">
+                          <mat-option *ngFor="let role of roles" [value]="role.user_role_id">{{role.user_role_name}}</mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+
+                    <div *ngIf="selectedValue === '1'" class="users-row">
+                      <div class="label">{{ 'POLL_FORM.FIELDS.ALL_DEPARTMENTS' | translate }}</div>
+                      <mat-slide-toggle formControlName="allDepartments"></mat-slide-toggle>
+
+                      <div class="label">{{ 'POLL_FORM.FIELDS.DEPARTMENTS' | translate }}</div>
+                      <mat-form-field>
+                        <mat-select formControlName="department" multiple [disabled]="pollForm.get('allDepartments')?.value">
+                          <mat-option *ngFor="let dept of departments" [value]="dept.department_id">{{ dept.department_name }}</mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+              </mat-tab>
+              <mat-tab [label]="'POLL_FORM.TABS.STATUS' | translate">
+                <div class="tab-section">
+                  <span class="setup-label">{{ 'POLL_FORM.FIELDS.STATUS' | translate }}</span>
+                  <mat-radio-group formControlName="status" class="status-group">
+                    <mat-radio-button value="active">{{ 'POLL_FORM.STATUS.ACTIVE' | translate }}</mat-radio-button>
+                    <mat-radio-button value="inactive">{{ 'POLL_FORM.STATUS.INACTIVE' | translate }}</mat-radio-button>
+                  </mat-radio-group>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+
+            <!-- Actions -->
+            <div class="actions-row mt-4">
+              <button mat-flat-button color="warn" type="button" (click)="onCancel()">
+                {{ 'POLL_FORM.ACTIONS.CANCEL' | translate }}
+              </button>
+              <button mat-flat-button color="primary" class="btn-publish" [disabled]="!pollForm.valid" type="submit">
+                {{ 'POLL_FORM.ACTIONS.PUBLISH' | translate }}
+              </button>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Summary Sidebar -->
+      <mat-card class="poll-summary-panel" *ngIf="pollForm">
+        <mat-card-header>
+          <mat-card-title>{{ 'POLL_FORM.SUMMARY_TITLE' | translate }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="poll-summary">
+            <div class="summary-section">
+              <div class="summary-title">{{ 'POLL_FORM.SUMMARY.QUESTION' | translate }}</div>
+              <div>{{ pollForm.get('question')?.value || '-' }}</div>
+            </div>
+
+            <div class="summary-section">
+              <div class="summary-title">{{ 'POLL_FORM.SUMMARY.TYPE' | translate }}</div>
+              <div>
+                {{
+                  pollForm.get('type')?.value === 'picture'
+                    ? ('POLL_FORM.FIELDS.TYPE_PICTURE' | translate)
+                    : ('POLL_FORM.FIELDS.TYPE_TEXT' | translate)
+                }}
+              </div>
+            </div>
+
+            <div class="summary-section">
+              <div class="summary-title">{{ 'POLL_FORM.SUMMARY.ANSWERS' | translate }}</div>
+              <div *ngFor="let idx of answerIndices">
+                {{ idx }}. {{ pollForm.get('answer' + idx)?.value || '-' }}
+              </div>
+            </div>
+
+            <div class="summary-section">
+              <div class="summary-title">{{ 'POLL_FORM.SUMMARY.AUDIENCE' | translate }}</div>
+              <div *ngIf="selectedValue === '1'">
+                <div *ngIf="pollForm.get('allDepartments')?.value">
+                  {{ 'POLL_FORM.SUMMARY.ALL_DEPARTMENTS' | translate }}
+                </div>
+                <div *ngIf="!pollForm.get('allDepartments')?.value">
+                  {{
+                    'POLL_FORM.SUMMARY.DEPARTMENTS_SELECTED'
+                      | translate:{ count: (pollForm.get('department')?.value || []).length }
+                  }}
+                </div>
+              </div>
+              <div *ngIf="selectedValue === '2'">
+                <div *ngIf="pollForm.get('allRoles')?.value">
+                  {{ 'POLL_FORM.SUMMARY.ALL_ROLES' | translate }}
+                </div>
+                <div *ngIf="!pollForm.get('allRoles')?.value">
+                  {{
+                    'POLL_FORM.SUMMARY.ROLES_SELECTED'
+                      | translate:{ count: (pollForm.get('role')?.value || []).length }
+                  }}
+                </div>
+              </div>
+              <div *ngIf="pollForm.get('allStaff')?.value">
+                {{ 'POLL_FORM.SUMMARY.ALL_STAFF' | translate }}
+              </div>
+            </div>
+
+            <div class="summary-section">
+              <div class="summary-title">{{ 'POLL_FORM.SUMMARY.STATUS' | translate }}</div>
+              <div>
+                {{
+                  pollForm.get('status')?.value === 'inactive'
+                    ? ('POLL_FORM.STATUS.INACTIVE' | translate)
+                    : ('POLL_FORM.STATUS.ACTIVE' | translate)
+                }}
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</section>
+

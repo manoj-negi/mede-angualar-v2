@@ -1,0 +1,54 @@
+.portal-icon {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+}
+
+.portal-name {
+  font-weight: 500;
+  color: #333;
+}
+
+.portal-type-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  
+  &.website {
+    background-color: #e3f2fd;
+    color: #1976d2;
+  }
+  
+  &.app {
+    background-color: #e8f5e8;
+    color: #388e3c;
+  }
+}
+
+.count-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  background-color: #f5f5f5;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #666;
+  min-width: 24px;
+  text-align: center;
+}
+
+.action-btn {
+  margin-left: 8px;
+}
+
+/* Stronger header typography (shared across tables) */
+.advance-table .mat-mdc-header-cell {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+
+

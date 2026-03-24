@@ -1,0 +1,2091 @@
+{
+  "LOGIN": {
+    "TITLE": "Welcome to Smart"
+  },
+  "MENUITEMS": {
+    "MAIN": {
+      "TEXT": "Content",
+      "USERS": "Users",
+      "CONFIGURATION": "Configuration"
+    },
+    "FROUNT-OFFICE": {
+      "TEXT": "Frount Office",
+      "MENU": {
+        "ADMISSION": "Admission Inquiry",
+        "VISITORS": "Visitors Book",
+        "COMPLAINTS": "Complaints"
+      }
+    },
+    "DASHBOARD": {
+      "TEXT": "Dashboard",
+      "MENU": {
+        "DASHBOARD1": "Dashboard",
+        "DASHBOARD2": "Dashboard 2",
+        "TEACHER-DASHBOARD": "Teacher Dashboard",
+        "STUDENT-DASHBOARD": "Student Dashboard"
+      }
+    },
+
+"NEWS": {
+      "TEXT": "News",
+      "MENU": {
+        "ALL-NEWS": "News",
+        "ADD-NEWS": "Add News",
+        "EDIT-NEWS": "Edit News",
+        "NEWS-STATUS": "News Status"
+      }
+    },
+
+
+    "POLLS": {
+      "TEXT": "Polls",
+      "MENU": {
+        "ALL-POLLS": "All Polls",
+        "ADD-POLL": "Add Poll",
+        "EDIT-POLL": "Edit Poll",
+        "POLL-STATUS": "Poll Status"
+      }
+    },
+
+
+    "QUIZ": {
+      "TEXT": "Quiz",
+      "MENU": {
+        "ALL-QUIZZES": "Quiz",
+        "ADD-QUIZ": "Add Quiz",
+        "EDIT-QUIZ": "Edit Quiz",
+        "QUIZ-STATUS": "Quiz Status"
+      }
+    },
+    "DAILY-DASHBOARD": {
+      "TEXT": "Daily Dashboard",
+      "MENU": {
+        "ALL-DAILY-DASHBOARD": "Daily Dashboard",
+        "ADD-DAILY-DASHBOARD": "Add Daily Dashboard",
+        "EDIT-DAILY-DASHBOARD": "Edit Daily Dashboard",
+        "DAILY-DASHBOARD-STATUS": "Daily Dashboard Status"
+      }
+    },
+    "LEARN": {
+      "TEXT": "Learn",
+      "MENU": {
+        "ALL-LEARN": "Learn",
+        "ADD-LEARN": "Add Learn",
+        "EDIT-LEARN": "Edit Learn",
+        "LEARN-STATUS": "Learn Status"
+      }
+    },
+    "PORTAL": {
+      "TEXT": "Portal",
+      "MENU": {
+        "ALL-PORTAL": "Portal",
+        "ADD-PORTAL": "Add Portal",
+        "EDIT-PORTAL": "Edit Portal",
+        "PORTAL-STATUS": "Portal Status"
+      }
+    },
+    "IDEA-GENERATOR": {
+      "TEXT": "Idea Generator",
+      "MENU": {
+        "ALL-IDEA-GENERATOR": "Idea Generator",
+        "ADD-IDEA-GENERATOR": "Add Idea Generator",
+        "EDIT-IDEA-GENERATOR": "Edit Idea Generator",
+        "IDEA-GENERATOR-STATUS": "Idea Generator Status"
+      }
+    },
+    "PRIKBORD": {
+      "TEXT": "Prikbord",
+      "MENU": {
+        "ALL-PRIKBORD": "Prikbord",
+        "ADD-PRIKBORD": "Add Prikbord",
+        "EDIT-PRIKBORD": "Edit Prikbord",
+        "PRIKBORD-STATUS": "Prikbord Status"
+      }
+    },
+    "QUESTION-FACTORY": {
+      "TEXT": "Question Factory",
+      "MENU": {
+        "ALL-QUESTION-FACTORY": "Question Factory",
+        "ADD-QUESTION-FACTORY": "Add Question Factory",
+        "EDIT-QUESTION-FACTORY": "Edit Question Factory",
+        "QUESTION-FACTORY-STATUS": "Question Factory Status"
+      }
+    },
+    "SHOP": {
+      "TEXT": "Shop",
+      "MENU": {
+        "ALL-SHOP": "Shop",
+        "ADD-SHOP": "Add Shop",
+        "EDIT-SHOP": "Edit Shop",
+        "SHOP-STATUS": "Shop Status"
+      }
+    },
+    "DOCUMENTS": {
+      "TEXT": "Documents",
+      "MENU": {
+        "ALL-DOCUMENTS": "Documents",
+        "ADD-DOCUMENTS": "Add Documents",
+        "EDIT-DOCUMENTS": "Edit Documents",
+        "DOCUMENTS-STATUS": "Documents Status"
+      }
+    },
+    "SEND-PUSH-NOTIFICATION": {
+      "TEXT": "Send Push Notification",
+      "MENU": {
+        "ALL-SEND-PUSH-NOTIFICATION": "Send Push Notification",
+        "ADD-SEND-PUSH-NOTIFICATION": "Add Send Push Notification",
+        "EDIT-SEND-PUSH-NOTIFICATION": "Edit Send Push Notification",
+        "SEND-PUSH-NOTIFICATION-STATUS": "Send Push Notification Status"
+      }
+    },
+    "USERS": {
+      "TEXT": "Users",
+      "MENU": {
+        "ALL-USERS": "Users",
+        "ADD-USERS": "Add Users",
+        "EDIT-USERS": "Edit Users",
+        "USERS-STATUS": "Users Status"
+      }
+    },
+    "FEATURES": {
+      "TEXT": "Features",
+      "MENU": {
+        "ALL-FEATURES": "Features",
+        "ADD-FEATURES": "Add Features",
+        "EDIT-FEATURES": "Edit Features",
+        "FEATURES-STATUS": "Features Status"
+      }
+    },
+    "ORGANISATION": {
+      "TEXT": "Organisation",
+      "MENU": {
+        "ALL-ORGANISATION": "Organisation",
+        "ADD-ORGANISATION": "Add Organisation",
+        "EDIT-ORGANISATION": "Edit Organisation",
+        "ORGANISATION-STATUS": "Organisation Status"
+      }
+    },
+    "IDEA-CATEGORY": {
+      "TEXT": "Idea Category",
+      "MENU": {
+        "ALL-IDEA-CATEGORY": "Idea Category",
+        "ADD-IDEA-CATEGORY": "Add Idea Category",
+        "EDIT-IDEA-CATEGORY": "Edit Idea Category",
+        "IDEA-CATEGORY-STATUS": "Idea Category Status"
+      }
+    },
+    "KNOWLEDGE-AREAS": {
+      "TEXT": "Knowledge Areas",
+      "MENU": {
+        "ALL-KNOWLEDGE-AREAS": "Knowledge Areas",
+        "ADD-KNOWLEDGE-AREAS": "Add Knowledge Areas",
+        "EDIT-KNOWLEDGE-AREAS": "Edit Knowledge Areas",
+        "KNOWLEDGE-AREAS-STATUS": "Knowledge Areas Status"
+      }
+    },
+    "TAGS": {
+      "TEXT": "Tags",
+      "MENU": {
+        "ALL-TAGS": "Tags",
+        "ADD-TAGS": "Add Tags",
+        "EDIT-TAGS": "Edit Tags",
+        "TAGS-STATUS": "Tags Status"
+      }
+    },
+    "QUIZ-CATEGORIES": {
+      "TEXT": "Quiz Categories",
+      "MENU": {
+        "ALL-QUIZ-CATEGORIES": "Quiz Categories",
+        "ADD-QUIZ-CATEGORIES": "Add Quiz Categories",
+        "EDIT-QUIZ-CATEGORIES": "Edit Quiz Categories",
+        "QUIZ-CATEGORIES-STATUS": "Quiz Categories Status"
+      }
+    },
+    "KUDOS": {
+      "TEXT": "Kudos",
+      "MENU": {
+        "ALL-KUDOS": "Kudos",
+        "ADD-KUDOS": "Add Kudos",
+        "EDIT-KUDOS": "Edit Kudos",
+        "KUDOS-STATUS": "Kudos Status"
+      }
+    },
+    "PROFILE": {
+      "TEXT": "Profile",
+      "MENU": {
+        "ALL-PROFILE": "Profile",
+        "ADD-PROFILE": "Add Profile",
+        "EDIT-PROFILE": "Edit Profile",
+        "PROFILE-STATUS": "Profile Status"
+      }
+    },
+
+
+    "APPS": {
+      "TEXT": "Apps"
+    },
+    "CALENDAR": {
+      "TEXT": "Calendar"
+    },
+    "TASK": {
+      "TEXT": "Task"
+    },
+    "CONTACTS": {
+      "TEXT": "Contacts"
+    }
+  },
+  "TABLE": {
+    "SHOW_HIDE": "Show/Hide Column"
+  },
+  "NEWS_PAGE": {
+    "TITLE": "All News",
+    "SEARCH_PLACEHOLDER": "Search",
+    "NO_RESULTS": "No results",
+    "TABLE": {
+      "SELECT": "Select",
+      "IMAGE": "Image",
+      "TITLE": "Title",
+      "AUTHOR": "Author",
+      "LIKE_COUNT": "Like Count",
+      "COMMENT_COUNT": "Comment Count",
+      "CONTENT_READ_BY": "Content Read By",
+      "DATE": "Date",
+      "ACTIONS": "Actions"
+    },
+    "TOOLTIPS": {
+      "DELETE": "Delete",
+      "ADD": "Add",
+      "REFRESH": "Refresh",
+      "EXPORT": "Export to Excel",
+      "TABLE_SHOW_HIDE": "Show/Hide Column"
+    },
+    "CONTEXT_MENU": {
+      "ADD_RECORD": "Add Record",
+      "EDIT_RECORD": "Edit Record",
+      "DELETE_RECORD": "Delete Record",
+      "REFRESH_RECORD": "Refresh Record",
+      "DISABLE": "Disable",
+      "NESTED_MENU": "Nested Menu",
+      "ITEM_1": "Item 1",
+      "ITEM_2": "Item 2",
+      "ITEM_3": "Item 3"
+    }
+  },
+  "COMMON": {
+    "CLOSE": "Close",
+    "ADD": "Add",
+    "DELETE": "Delete",
+    "EDIT": "Edit",
+    "REFRESH": "Refresh",
+    "VIEW_ALL": "View All",
+    "ACTIONS": "Actions",
+    "YES": "Yes",
+    "NO": "No",
+    "ACTIVE": "Active",
+    "INACTIVE": "Inactive",
+    "LOCKED": "Locked",
+    "CANCEL": "Cancel",
+    "NONE": "None",
+    "ADMIN": "Admin",
+    "OK": "OK"
+  },
+  "NEWS_FORM": {
+    "ADD": {
+      "PAGE_TITLE": "Add News"
+    },
+    "EDIT": {
+      "PAGE_TITLE": "Edit News"
+    },
+    "CARD_TITLE": "News",
+    "TABS": {
+      "TITLE": "Title",
+      "CONTENT": "Content",
+      "IMAGE": "Image",
+      "USERS": "Users",
+      "ATTACHMENTS": "Attachments",
+      "SETTINGS": "Settings"
+    },
+    "FIELDS": {
+      "TITLE": "Title",
+      "SUBTITLE": "Sub-title",
+      "AUTHOR": "Author",
+      "ASSIGN_BASED_ON": "Assign to users based on",
+      "DEPARTMENTS": "Departments",
+      "ROLES": "Roles",
+      "ALL_DEPARTMENTS": "All Departments",
+      "ALL_ROLES": "All Roles",
+      "UPLOAD_IMAGE": "Upload Image",
+      "ATTACH_FILES": "Attach Files",
+      "PUBLISH_DATE": "Publish Date"
+    },
+    "USERS": {
+      "DEPARTMENTS": "Departments",
+      "ROLES": "Roles"
+    },
+    "SETTINGS": {
+      "PUSH": "Push",
+      "PUSH_YES": "Yes",
+      "PUSH_NO": "No",
+      "PUBLICATION_TIME": "Publication time",
+      "PUBLICATION_DIRECT": "Direct",
+      "PUBLICATION_ON_DATE": "On Date"
+    },
+    "ACTIONS": {
+      "CANCEL": "Cancel",
+      "PUBLISH": "Publish",
+      "UPDATE": "Update"
+    },
+    "MESSAGES": {
+      "ADD_SUCCESS": "News added successfully",
+      "ADD_ERROR": "Error adding news",
+      "IMAGE_SIZE_EXCEEDED": "Max. File size exceeded, limit to 1MB.",
+      "PUBLISH_SUCCESS": "Publish successfully",
+      "PUBLISH_ERROR": "Not published",
+      "UPDATE_SUCCESS": "News updated successfully",
+      "UPDATE_ERROR": "Error updating news",
+      "IMAGE_UPLOAD_SUCCESS": "Image uploaded successfully",
+      "IMAGE_UPLOAD_ERROR": "Image upload failed",
+      "FILE_UPLOAD_ERROR": "Failed to upload {{filename}}"
+    }
+  },
+  "POLLS_PAGE": {
+    "TITLE": "All Polls",
+    "BREADCRUMB_TITLE": "Polls",
+    "SEARCH_PLACEHOLDER": "Search",
+    "NO_RESULTS": "No results",
+    "TABLE": {
+      "SELECT": "Select",
+      "QUESTION": "Question",
+      "TYPE": "Type",
+      "DATE": "Date",
+      "VOTES": "Number of Votes",
+      "ROLES": "Roles",
+      "DEPARTMENTS": "Departments",
+      "ACTIVE": "Active",
+      "ACTIONS": "Actions"
+    },
+    "TOOLTIPS": {
+      "DELETE": "Delete",
+      "ADD": "Add",
+      "REFRESH": "Refresh",
+      "EXPORT": "Export to Excel",
+      "VIEW_VOTES": "View Votes"
+    },
+    "ACTIONS": {
+      "EDIT": "Edit",
+      "DELETE": "Delete"
+    },
+    "MESSAGES": {
+      "DELETE_SUCCESS": "{{count}} record(s) deleted successfully.",
+      "DELETE_PARTIAL": "{{deleted}} record(s) deleted, {{failed}} failed.",
+      "DELETE_FAIL": "Failed to delete {{count}} record(s).",
+      "NO_OPTIONS": "This poll has no options to display results for."
+    }
+  },
+  "POLL_FORM": {
+    "ADD": {
+      "PAGE_TITLE": "Add Poll"
+    },
+    "EDIT": {
+      "PAGE_TITLE": "Edit Poll"
+    },
+    "CARD_TITLE": "Poll Details",
+    "SUMMARY_TITLE": "Summary",
+    "TABS": {
+      "SETUP": "Setup",
+      "ANSWERS": "Answers",
+      "USERS": "Users",
+      "STATUS": "Status"
+    },
+    "FIELDS": {
+      "QUESTION": "Question",
+      "TYPE": "Type",
+      "TYPE_TEXT": "Text",
+      "TYPE_PICTURE": "Picture",
+      "ANSWERS": "Answers",
+      "ANSWER": "Answer {{index}}",
+      "USERS_BASED_ON": "Assign to users based on",
+      "DEPARTMENTS": "Departments",
+      "ROLES": "Roles",
+      "ALL_DEPARTMENTS": "All Departments",
+      "ALL_ROLES": "All Roles",
+      "STATUS": "Status"
+    },
+    "SUMMARY": {
+      "QUESTION": "Question",
+      "TYPE": "Type",
+      "ANSWERS": "Answers",
+      "AUDIENCE": "Audience",
+      "STATUS": "Status",
+      "ALL_DEPARTMENTS": "All Departments",
+      "DEPARTMENTS_SELECTED": "Departments selected: {{count}}",
+      "ALL_ROLES": "All Roles",
+      "ROLES_SELECTED": "Roles selected: {{count}}",
+      "ALL_STAFF": "All Staff"
+    },
+    "STATUS": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive",
+      "UPDATING": "Updating..."
+    },
+    "ACTIONS": {
+      "CANCEL": "Cancel",
+      "PUBLISH": "Publish",
+      "UPDATE": "Update"
+    },
+    "MESSAGES": {
+      "ANSWER_REQUIRED": "Answer {{index}} is required",
+      "QUESTION_REQUIRED": "Question is required",
+      "FORM_INVALID": "Please fill all required fields correctly.",
+      "CREATE_SUCCESS": "Poll created successfully!",
+      "CREATE_ERROR": "Failed to create poll. Please try again.",
+      "UPDATE_SUCCESS": "Poll updated successfully!",
+      "UPDATE_ERROR": "Failed to update poll. Please try again."
+    }
+  },
+  "QUIZ_PAGE": {
+    "TITLE": "All Quizzes",
+    "BREADCRUMB_TITLE": "Quiz",
+    "SEARCH_PLACEHOLDER": "Search",
+    "NO_RESULTS": "No results",
+    "LOADING": "Loading quizzes...",
+    "TABLE": {
+      "SELECT": "Select",
+      "TYPE": "Type",
+      "QUESTION": "Question",
+      "KNOWLEDGE_AREA": "Knowledge Area",
+      "CATEGORY": "Category",
+      "DATE": "Date",
+      "ACTIVE": "Active",
+      "ACTIONS": "Actions"
+    },
+    "TOOLTIPS": {
+      "DELETE": "Delete",
+      "ADD": "Add",
+      "REFRESH": "Refresh",
+      "EXPORT": "Export to Excel"
+    },
+    "ACTIONS": {
+      "EDIT": "Edit",
+      "DELETE": "Delete"
+    },
+    "MESSAGES": {
+      "DELETE_SUCCESS": "Quiz deleted successfully.",
+      "DELETE_ERROR": "Failed to delete quiz."
+    }
+  },
+  "QUIZ_FORM": {
+    "ADD": {
+      "PAGE_TITLE": "Add Quiz"
+    },
+    "EDIT": {
+      "PAGE_TITLE": "Edit Quiz"
+    },
+    "CARD_TITLE": "Question",
+    "SUMMARY_TITLE": "Summary",
+    "FIELDS": {
+      "QUESTION": "Quiz Question",
+      "KNOWLEDGE_AREA": "Select Knowledge Area",
+      "CATEGORY": "Select Category",
+      "QUESTION_TYPE": "Question Type",
+      "TYPE_TEXT": "Text",
+      "TYPE_PICTURE": "Picture",
+      "ANSWERS_COUNT": "Answers",
+      "ANSWERS_SECTION": "Answers",
+      "CORRECT_ANSWER": "Correct Answer",
+      "WRONG_ANSWER": "Wrong Answer",
+      "WRONG_ANSWER_2": "Wrong Answer (2)",
+      "WRONG_ANSWER_3": "Wrong Answer (3)",
+      "EXPLANATION": "Explanation",
+      "UPLOAD_IMAGE": "Upload Image",
+      "ACTIVE": "Active",
+      "STATUS": "Status"
+    },
+    "STATUS": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive",
+      "UPDATING": "Updating..."
+    },
+    "SUMMARY": {
+      "QUESTION": "Question",
+      "KNOWLEDGE_AREA": "Knowledge Area",
+      "CATEGORY": "Category",
+      "TYPE": "Type",
+      "IMAGE": "Image",
+      "ANSWERS": "Answers",
+      "EXPLANATION": "Explanation",
+      "STATUS": "Status",
+      "CORRECT_LABEL": "(Correct)"
+    },
+    "ACTIONS": {
+      "PUBLISH": "Publish",
+      "CANCEL": "Cancel",
+      "UPDATE": "Update"
+    },
+    "MESSAGES": {
+      "QUESTION_REQUIRED": "Question is required",
+      "FORM_INVALID": "Please fill in all required fields",
+      "CREATE_SUCCESS": "Quiz created successfully!",
+      "CREATE_ERROR": "Failed to create quiz",
+      "UPDATE_SUCCESS": "Quiz updated successfully",
+      "UPDATE_ERROR": "Failed to update quiz",
+      "KNOWLEDGE_LOAD_ERROR": "Failed to load knowledge areas",
+      "IMAGE_UPLOAD_SUCCESS": "Image uploaded successfully!",
+      "IMAGE_UPLOAD_ERROR": "Failed to upload image"
+    }
+  },
+  "DASHBOARD_MAIN": {
+    "BREADCRUMB": {
+      "TITLE": "Dashboard",
+      "ACTIVE": "Coming Soon"
+    },
+    "COMING_SOON": {
+      "TITLE": "Coming Soon",
+      "DESCRIPTION": "We're working hard to bring you an amazing dashboard experience. Stay tuned for exciting updates and new features!",
+      "FEATURES": {
+        "ADVANCED_ANALYTICS": "Advanced Analytics",
+        "INTERACTIVE_DASHBOARD": "Interactive Dashboard",
+        "REALTIME_INSIGHTS": "Real-time Insights"
+      }
+    }
+  },
+  "DASHBOARD2": {
+    "BREADCRUMB": {
+      "TITLE": "Dashboard",
+      "ACTIVE": "Dashboard 2"
+    },
+    "CARDS": {
+      "TOTAL_STUDENTS": {
+        "TITLE": "Total Students",
+        "PERCENT": "18% Higher Than Last Month"
+      },
+      "TOTAL_TEACHERS": {
+        "TITLE": "Total Teachers",
+        "PERCENT": "21% Higher Than Last Month"
+      },
+      "AWARDS": {
+        "TITLE": "Awards",
+        "PERCENT": "37% Higher Than Last Month"
+      },
+      "TOTAL_EARNING": {
+        "TITLE": "Total Earning",
+        "PERCENT": "10% Higher Than Last Month"
+      }
+    },
+    "REPORTS": {
+      "FEES_COLLECTION": "Fees Collection Report",
+      "NEW_ADMISSION": "New Admission Report"
+    },
+    "CHARTS": {
+      "TEACHER_PERFORMANCE": "Teacher Performance",
+      "STUDENT_PERFORMANCE": "Student Performance Chart",
+      "TEACHER_SERIES_1": "Teacher 1",
+      "TEACHER_SERIES_2": "Teacher 2",
+      "MONTH_LABEL": "Month",
+      "PERCENT_SERIES": "Percent"
+    },
+    "SECTIONS": {
+      "FEE_DETAILS": "Fee Details",
+      "UPCOMING_CLASS": "Upcoming Class",
+      "PROFESSORS_LIST": "Professors List",
+      "TOP_PERFORMER": "Top Performer"
+    },
+    "TABLES": {
+      "FEES": {
+        "STD_ID": "Std ID",
+        "STUDENT_NAME": "Student Name",
+        "FEE_TYPE": "Fee Type",
+        "AMOUNT": "Amount",
+        "STATUS": "Status",
+        "ACTIONS": "Actions"
+      },
+      "PROFESSORS": {
+        "NAME": "Name",
+        "DEPARTMENT": "Department",
+        "GENDER": "Gender",
+        "DEGREE": "Degree",
+        "EMAIL": "Email",
+        "MOBILE": "Mobile",
+        "JOINING_DATE": "Joining Date",
+        "ACTIONS": "Actions"
+      }
+    },
+    "LINKS": {
+      "VIEW_ALL": "View All"
+    }
+  },
+  "DAILY_DASHBOARD_FORM": {
+    "TITLE": "Daily Dashboard",
+    "BREADCRUMB": {
+      "HOME": "Home",
+      "DASHBOARD": "Dashboard",
+      "ACTIVE": "Add Daily Data"
+    },
+    "CARD_TITLE": "Add Daily Dashboard Data",
+    "FIELDS": {
+      "DATE": "Date",
+      "ARRIVING": "Arriving guest",
+      "DEPARTING": "Departing guest",
+      "TOTAL": "Total guest",
+      "COUNTRY": "Country",
+      "COUNTRY_GUESTS": "Guests from country"
+    },
+    "BUTTONS": {
+      "ADD_COUNTRY": "Add Country",
+      "REMOVE_COUNTRY": "Remove country",
+      "SAVE": "Save",
+      "CANCEL": "Cancel"
+    },
+    "MESSAGES": {
+      "LOAD_COUNTRIES_ERROR": "Failed to load countries",
+      "CREATE_SUCCESS": "Daily dashboard created successfully!",
+      "CREATE_ERROR": "Failed to create daily dashboard",
+      "FORM_INVALID": "Please fill in all required fields"
+    }
+  },
+  "DAILY_DASHBOARD_PAGE": {
+    "TITLE": "Daily Dashboard",
+    "BREADCRUMB": {
+      "TITLE": "Daily Dashboard",
+      "HOME": "Home",
+      "ACTIVE": "Daily Dashboard"
+    },
+    "BUTTONS": {
+      "ADD": "Add Daily Dashboard"
+    },
+    "TABLE": {
+      "DATE": "Date",
+      "TOTAL_GUEST": "Total guest",
+      "DEPARTING_GUEST": "Departing guest",
+      "ARRIVING_GUEST": "Arriving guest",
+      "ACTIONS": "Actions"
+    },
+    "TOOLTIPS": {
+      "REFRESH": "Refresh",
+      "EXPORT": "Export Excel",
+      "EDIT": "Edit",
+      "DELETE": "Delete"
+    },
+    "NO_RESULTS": "No results found.",
+    "MESSAGES": {
+      "LOAD_ERROR": "Error loading dashboard data",
+      "DELETE_CONFIRM": "Are you sure you want to delete this dashboard record?",
+      "DELETE_SUCCESS": "Dashboard record deleted successfully",
+      "DELETE_ERROR": "Error deleting dashboard record"
+    }
+  },
+  "LEARN_PAGE": {
+    "TITLE": "Learn",
+    "SEARCH_PLACEHOLDER": "Search",
+    "BREADCRUMB": {
+      "TITLE": "Learn",
+      "ACTIVE": "List"
+    },
+    "BUTTONS": {
+      "CREATE_LEARN": "Create Learn",
+      "CREATE_MODULE": "Create Module",
+      "CREATE_LEVEL": "Create Level"
+    },
+    "TABS": {
+      "LEARNS": "Learns",
+      "MODULES": "Modules",
+      "LEVELS": "Levels"
+    },
+    "TOOLTIPS": {
+      "REFRESH": "Refresh",
+      "EXPORT": "Export"
+    },
+    "LOADING": {
+      "LEARNS": "Loading learns...",
+      "MODULES": "Loading modules...",
+      "LEVELS": "Loading levels..."
+    },
+    "TABLE": {
+      "LEARN": {
+        "IMAGE_KA": "Knowledge area image",
+        "NAME": "Name",
+        "DESCRIPTION": "Description",
+        "KNOWLEDGE_AREA": "Knowledge area",
+        "ORDER": "Order",
+        "STATUS": "Status",
+        "CREATED_DATE": "Created date",
+        "ACTIONS": "Actions"
+      },
+      "MODULE": {
+        "ROW": "#",
+        "IMAGE": "Image",
+        "NAME": "Name",
+        "DESCRIPTION": "Description",
+        "LEVELS": "Levels",
+        "TEST": "Test",
+        "PASS_PERCENT": "Pass %",
+        "FEEDBACK": "Feedback",
+        "RESULTS": "Results",
+        "STATUS": "Status",
+        "ACTIONS": "Actions"
+      },
+      "LEVEL": {
+        "NAME": "Name",
+        "DESCRIPTION": "Description",
+        "MODULE": "Module",
+        "COURSE": "Course",
+        "ORDER": "Order",
+        "STATUS": "Status",
+        "ACTIVE": "Active",
+        "CREATED_DATE": "Created date",
+        "ACTIONS": "Actions"
+      }
+    },
+    "LEVEL": {
+      "SELECT_COURSE": "Select course",
+      "SELECT_MODULE": "Select module",
+      "TYPES": {
+        "INTRO": "Intro",
+        "LEVEL": "Level",
+        "BADGE": "Badge"
+      }
+    }
+  },
+  "LEARN_FORM": {
+    "ADD": {
+      "BREADCRUMB": {
+        "ROOT": "Learn",
+        "ACTIVE": "Create Learn"
+      },
+      "CARD_TITLE": "Create Learn Course"
+    },
+    "EDIT": {
+      "BREADCRUMB": {
+        "TITLE": "Edit Learn",
+        "ACTIVE": "Edit Learn"
+      },
+      "CARD_TITLE": "Edit Learn Course"
+    },
+    "FIELDS": {
+      "COURSE_TITLE": "Course Title",
+      "COURSE_DESCRIPTION": "Course Description",
+      "KNOWLEDGE_AREA": "Select Knowledge Area",
+      "UPLOAD_IMAGE": "Upload Image",
+      "SELECTED_IMAGE": "Selected",
+      "ACTIVE_LABEL": "Active",
+      "LOCK_STATUS": "Lock status",
+      "UNLOCKED": "Unlocked",
+      "LOCKED": "Locked",
+      "POSITION": "Position in mobile app",
+      "POSITION_REQUIRED": "Position is required",
+      "POSITION_MIN": "Position must be 0 or greater"
+    },
+    "ASSIGN": {
+      "BY_DEPARTMENTS": "By departments",
+      "BY_ROLES": "By roles",
+      "ALL_DEPARTMENTS": "All departments",
+      "SELECT_DEPARTMENT": "Select department",
+      "ALL_ROLES": "All roles",
+      "SELECT_ROLE": "Select role"
+    },
+    "TABS": {
+      "IMAGE": "Image",
+      "ASSIGN_USERS": "Assign users",
+      "STATUS": "Status"
+    },
+    "ACTIONS": {
+      "PUBLISH": "Publish",
+      "CANCEL": "Cancel",
+      "UPDATE": "Update",
+      "UPDATING": "Updating..."
+    },
+    "SUMMARY": {
+      "TITLE": "Summary",
+      "COURSE_TITLE": "Course title",
+      "COURSE_DESCRIPTION": "Course description",
+      "KNOWLEDGE_AREA": "Knowledge area",
+      "IMAGE": "Image",
+      "NO_IMAGE": "No image selected",
+      "AUDIENCE": "Audience",
+      "ALL_DEPARTMENTS": "All departments",
+      "DEPARTMENTS_SELECTED": "Departments selected: {{count}}",
+      "ALL_ROLES": "All roles",
+      "ROLES_SELECTED": "Roles selected: {{count}}",
+      "STATUS": "Status",
+      "LOCK_STATUS": "Lock status",
+      "POSITION": "Position in mobile app"
+    },
+    "MESSAGES": {
+      "LOAD_KNOWLEDGE_ERROR": "Failed to load knowledge areas",
+      "LOAD_DEPARTMENTS_ERROR": "Failed to load departments",
+      "LOAD_ROLES_ERROR": "Failed to load roles",
+      "CREATE_SUCCESS": "Learn course created successfully",
+      "CREATE_ERROR": "Failed to create course. Please try again.",
+      "UPDATE_SUCCESS": "Learn course updated successfully",
+      "UPDATE_ERROR": "Failed to update course. Please try again.",
+      "IMAGE_UPLOAD_SUCCESS": "Image uploaded successfully",
+      "FORM_INVALID": "Please fill in all required fields",
+      "MISSING_ID": "Course ID is missing",
+      "DATA_NOT_FOUND": "Course data not found",
+      "LOAD_ERROR": "Failed to load course data: {{error}}"
+    },
+    "LOADING": {
+      "EDIT": "Loading course data..."
+    }
+  },
+  "MODULE_FORM": {
+    "PAGE_TITLE": "Module",
+    "BREADCRUMB": {
+      "ROOT": "Learn",
+      "ACTIVE": "Create Module",
+      "EDIT_ACTIVE": "Edit Module"
+    },
+    "ADD": {
+      "CARD_TITLE": "Create Module"
+    },
+    "EDIT": {
+      "CARD_TITLE": "Edit Module"
+    },
+    "FIELDS": {
+      "SELECT_LEARN": "Select Learn Course",
+      "TITLE": "Module Title",
+      "DESCRIPTION": "Module Description",
+      "INTRO_LEVEL": "Introduction Level",
+      "CONTENT_LEVELS": "Content Levels",
+      "CLOSURE_LEVEL": "Closure Level",
+      "TOTAL_LEVELS": "Total Levels",
+      "TEST_PASS": "Test Pass",
+      "SHOW_RESULTS": "Show Results",
+      "FEEDBACK_REQUIRED": "Feedback Required"
+    },
+    "TABS": {
+      "LEVELS": "Levels",
+      "IMAGES": "Images",
+      "TEST": "Test Settings",
+      "STATUS": "Status"
+    },
+    "IMAGES": {
+      "MODULE_LABEL": "Add module image",
+      "MODULE_INFO": "Module Image (.jpg)",
+      "BADGE_LABEL": "Add badge image",
+      "BADGE_INFO": "Badge Image (.png, .svg)",
+      "UPLOAD_HINT": "Click to upload or drag and drop"
+    },
+    "ACTIONS": {
+      "PUBLISH": "Publish",
+      "CANCEL": "Cancel",
+      "UPDATE": "Update"
+    },
+    "MESSAGES": {
+      "LOAD_COURSES_ERROR": "Error loading learning courses",
+      "FORM_INVALID": "Please fill in all required fields",
+      "SELECT_COURSE": "Please select a learn course",
+      "CREATE_SUCCESS": "Module created successfully",
+      "CREATE_ERROR": "Failed to create module. Please try again.",
+      "MODULE_IMAGE_FORMAT": "Please select a JPG image file",
+      "MODULE_IMAGE_SUCCESS": "Module image uploaded successfully",
+      "BADGE_IMAGE_FORMAT": "Please select a PNG or SVG image file",
+      "BADGE_IMAGE_SUCCESS": "Badge image uploaded successfully",
+      "UPDATE_SUCCESS": "Module updated successfully",
+      "UPDATE_ERROR": "Failed to update module. Please try again.",
+      "DATA_NOT_FOUND": "Module data not found. Please navigate from the list page.",
+      "LOAD_ERROR": "Failed to load module data: {{error}}",
+      "MISSING_ID": "Module ID is missing",
+      "UPDATE_NOT_IMPLEMENTED": "Update functionality will be implemented soon"
+    }
+  },
+  "PORTAL_PAGE": {
+    "TITLE": "Portal List",
+    "BREADCRUMB": {
+      "TITLE": "Portal",
+      "ROOT": "Portal",
+      "ACTIVE": "List"
+    },
+    "SEARCH_PLACEHOLDER": "Search portals",
+    "TOOLTIPS": {
+      "ADD": "Add Portal",
+      "REFRESH": "Refresh",
+      "EXPORT": "Export to Excel"
+    },
+    "TABLE": {
+      "PORTAL_ICON": "Portal Icon",
+      "PORTAL_NAME": "Portal Name",
+      "CREATED_DATE": "Creation Date",
+      "DESCRIPTION": "Description",
+      "PORTAL_TYPE": "Portal Type",
+      "USER_ROLES": "User Roles",
+      "DEPARTMENTS": "Departments",
+      "ACTIVE": "Active"
+    },
+    "TYPE": {
+      "APP": "App",
+      "WEBSITE": "Website"
+    },
+    "NO_RESULTS": "No results found.",
+    "MESSAGES": {
+      "DELETE_SUCCESS": "Portal deleted successfully",
+      "DELETE_ERROR": "Failed to delete portal",
+      "BULK_DELETE_SUCCESS": "{{deleted}} portal(s) deleted successfully",
+      "BULK_DELETE_PARTIAL": "{{deleted}} portal(s) deleted, {{failed}} failed",
+      "BULK_DELETE_ERROR": "Failed to delete selected portals",
+      "STATUS_UPDATE_SUCCESS": "Portal status updated successfully",
+      "STATUS_UPDATE_ERROR": "Failed to update portal status. Please try again."
+    },
+    "DELETE_DIALOG": {
+      "TITLE": "Delete Portal",
+      "MESSAGE": "Are you sure you want to delete {{name}}?",
+      "DELETING": "Deleting..."
+    }
+  },
+  "PORTAL_FORM": {
+    "BREADCRUMB": {
+      "ROOT": "Portal",
+      "HOME": "Portal",
+      "ADD_ACTIVE": "Create",
+      "EDIT_ACTIVE": "Edit"
+    },
+    "ADD": {
+      "CARD_TITLE": "Create Portal"
+    },
+    "EDIT": {
+      "CARD_TITLE": "Edit Portal"
+    },
+    "FIELDS": {
+      "TITLE": "Portal Title",
+      "DESCRIPTION": "Portal Description",
+      "TYPE": "Type",
+      "ANDROID_LINK": "Android app link",
+      "IOS_LINK": "iOS app link",
+      "WEBSITE_LINK": "Website URL"
+    },
+    "TYPE": {
+      "APP": "App",
+      "WEBSITE": "Website"
+    },
+    "TABS": {
+      "SETUP": "Setup",
+      "IMAGE": "Image",
+      "USERS": "Users",
+      "STATUS": "Status"
+    },
+    "IMAGE": {
+      "HELPER": "Choose image - Dim. 300 x 200px.",
+      "BROWSE": "Browse"
+    },
+    "USERS": {
+      "ASSIGN_LABEL": "Assign to users based on",
+      "DEPARTMENTS": "Departments",
+      "ROLES": "Roles",
+      "ALL_STAFF": "All Staff",
+      "ALL_DEPARTMENTS": "All Departments",
+      "ALL_ROLES": "All Roles"
+    },
+    "STATUS": {
+      "ACTIVE": "Active"
+    },
+    "ACTIONS": {
+      "PUBLISH": "Publish",
+      "UPDATE": "Update"
+    },
+    "SUMMARY": {
+      "TITLE": "Summary",
+      "SETUP": "Setup",
+      "TYPE": "Type",
+      "LINKS": "Link(s)",
+      "USERS": "Users",
+      "STATUS": "Status",
+      "BASED_ON": "Based on",
+      "ALL_DEPARTMENTS": "All Departments",
+      "ALL_ROLES": "All Roles",
+      "DEPARTMENTS_SELECTED": "Departments selected: {{count}}",
+      "ROLES_SELECTED": "Roles selected: {{count}}"
+    },
+    "MESSAGES": {
+      "FORM_INVALID": "Please fill in all required fields.",
+      "CREATE_SUCCESS": "Portal created successfully",
+      "CREATE_ERROR": "Failed to create portal. Please try again.",
+      "UPDATE_SUCCESS": "Portal updated successfully",
+      "UPDATE_ERROR": "Failed to update portal. Please try again.",
+      "LOAD_DEPARTMENTS_ERROR": "Failed to load departments",
+      "LOAD_ROLES_ERROR": "Failed to load roles",
+      "LOAD_REFERENCE_ERROR": "Failed to load reference data.",
+      "LOAD_DETAIL_ERROR": "Failed to load portal details.",
+      "NOT_FOUND": "Portal not found."
+    }
+  },
+  "IDEA_GENERATOR_PAGE": {
+    "TITLE": "Idea Generator",
+    "BREADCRUMB": {
+      "TITLE": "Idea Generator",
+      "HOME": "Home",
+      "ACTIVE": "Idea Generator"
+    },
+    "SEARCH_PLACEHOLDER": "Search",
+    "NO_RESULTS": "No results found.",
+    "FILTER": {
+      "STATUS": "Filter by Status",
+      "ALL": "All"
+    },
+    "STATUS": {
+      "RECENT": "Recent",
+      "APPROVED": "Approved",
+      "IMPLEMENTED": "Implemented",
+      "REJECTED": "Rejected",
+      "UNKNOWN": "Unknown"
+    },
+    "TABLE": {
+      "IMAGE": "Image",
+      "TITLE": "Title",
+      "DATE": "Date",
+      "NAME": "Name",
+      "DEPARTMENT": "Department",
+      "VIEWS": "Views",
+      "VOTES": "Votes",
+      "COMMENTS": "Comments",
+      "STATUS": "Status",
+      "ACTIVE": "Active",
+      "ACTIONS": "Actions"
+    },
+    "TOOLTIPS": {
+      "DELETE": "Delete",
+      "REFRESH": "Refresh"
+    },
+    "MESSAGES": {
+      "DELETE_CONFIRM": "Are you sure you want to delete this idea?",
+      "DELETE_SUCCESS": "Idea deleted successfully",
+      "DELETE_ERROR": "Failed to delete idea. Please try again.",
+      "STATUS_UPDATE_SUCCESS": "Idea status updated successfully",
+      "STATUS_UPDATE_ERROR": "Failed to update idea status. Please try again."
+    }
+  },
+  "PRIKBORD_PAGE": {
+    "TITLE": "All Prikbord Messages",
+    "BREADCRUMB": {
+      "TITLE": "Prikbord",
+      "ACTIVE": "List Prikbord"
+    },
+    "SEARCH_PLACEHOLDER": "Search",
+    "NO_RESULTS": "No results",
+    "LOADING": "Loading prikbord messages...",
+    "TABLE": {
+      "IMAGE": "Image",
+      "TITLE": "Title",
+      "DETAILS": "Details",
+      "DATE": "Date",
+      "USER": "User",
+      "VIEWS": "Views",
+      "LIKES": "Likes",
+      "COMMENTS": "Comments",
+      "OPEN": "Open",
+      "ACTIONS": "Actions"
+    },
+    "TOOLTIPS": {
+      "DELETE": "Delete",
+      "REFRESH": "Refresh"
+    },
+    "MESSAGES": {
+      "DELETE_CONFIRM": "Are you sure you want to delete this prikbord?",
+      "DELETE_SUCCESS": "Prikbord deleted successfully",
+      "DELETE_ERROR": "Failed to delete prikbord. Please try again.",
+      "STATUS_UPDATE_SUCCESS": "Prikbord status updated successfully",
+      "STATUS_UPDATE_ERROR": "Failed to update prikbord status. Please try again."
+    }
+  },
+  "QUESTION_FACTORY_PAGE": {
+    "TITLE": "Question Factory",
+    "BREADCRUMB": {
+      "TITLE": "Question Factory",
+      "ACTIVE": "List"
+    },
+    "SEARCH_PLACEHOLDER": "Search",
+    "NO_RESULTS": "No results",
+    "TABS": {
+      "APPROVED": "Approved",
+      "PENDING": "Pending",
+      "REJECTED": "Rejected"
+    },
+    "TABLE": {
+      "SELECT": "Select",
+      "QUESTION": "Question",
+      "KNOWLEDGE_AREA": "KA",
+      "CATEGORY": "Category",
+      "CREATOR": "Creator",
+      "ACTIONS": "Actions"
+    },
+    "TOOLTIPS": {
+      "DELETE": "Delete",
+      "REFRESH": "Refresh"
+    },
+    "CONTEXT_MENU": {
+      "EDIT_RECORD": "Edit Record",
+      "DELETE_RECORD": "Delete Record",
+      "REFRESH_RECORD": "Refresh Record",
+      "DISABLE": "Disable",
+      "NESTED_MENU": "Nested Menu",
+      "ITEM_1": "Item 1",
+      "ITEM_2": "Item 2",
+      "ITEM_3": "Item 3"
+    },
+    "MESSAGES": {
+      "DELETE_CONFIRM": "Are you sure you want to delete this question?",
+      "DELETE_SUCCESS": "Question deleted successfully",
+      "DELETE_ERROR": "Failed to delete question. Please try again.",
+      "BULK_DELETE_SUCCESS": "{{count}} record(s) deleted successfully"
+    }
+  },
+  "SHOP_PAGE": {
+    "BREADCRUMB": {
+      "TITLE": "Shop",
+      "ACTIVE": "List"
+    },
+    "TABS": {
+      "PRODUCTS": "Products",
+      "ORDERS": "Orders"
+    },
+    "PRODUCTS": {
+      "TITLE": "Products",
+      "SEARCH_PLACEHOLDER": "Search Products",
+      "CREATE_BUTTON": "Create Product",
+      "TABLE": {
+        "PRODUCT_ID": "Product ID",
+        "PRODUCT_NAME": "Product Name",
+        "PRICE": "Price",
+        "TOTAL_STOCK": "Total Stock",
+        "STOCK_LEFT": "Stock Left",
+        "ACTIVE": "Active",
+        "ACTIONS": "Actions"
+      }
+    },
+    "ORDERS": {
+      "TITLE": "Orders",
+      "SEARCH_PLACEHOLDER": "Search Orders",
+      "TABLE": {
+        "ORDER_ID": "Order ID",
+        "PRODUCT_NAME": "Product Name",
+        "ORDERED_BY": "Ordered By",
+        "PRICE": "Price",
+        "STATUS": "Status",
+        "DATE": "Date",
+        "ACTIONS": "Actions"
+      }
+    },
+    "ORDER_STATUS": {
+      "COMPLETED": "Completed",
+      "PENDING": "Pending"
+    },
+    "MESSAGES": {
+      "PRODUCT_UPDATE_SUCCESS": "Product updated successfully",
+      "PRODUCT_UPDATE_ERROR": "Failed to update product",
+      "DELETE_PRODUCT_CONFIRM": "Delete {{name}}?",
+      "DELETE_PRODUCT_SUCCESS": "Product deleted successfully",
+      "DELETE_PRODUCT_ERROR": "Failed to delete product",
+      "DELETE_ORDER_CONFIRM": "Delete order #{{id}}?",
+      "DELETE_ORDER_SUCCESS": "Order deleted successfully",
+      "DELETE_ORDER_ERROR": "Failed to delete order"
+    }
+  },
+  "SHOP_FORM": {
+    "CARD_TITLE": "Product Details",
+    "ADD": {
+      "BREADCRUMB": {
+        "TITLE": "Product Details",
+        "ITEMS": "Shop",
+        "ACTIVE": "Add Product"
+      }
+    },
+    "EDIT": {
+      "BREADCRUMB": {
+        "TITLE": "Product Details",
+        "ITEMS": "Shop",
+        "ACTIVE": "Edit Product"
+      }
+    },
+    "TABS": {
+      "DETAILS": "Details",
+      "SETTINGS": "Settings",
+      "STATUS": "Status"
+    },
+    "FIELDS": {
+      "PRODUCT_NAME": "Product Name",
+      "PRODUCT_NAME_REQUIRED": "Product name is required",
+      "PRODUCT_DESCRIPTION": "Product Description",
+      "IN_STOCK": "In Stock",
+      "STOCK_COUNT_REQUIRED": "Stock count is required",
+      "STOCK_COUNT_MIN": "Stock count must be 0 or greater",
+      "COIN_PRICE": "Coin Price",
+      "PRICE_REQUIRED": "Price is required",
+      "PRICE_MIN": "Price must be 0 or greater",
+      "IMAGE_HELPER": "Choose image - Dim. 300 x 200px.",
+      "BROWSE": "Browse",
+      "GENERIC_PRODUCT": "Generic Product",
+      "STATUS": "Status"
+    },
+    "SUMMARY": {
+      "TITLE": "Summary",
+      "PRODUCT_NAME": "Product Name",
+      "DESCRIPTION": "Description",
+      "STOCK_COUNT": "Stock Count",
+      "PRICE": "Price",
+      "COINS": "coins",
+      "GENERIC": "Generic",
+      "STATUS": "Status",
+      "IMAGE": "Image"
+    },
+    "ACTIONS": {
+      "PUBLISH": "Publish",
+      "UPDATE": "Update"
+    },
+    "MESSAGES": {
+      "CREATE_SUCCESS": "Product created successfully!",
+      "CREATE_ERROR": "Failed to create product. Please try again.",
+      "UPDATE_SUCCESS": "Product updated successfully!",
+      "UPDATE_ERROR": "Failed to update product. Please try again.",
+      "FORM_INVALID": "Please fill all required fields correctly.",
+      "IMAGE_UPLOAD_SUCCESS": "Image uploaded successfully",
+      "IMAGE_UPLOAD_ERROR": "Image upload failed"
+    }
+  },
+  "DOCUMENTS_PAGE": {
+    "TITLE": "All Documents",
+    "BREADCRUMB": {
+      "TITLE": "List Documents",
+      "ITEMS": "Documents",
+      "ACTIVE": "List"
+    },
+    "SEARCH_PLACEHOLDER": "Search",
+    "CREATE_BUTTON": "+ Create Document",
+    "NO_RESULTS": "No results",
+    "TABLE": {
+      "SELECT": "Select",
+      "DOCUMENT_TITLE": "Title",
+      "DESCRIPTION": "Description",
+      "DATE": "Date",
+      "ACTIONS": "Actions"
+    },
+    "TOOLTIPS": {
+      "DELETE": "Delete",
+      "ADD": "Add",
+      "REFRESH": "Refresh",
+      "EXPORT": "Xlsx Download"
+    },
+    "CONTEXT_MENU": {
+      "ADD_RECORD": "Add Record",
+      "EDIT_RECORD": "Edit Record",
+      "DELETE_RECORD": "Delete Record",
+      "REFRESH_RECORD": "Refresh Record",
+      "DISABLE": "Disable",
+      "NESTED_MENU": "Nested Menu",
+      "ITEM_1": "Item 1",
+      "ITEM_2": "Item 2",
+      "ITEM_3": "Item 3"
+    },
+    "MESSAGES": {
+      "DELETE_CONFIRM": "Are you sure you want to delete \"{{title}}\"?",
+      "DELETE_SUCCESS": "Document deleted successfully!",
+      "DELETE_ERROR": "Failed to delete document. Please try again."
+    }
+  },
+  "DOCUMENTS_FORM": {
+    "CARD_TITLE": "Document",
+    "ADD": {
+      "BREADCRUMB": {
+        "TITLE": "Document",
+        "ITEMS": "Documents",
+        "ACTIVE": "Create Document"
+      }
+    },
+    "EDIT": {
+      "BREADCRUMB": {
+        "TITLE": "Document",
+        "ITEMS": "Documents",
+        "ACTIVE": "Edit Document"
+      }
+    },
+    "TABS": {
+      "CONTENT": "Content",
+      "USERS": "Users",
+      "STATUS": "Status"
+    },
+    "FIELDS": {
+      "DOCUMENT_TITLE": "Document Title",
+      "DOCUMENT_TITLE_REQUIRED": "Document title is required",
+      "DOCUMENT_DESCRIPTION": "Document Description",
+      "DOCUMENT_DESCRIPTION_REQUIRED": "Document description is required",
+      "TYPE": "Type",
+      "FILE": "File",
+      "BROWSE": "Browse",
+      "CHOOSE_FILE": "Choose file",
+      "STATUS": "Status",
+      "STATUS_INFORMATION": "Information",
+      "STATUS_MANDATORY": "Mandatory",
+      "TAGS": "Tags",
+      "ASSIGN_BASED_ON": "Assign to users based on",
+      "DEPARTMENTS": "Departments",
+      "ROLES": "Roles",
+      "ALL_DEPARTMENTS": "All Departments",
+      "ALL_ROLES": "All Roles"
+    },
+    "SUMMARY": {
+      "TITLE": "Summary",
+      "DETAILS": "Details",
+      "TITLE_LABEL": "Title",
+      "DESCRIPTION": "Description",
+      "USERS": "Users",
+      "BASED_ON": "Based on",
+      "ALL_DEPARTMENTS": "All Departments",
+      "DEPARTMENTS_SELECTED": "{{count}} department(s) selected",
+      "ALL_ROLES": "All Roles",
+      "ROLES_SELECTED": "{{count}} role(s) selected",
+      "CONTENT": "Content",
+      "TYPE": "Type",
+      "FILENAME": "Filename",
+      "STATUS": "Status",
+      "TAGS": "Tags"
+    },
+    "ACTIONS": {
+      "PUBLISH": "Publish",
+      "UPDATE": "Update"
+    },
+    "MESSAGES": {
+      "CREATE_SUCCESS": "Document created successfully!",
+      "CREATE_ERROR": "Error creating document",
+      "UPDATE_SUCCESS": "Document updated successfully!",
+      "UPDATE_ERROR": "Error updating document",
+      "FORM_INVALID": "Please fill in all required fields.",
+      "FILE_UPLOAD_SUCCESS": "File uploaded successfully",
+      "FILE_UPLOAD_ERROR": "File upload failed",
+      "WAIT_FOR_UPLOAD": "Please wait for file upload to complete"
+    }
+  },
+  "PUSH_NOTIFICATION_PAGE": {
+    "TITLE": "Send Push Notification",
+    "BREADCRUMB": {
+      "TITLE": "Send Push Notification",
+      "ACTIVE": "Send Push Notification"
+    },
+    "TYPE": {
+      "GENERAL": "General",
+      "ALERT": "Alert",
+      "REMINDER": "Reminder"
+    },
+    "SENDER": {
+      "ADMIN": "Admin",
+      "SYSTEM": "System",
+      "HR_DEPARTMENT": "HR Department"
+    },
+    "FIELDS": {
+      "TYPE": "Type",
+      "TITLE": "Title",
+      "TITLE_PLACEHOLDER": "Push notification title",
+      "SENDER": "Sender",
+      "MESSAGE": "Message",
+      "MESSAGE_PLACEHOLDER": "Push notification message",
+      "ASSIGN_BASED_ON": "Assign to users based on",
+      "DEPARTMENTS": "Departments",
+      "ROLES": "Roles",
+      "ALL_DEPARTMENTS": "All Departments",
+      "ALL_ROLES": "All Roles",
+      "SELECT_DEPARTMENTS": "Select Departments",
+      "SELECT_ROLES": "Select Roles"
+    },
+    "ACTIONS": {
+      "SEND": "SEND"
+    }
+  },
+  "USERS_PAGE": {
+    "TITLE": "Users",
+    "BREADCRUMB": {
+      "ALL_USERS": "All Users",
+      "USERS": "Users"
+    },
+    "BUTTONS": {
+      "CREATE_USER": "Create User",
+      "UPLOAD_USERS": "Upload Users",
+      "CREATE_ROLE": "Create Role"
+    },
+    "SEARCH": "Search",
+    "SEARCH_PLACEHOLDER": "Search by name, email, etc.",
+    "TABS": {
+      "USERS": "Users",
+      "NOT_ACTIVE": "Not Active",
+      "ROLES": "Roles",
+      "ROLES_CONTENT": "Content for Roles goes here."
+    },
+    "TABLE": {
+      "FIRST_NAME": "First Name",
+      "LAST_NAME": "Last Name",
+      "EMAIL": "Email",
+      "BU": "BU",
+      "DEPT": "Dept",
+      "ACTIVE": "Active"
+    },
+    "TOOLTIPS": {
+      "EDIT_USER": "Edit User",
+      "DELETE_USER": "Delete User"
+    },
+    "NO_USERS_FOUND": "No users found",
+    "MESSAGES": {
+      "USER_ID_NOT_FOUND": "User ID not found",
+      "DELETE_SUCCESS": "Delete Record Successfully...!!!",
+      "DELETE_ERROR": "Failed to delete record...!!!"
+    }
+  },
+  "USERS_FORM": {
+    "CARD_TITLE": "UserDetails",
+    "LOADING_USER_DATA": "Loading user data...",
+    "ADD": {
+      "BREADCRUMB": {
+        "TITLE": "Add User",
+        "ACTIVE": "Add User"
+      }
+    },
+    "EDIT": {
+      "BREADCRUMB": {
+        "TITLE": "Edit User",
+        "ACTIVE": "Edit User"
+      }
+    },
+    "FIELDS": {
+      "EMAIL_ADDRESS": "Email Address",
+      "FIRST_NAME": "First Name",
+      "LAST_NAME": "Last Name",
+      "BUSINESS_UNIT": "Business Unit",
+      "SELECT_BU": "Select BU",
+      "DEPARTMENT": "Department",
+      "SELECT_DEPARTMENT": "Select Department",
+      "ROLES": "Roles",
+      "SELECT_ROLE": "Select Role(s)",
+      "COUNTRY": "Country",
+      "SELECT_COUNTRY": "Select Country",
+      "ACTIVE": "Active"
+    },
+    "ACTIONS": {
+      "SAVE": "SAVE",
+      "SAVING": "Saving...",
+      "UPDATE": "UPDATE",
+      "UPDATING": "Updating..."
+    },
+    "MESSAGES": {
+      "CREATE_ERROR": "Failed to create user",
+      "UPDATE_SUCCESS": "User updated successfully",
+      "UPDATE_ERROR": "Failed to update user",
+      "FORM_INVALID": "Please fill in all required fields",
+      "INVALID_USER_ID": "Invalid user ID",
+      "LOAD_USER_ERROR": "Failed to load user data",
+      "LOAD_BUSINESS_UNITS_ERROR": "Failed to load business units",
+      "LOAD_DEPARTMENTS_ERROR": "Failed to load departments",
+      "LOAD_ROLES_ERROR": "Failed to load roles",
+      "LOAD_COUNTRIES_ERROR": "Failed to load countries",
+      "FIELD_REQUIRED": "{{field}} is required",
+      "INVALID_EMAIL": "Please enter a valid email address"
+    }
+  },
+  "USERS_DIALOG": {
+    "DELETE": {
+      "TITLE": "Are you sure?",
+      "MESSAGE": "Are you sure you want to delete",
+      "CONFIRM_BUTTON": "Delete"
+    },
+    "SUCCESS": {
+      "TITLE": "Success",
+      "MESSAGE": "The new user has been added and a welcome email has been sent!"
+    }
+  },
+  "FEATURES_PAGE": {
+    "TITLE": "Features",
+    "BREADCRUMB": {
+      "TITLE": "Features",
+      "DASHBOARD": "Dashboard",
+      "ACTIVE": "Features"
+    },
+    "MODULES": "Modules",
+    "SEARCH_MODULES": "Search Modules",
+    "SEARCH": "Search",
+    "SEARCH_PLACEHOLDER": "Search",
+    "DESCRIPTION": "Determine the order of the modules in the app by dragging and dropping them into the correct position.",
+    "LOADING": "Loading modules...",
+    "ACTIVE": "Active",
+    "INACTIVE": "Inactive",
+    "EDIT_DIALOG": {
+      "NO_IMAGE": "No image",
+      "TITLE": "Edit Module Details",
+      "LOADING": "Loading feature data...",
+      "MODULE_BANNER": "Module banner",
+      "CHANGE": "Change",
+      "REMOVE": "Remove",
+      "APP_NAME": "App Name",
+      "APP_NAME_REQUIRED": "App name is required",
+      "DESCRIPTION": "Description",
+      "CANCEL": "CANCEL",
+      "SAVE": "SAVE",
+      "UPDATING": "Updating..."
+    },
+    "ADD_PAGE": {
+      "TITLE": "Add Feature",
+      "BREADCRUMB": {
+        "FEATURES": "Features",
+        "ACTIVE": "Add Feature"
+      },
+      "CARD_TITLE": "Add New Feature",
+      "FEATURE_NAME": "Feature Name",
+      "FEATURE_NAME_PLACEHOLDER": "Enter feature name",
+      "FEATURE_NAME_REQUIRED": "Feature name is required",
+      "STATUS": "Status",
+      "STATUS_REQUIRED": "Status is required",
+      "PRIORITY": "Priority",
+      "PRIORITY_REQUIRED": "Priority is required",
+      "DESCRIPTION": "Description",
+      "DESCRIPTION_PLACEHOLDER": "Enter feature description",
+      "DESCRIPTION_REQUIRED": "Description is required",
+      "SAVE_FEATURE": "Save Feature",
+      "CANCEL": "Cancel",
+      "OPTIONS": {
+        "ACTIVE": "Active",
+        "INACTIVE": "Inactive",
+        "PENDING": "Pending",
+        "LOW": "Low",
+        "MEDIUM": "Medium",
+        "HIGH": "High",
+        "CRITICAL": "Critical"
+      }
+    }
+  },
+  "ORGANISATION_PAGE": {
+    "TITLE": "Organisation",
+    "BUTTONS": {
+      "CREATE_BU": "Create BU",
+      "CREATE_DEPT": "Create Dept"
+    },
+    "SEARCH": "Search",
+    "SEARCH_PLACEHOLDER": "Search...",
+    "LOADING": "Loading organisation data...",
+    "TABS": {
+      "BUSINESS_UNITS": "Business Units",
+      "DEPARTMENTS": "Departments"
+    },
+    "TABLE": {
+      "NAME": "Name",
+      "DESCRIPTION": "Description",
+      "BUSINESS_UNIT": "Business Unit",
+      "ACTIVE": "Active",
+      "ACTIONS": "Actions",
+      "DELETE": "Delete",
+      "NO_BUSINESS_UNITS": "No business units found",
+      "NO_DEPARTMENTS": "No departments found"
+    },
+    "PAGINATION": {
+      "PAGE": "Page",
+      "OF": "of"
+    },
+    "ADD_ORGANISATION": {
+      "TITLE": "Add Organisation",
+      "BREADCRUMB": {
+        "TITLE": "Add Organisation",
+        "ITEMS": "Organisation",
+        "ACTIVE": "Add"
+      },
+      "NAME": "Name",
+      "NAME_REQUIRED": "Name is required",
+      "SUBMIT": "Submit",
+      "CANCEL": "Cancel"
+    },
+    "EDIT_ORGANISATION": {
+      "TITLE": "Edit Organisation",
+      "BREADCRUMB": {
+        "TITLE": "Edit Organisation",
+        "ITEMS": "Organisation",
+        "ACTIVE": "Edit"
+      },
+      "NAME": "Name",
+      "NAME_REQUIRED": "Name is required",
+      "SUBMIT": "Submit",
+      "CANCEL": "Cancel"
+    },
+    "ADD_BUSINESS_UNIT": {
+      "TITLE": "Add Business Unit",
+      "BREADCRUMB": {
+        "TITLE": "Add Business Unit",
+        "ITEMS": "Organisation",
+        "ACTIVE": "Add Business Unit"
+      },
+      "NAME": "Name",
+      "NAME_REQUIRED": "Name is required",
+      "ACTIVE": "Active",
+      "SAVE": "Save",
+      "CANCEL": "Cancel"
+    },
+    "EDIT_BUSINESS_UNIT": {
+      "TITLE": "Edit Business Unit",
+      "LOADING": "Loading business unit data...",
+      "NAME": "Business Unit Name",
+      "NAME_REQUIRED": "Business unit name is required",
+      "ACTIVE_STATUS": "Active Status",
+      "CANCEL": "Cancel",
+      "UPDATE": "Update Business Unit",
+      "UPDATING": "Updating..."
+    },
+    "ADD_DEPARTMENT": {
+      "TITLE": "Add Department",
+      "BREADCRUMB": {
+        "TITLE": "Add Department",
+        "ITEMS": "Organisation",
+        "ACTIVE": "Add Department"
+      },
+      "NAME": "Name",
+      "NAME_REQUIRED": "Name is required",
+      "BUSINESS_UNIT": "Business Unit",
+      "ACTIVE": "Active",
+      "SAVE": "Save",
+      "CANCEL": "Cancel"
+    },
+    "EDIT_DEPARTMENT": {
+      "TITLE": "Edit Department",
+      "LOADING": "Loading department data...",
+      "BUSINESS_UNIT": "Business Unit",
+      "BUSINESS_UNIT_REQUIRED": "Business unit is required",
+      "DEPARTMENT_NAME": "Department Name",
+      "DEPARTMENT_NAME_REQUIRED": "Department name is required",
+      "ACTIVE_STATUS": "Active Status",
+      "CANCEL": "Cancel",
+      "UPDATE": "Update Department",
+      "UPDATING": "Updating..."
+    },
+    "DELETE_DIALOG": {
+      "TITLE": "Are you sure?",
+      "DELETE": "Delete",
+      "CANCEL": "Cancel"
+    }
+  },
+  "IDEA_CATEGORY_PAGE": {
+    "TITLE": "Idea Category",
+    "BUTTONS": {
+      "CREATE": "Create Idea Category"
+    },
+    "SEARCH": "Search",
+    "SEARCH_PLACEHOLDER": "Search by name...",
+    "LOADING": "Loading idea categories...",
+    "TABLE": {
+      "NAME": "Name",
+      "ACTIVE": "Active",
+      "ACTIONS": "Actions",
+      "DELETE": "Delete Category",
+      "NO_RESULTS": "No idea categories found"
+    },
+    "PAGINATION": {
+      "PAGE": "Page",
+      "OF": "of"
+    },
+    "ADD": {
+      "TITLE": "Add Idea Category",
+      "BREADCRUMB": {
+        "TITLE": "Add Idea Category",
+        "ITEMS": "Idea Category",
+        "ACTIVE": "Add"
+      },
+      "NAME": "Name",
+      "NAME_REQUIRED": "Name is required",
+      "ACTIVE": "Active",
+      "SAVE": "Save",
+      "CANCEL": "Cancel"
+    },
+    "EDIT": {
+      "TITLE": "Edit Idea Category",
+      "LOADING": "Loading idea category data...",
+      "NAME": "Idea Category Name",
+      "NAME_REQUIRED": "Idea category name is required",
+      "ACTIVE_STATUS": "Active Status",
+      "CANCEL": "Cancel",
+      "UPDATE": "Update Idea Category",
+      "UPDATING": "Updating..."
+    },
+    "DELETE_DIALOG": {
+      "TITLE": "Are you sure?",
+      "DELETE": "Delete",
+      "CANCEL": "Cancel"
+    }
+  },
+  "KNOWLEDGE_AREAS_PAGE": {
+    "TITLE": "Knowledge Areas",
+    "BUTTONS": {
+      "CREATE": "Create Knowledge Area"
+    },
+    "SEARCH": "Search",
+    "SEARCH_PLACEHOLDER": "Search by name...",
+    "LOADING": "Loading knowledge areas...",
+    "TABLE": {
+      "NAME": "Name",
+      "ACTIVE": "Active",
+      "UNLOCKED": "Unlocked",
+      "SORT_ORDER": "Sort Order",
+      "CATEGORIES": "Categories",
+      "COURSES": "Courses",
+      "ACTIONS": "Actions",
+      "DELETE": "Delete Knowledge Area",
+      "NO_RESULTS": "No knowledge areas found"
+    },
+    "PAGINATION": {
+      "PAGE": "Page",
+      "OF": "of"
+    },
+    "ADD": {
+      "TITLE": "Add Knowledge Area",
+      "BREADCRUMB": {
+        "TITLE": "Add Knowledge Area",
+        "ITEMS": "Knowledge Areas",
+        "ACTIVE": "Add"
+      },
+      "NAME": "Name",
+      "NAME_REQUIRED": "Name is required",
+      "ACTIVE": "Active",
+      "LOCKED": "Locked",
+      "DESCRIPTION": "Description",
+      "DESCRIPTION_REQUIRED": "Description is required",
+      "IMAGE": "Image",
+      "SAVE": "Save",
+      "CANCEL": "Cancel"
+    },
+    "EDIT": {
+      "TITLE": "Edit Knowledge Area",
+      "LOADING": "Loading knowledge area data...",
+      "NAME": "Knowledge Area Name",
+      "NAME_REQUIRED": "Knowledge area name is required",
+      "DESCRIPTION": "Description",
+      "DESCRIPTION_REQUIRED": "Description is required",
+      "SORT_ORDER": "Sort Order",
+      "SORT_ORDER_REQUIRED": "Sort order is required",
+      "SORT_ORDER_MIN": "Sort order must be at least 1",
+      "ACTIVE_STATUS": "Active Status",
+      "LOCKED_STATUS": "Locked Status",
+      "NO_IMAGE": "No image",
+      "BANNER_ICON": "Banner Icon",
+      "CHANGE": "Change",
+      "REMOVE": "Remove",
+      "CANCEL": "CANCEL",
+      "SAVE": "SAVE",
+      "UPDATING": "Updating..."
+    },
+    "DELETE_DIALOG": {
+      "TITLE": "Are you sure?",
+      "DELETE": "Delete",
+      "CANCEL": "Cancel"
+    }
+  },
+  "TAGS_PAGE": {
+    "TITLE": "Tags",
+    "BUTTONS": {
+      "CREATE": "Create Tag"
+    },
+    "SEARCH": "Search",
+    "SEARCH_PLACEHOLDER": "Search by name...",
+    "LOADING": "Loading tags...",
+    "TABLE": {
+      "IMAGE": "Image",
+      "NAME": "Name",
+      "ACTIVE": "Active",
+      "ACTIONS": "Actions",
+      "DELETE": "Delete Tag",
+      "NO_IMAGE": "No Image",
+      "NO_RESULTS": "No tags found"
+    },
+    "ADD": {
+      "TITLE": "Add Tag",
+      "BREADCRUMB": {
+        "TITLE": "Add Tag",
+        "ITEMS": "Tags",
+        "ACTIVE": "Add"
+      },
+      "NAME": "Name",
+      "NAME_REQUIRED": "Name is required",
+      "ACTIVE": "Active",
+      "IMAGE": "Image",
+      "SAVE": "Save",
+      "CANCEL": "Cancel"
+    },
+    "EDIT": {
+      "TITLE": "Edit Tag",
+      "LOADING": "Loading tag data...",
+      "NAME": "Tag Name",
+      "NAME_REQUIRED": "Tag name is required",
+      "ACTIVE_STATUS": "Active Status",
+      "NO_IMAGE": "No image",
+      "TAG_IMAGE": "Tag Image",
+      "CHANGE": "Change",
+      "REMOVE": "Remove",
+      "CANCEL": "CANCEL",
+      "SAVE": "SAVE",
+      "UPDATING": "Updating..."
+    },
+    "DELETE_DIALOG": {
+      "TITLE": "Are you sure?",
+      "DELETE": "Delete",
+      "CANCEL": "Cancel"
+    }
+  },
+  "QUIZ_CATEGORIES_PAGE": {
+    "TITLE": "Quiz Categories",
+    "BREADCRUMB": {
+      "TITLE": "Quiz Categories",
+      "ACTIVE": "List"
+    },
+    "BUTTONS": {
+      "CREATE": "Create Quiz Category"
+    },
+    "SEARCH": "Search",
+    "SEARCH_PLACEHOLDER": "Search by name...",
+    "LOADING": "Loading quiz categories...",
+    "TABLE": {
+      "IMAGE": "Image",
+      "NAME": "Name",
+      "KNOWLEDGE_AREAS": "Knowledge Areas",
+      "ACTIVE": "Active",
+      "ACTIONS": "Actions",
+      "DELETE": "Delete Quiz Category",
+      "NO_IMAGE": "No Image",
+      "NO_RESULTS": "No quiz categories found"
+    },
+    "ADD": {
+      "TITLE": "Add Quiz Category",
+      "BREADCRUMB": {
+        "TITLE": "Add Quiz Category",
+        "ITEMS": "Quiz Categories",
+        "ACTIVE": "Add"
+      },
+      "NAME": "Name",
+      "NAME_REQUIRED": "Name is required",
+      "ACTIVE": "Active",
+      "KNOWLEDGE_AREA": "Knowledge Area",
+      "SELECT_KNOWLEDGE_AREA": "Select Knowledge Area",
+      "KNOWLEDGE_AREA_REQUIRED": "Knowledge Area is required",
+      "LOADING_KNOWLEDGE_AREAS": "Loading knowledge areas...",
+      "IMAGE": "Image",
+      "SAVE": "Save",
+      "CANCEL": "Cancel"
+    },
+    "EDIT": {
+      "TITLE": "Edit Quiz Category",
+      "LOADING": "Loading quiz category data...",
+      "NAME": "Quiz Category Name",
+      "NAME_REQUIRED": "Quiz category name is required",
+      "KNOWLEDGE_AREAS": "Knowledge Areas",
+      "KNOWLEDGE_AREAS_REQUIRED": "At least one knowledge area is required",
+      "LOADING_KNOWLEDGE_AREAS": "Loading knowledge areas...",
+      "ACTIVE_STATUS": "Active Status",
+      "NO_IMAGE": "No image",
+      "BANNER_IMAGE": "Banner Image",
+      "CHANGE": "Change",
+      "REMOVE": "Remove",
+      "CANCEL": "CANCEL",
+      "SAVE": "SAVE",
+      "UPDATING": "Updating..."
+    },
+    "DELETE_DIALOG": {
+      "TITLE": "Are you sure?",
+      "DELETE": "Delete",
+      "CANCEL": "Cancel"
+    }
+  },
+  "KUDOS_PAGE": {
+    "TITLE": "Kudos",
+    "BREADCRUMB": {
+      "TITLE": "Kudos",
+      "ACTIVE": "List"
+    },
+    "BUTTONS": {
+      "ADD": "Add Kudo"
+    },
+    "SEARCH": "Search",
+    "SEARCH_PLACEHOLDER": "Search by name or description...",
+    "LOADING": "Loading kudos...",
+    "TABLE": {
+      "IMAGE": "Image",
+      "NAME": "Name",
+      "DESCRIPTION": "Description",
+      "TYPE": "Type",
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive",
+      "ACTIONS": "Actions",
+      "EDIT": "Edit Kudo",
+      "DELETE": "Delete Kudo",
+      "NO_IMAGE": "No Image",
+      "NO_RESULTS": "No kudos found"
+    },
+    "ADD": {
+      "TITLE": "Add Kudos",
+      "BREADCRUMB": {
+        "TITLE": "Add Kudos",
+        "ITEMS": "Kudos",
+        "ACTIVE": "Add"
+      },
+      "NAME": "Name",
+      "NAME_REQUIRED": "Name is required",
+      "SUBMIT": "Submit",
+      "CANCEL": "Cancel"
+    },
+    "EDIT": {
+      "TITLE": "Edit Kudo",
+      "LOADING": "Loading kudo data...",
+      "NAME": "Kudo Name",
+      "NAME_REQUIRED": "Kudo name is required",
+      "SORT_ORDER": "Sort Order",
+      "SORT_ORDER_REQUIRED": "Sort order is required",
+      "SORT_ORDER_MIN": "Sort order must be at least 1",
+      "NO_IMAGE": "No image",
+      "KUDO_ICON": "Kudo Icon",
+      "CHANGE": "Change",
+      "REMOVE": "Remove",
+      "CANCEL": "CANCEL",
+      "SAVE": "SAVE",
+      "UPDATING": "Updating..."
+    },
+    "DELETE_DIALOG": {
+      "TITLE": "Are you sure?",
+      "DELETE": "Delete",
+      "CANCEL": "Cancel"
+    }
+  },
+  "PROFILE_PAGE": {
+    "TITLE": "Profile",
+    "BREADCRUMB": {
+      "TITLE": "Profile",
+      "ACTIVE": "List"
+    },
+    "BUTTONS": {
+      "CREATE_EXPERTISE": "Create Expertise",
+      "CREATE_QUALIFICATION": "Create Qualification",
+      "CREATE_CERTIFICATION": "Create Certification"
+    },
+    "TABS": {
+      "EXPERTISE": "Expertise",
+      "QUALIFICATION": "Qualification",
+      "CERTIFICATION": "Certification"
+    },
+    "SEARCH": "Search",
+    "SEARCH_PLACEHOLDER": "Search by name or description...",
+    "LOADING": {
+      "EXPERTISE": "Loading expertise...",
+      "QUALIFICATION": "Loading qualifications...",
+      "CERTIFICATION": "Loading certifications..."
+    },
+    "TABLE": {
+      "NAME": "Name",
+      "DESCRIPTION": "Description",
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive",
+      "ACTIONS": "Actions",
+      "EDIT_EXPERTISE": "Edit Expertise",
+      "DELETE_EXPERTISE": "Delete Expertise",
+      "EDIT_QUALIFICATION": "Edit Qualification",
+      "DELETE_QUALIFICATION": "Delete Qualification",
+      "EDIT_CERTIFICATION": "Edit Certification",
+      "DELETE_CERTIFICATION": "Delete Certification",
+      "NO_EXPERTISE": "No expertise found",
+      "NO_QUALIFICATION": "No qualifications found",
+      "NO_CERTIFICATION": "No certifications found"
+    },
+    "ADD_PROFILE": {
+      "TITLE": "Add Profile",
+      "BREADCRUMB": {
+        "TITLE": "Add Profile",
+        "ITEMS": "Profile",
+        "ACTIVE": "Add"
+      },
+      "NAME": "Name",
+      "NAME_REQUIRED": "Name is required",
+      "SUBMIT": "Submit",
+      "CANCEL": "Cancel"
+    },
+    "EDIT_PROFILE": {
+      "TITLE": "Edit Profile",
+      "BREADCRUMB": {
+        "TITLE": "Edit Profile",
+        "ITEMS": "Profile",
+        "ACTIVE": "Edit"
+      },
+      "NAME": "Name",
+      "NAME_REQUIRED": "Name is required",
+      "SUBMIT": "Submit",
+      "CANCEL": "Cancel"
+    },
+    "ADD_EXPERTISE": {
+      "TITLE": "Add Expertise",
+      "BREADCRUMB": {
+        "TITLE": "Add Expertise",
+        "ITEMS": "Profile",
+        "ACTIVE": "Add Expertise"
+      },
+      "NAME": "Name",
+      "NAME_REQUIRED": "Name is required",
+      "DESCRIPTION": "Description",
+      "DESCRIPTION_REQUIRED": "Description is required",
+      "ACTIVE": "Active",
+      "SAVE": "Save",
+      "CANCEL": "Cancel"
+    },
+    "EDIT_EXPERTISE": {
+      "TITLE": "Edit Expertise",
+      "LOADING": "Loading expertise data...",
+      "NAME": "Expertise Name",
+      "NAME_REQUIRED": "Expertise name is required",
+      "DESCRIPTION": "Description",
+      "DESCRIPTION_REQUIRED": "Description is required",
+      "ACTIVE_STATUS": "Active Status",
+      "CANCEL": "CANCEL",
+      "SAVE": "SAVE",
+      "UPDATING": "Updating..."
+    },
+    "ADD_QUALIFICATION": {
+      "TITLE": "Add Qualification",
+      "BREADCRUMB": {
+        "TITLE": "Add Qualification",
+        "ITEMS": "Profile",
+        "ACTIVE": "Add Qualification"
+      },
+      "NAME": "Name",
+      "NAME_REQUIRED": "Name is required",
+      "DESCRIPTION": "Description",
+      "DESCRIPTION_REQUIRED": "Description is required",
+      "ACTIVE": "Active",
+      "SAVE": "Save",
+      "CANCEL": "Cancel"
+    },
+    "EDIT_QUALIFICATION": {
+      "TITLE": "Edit Qualification",
+      "LOADING": "Loading qualification data...",
+      "NAME": "Qualification Name",
+      "NAME_REQUIRED": "Qualification name is required",
+      "DESCRIPTION": "Description",
+      "DESCRIPTION_REQUIRED": "Description is required",
+      "ACTIVE_STATUS": "Active Status",
+      "CANCEL": "CANCEL",
+      "SAVE": "SAVE",
+      "UPDATING": "Updating..."
+    },
+    "ADD_CERTIFICATION": {
+      "TITLE": "Add Certification",
+      "BREADCRUMB": {
+        "TITLE": "Add Certification",
+        "ITEMS": "Profile",
+        "ACTIVE": "Add Certification"
+      },
+      "NAME": "Name",
+      "NAME_REQUIRED": "Name is required",
+      "DESCRIPTION": "Description",
+      "DESCRIPTION_REQUIRED": "Description is required",
+      "ACTIVE": "Active",
+      "SAVE": "Save",
+      "CANCEL": "Cancel"
+    },
+    "EDIT_CERTIFICATION": {
+      "TITLE": "Edit Certification",
+      "LOADING": "Loading certification data...",
+      "NAME": "Certification Name",
+      "NAME_REQUIRED": "Certification name is required",
+      "DESCRIPTION": "Description",
+      "DESCRIPTION_REQUIRED": "Description is required",
+      "ACTIVE_STATUS": "Active Status",
+      "CANCEL": "CANCEL",
+      "SAVE": "SAVE",
+      "UPDATING": "Updating..."
+    },
+    "DELETE_DIALOG": {
+      "TITLE": "Are you sure?",
+      "DELETE": "Delete",
+      "CANCEL": "Cancel"
+    }
+  }
+}

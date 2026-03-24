@@ -1,0 +1,132 @@
+// Modern Angular Material styling only
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+
+  p {
+    margin-top: 16px;
+    color: #6c757d;
+    font-size: 14px;
+  }
+}
+
+.title-link {
+  color: #007bff;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.message-content {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.count-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  min-width: 30px;
+  text-align: center;
+
+  &.views {
+    background-color: #17a2b8;
+    color: white;
+  }
+
+  &.likes {
+    background-color: #28a745;
+    color: white;
+  }
+
+  &.comments {
+    background-color: #6f42c1;
+    color: white;
+  }
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+
+  &.status-active {
+    background-color: #28a745;
+    color: white;
+  }
+
+  &.status-inactive {
+    background-color: #6c757d;
+    color: white;
+  }
+}
+
+// Modern action button styling
+.action-btn {
+  margin-left: 8px;
+
+  &.delete-btn {
+    color: #dc3545;
+  }
+
+  &.add-btn {
+    color: #28a745;
+  }
+
+  &.refresh-btn {
+    color: #fd7e14;
+  }
+
+  &.export-btn {
+    color: #007bff;
+  }
+}
+
+// Modern table styling using Angular Material
+.mat-table {
+  .mat-header-cell {
+    text-align: center;
+    color: #495057;
+  }
+
+  .mat-cell {
+    text-align: center;
+    vertical-align: middle;
+  }
+}
+
+/* Stronger header typography (shared across tables) */
+.mat-mdc-header-cell {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .count-badge,
+  .status-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .message-content {
+    max-width: 200px;
+  }
+}
+
+
+

@@ -1,0 +1,70 @@
+<section class="content">
+  <div class="content-block">
+    @for (breadscrum of breadscrums; track breadscrum) {
+    <div class="block-header">
+      <app-breadcrumb 
+        [title]="breadscrum.title" 
+        [items]="breadscrum.items" 
+        [active_item]="breadscrum.active"
+        [itemLinks]="breadscrum.itemLinks || []"
+        [activeItemLink]="breadscrum.activeItemLink || null">
+      </app-breadcrumb>
+    </div>
+    }
+    <div class="row clearfix">
+      <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+        <div class="card">
+          <div class="header">
+            <h2>{{ 'PROFILE_PAGE.ADD_CERTIFICATION.TITLE' | translate }}</h2>
+          </div>
+          <div class="body">
+            <form class="m-4" [formGroup]="certificationForm" (ngSubmit)="onSubmit()">
+              <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 mb-2">
+                  <mat-form-field class="example-full-width mb-3 w-100" appearance="outline">
+                    <mat-label>{{ 'PROFILE_PAGE.ADD_CERTIFICATION.NAME' | translate }}</mat-label>
+                    <input matInput formControlName="name" required />
+                    @if (certificationForm.get('name')?.hasError('required') && submitted) {
+                    <mat-error>
+                      {{ 'PROFILE_PAGE.ADD_CERTIFICATION.NAME_REQUIRED' | translate }}
+                    </mat-error>
+                    }
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 mb-2 d-flex align-items-center">
+                  <mat-slide-toggle formControlName="active">{{ 'PROFILE_PAGE.ADD_CERTIFICATION.ACTIVE' | translate }}</mat-slide-toggle>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                  <mat-form-field class="example-full-width mb-3 w-100" appearance="outline">
+                    <mat-label>{{ 'PROFILE_PAGE.ADD_CERTIFICATION.DESCRIPTION' | translate }}</mat-label>
+                    <textarea matInput formControlName="description" rows="4" required></textarea>
+                    @if (certificationForm.get('description')?.hasError('required') && submitted) {
+                    <mat-error>
+                      {{ 'PROFILE_PAGE.ADD_CERTIFICATION.DESCRIPTION_REQUIRED' | translate }}
+                    </mat-error>
+                    }
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                  <button class="btn-space" [disabled]="!certificationForm.valid" mat-flat-button color="accent">
+                    {{ 'PROFILE_PAGE.ADD_CERTIFICATION.SAVE' | translate }}
+                  </button>
+                  <button type="button" mat-flat-button class="formCancelBtn" (click)="onCancel()">
+                    {{ 'PROFILE_PAGE.ADD_CERTIFICATION.CANCEL' | translate }}
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

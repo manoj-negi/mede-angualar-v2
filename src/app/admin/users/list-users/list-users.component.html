@@ -1,0 +1,209 @@
+<section class="content">
+    <div class="content-block">
+      <div class="block-header">
+        @for (breadscrum of breadscrums; track breadscrum) {
+        <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active" [itemLinks]="breadscrum.itemLinks || []" [activeItemLink]="breadscrum.activeItemLink || null">
+        </app-breadcrumb>
+        }
+      </div>
+
+<div class="row clearfix mt-4">
+    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+        <div class="container-fluid">
+          <div class="card">
+            <div class="card-body">
+              <div class="d-flex flex-wrap align-items-center mb-4">
+                <button mat-flat-button color="primary" class="me-2 mb-2" (click)="createUser()">
+                  <mat-icon>add</mat-icon> {{ 'USERS_PAGE.BUTTONS.CREATE_USER' | translate }}
+                </button>
+                <button mat-stroked-button class="me-2 mb-2">
+                  <mat-icon>upload_file</mat-icon> {{ 'USERS_PAGE.BUTTONS.UPLOAD_USERS' | translate }}
+                </button>
+                <button mat-stroked-button class="me-2 mb-2">
+                  <mat-icon>add_circle_outline</mat-icon> {{ 'USERS_PAGE.BUTTONS.CREATE_ROLE' | translate }}
+                </button>
+                <div class="flex-grow-1"></div>
+                <mat-form-field appearance="outline" class="mb-2" style="min-width: 300px;">
+                  <mat-label>{{ 'USERS_PAGE.SEARCH' | translate }}</mat-label>
+                  <mat-icon matPrefix>search</mat-icon>
+                  <input matInput (keyup)="applyFilter($event)" [placeholder]="'USERS_PAGE.SEARCH_PLACEHOLDER' | translate">
+                </mat-form-field>
+              </div>
+              
+              <mat-tab-group animationDuration="0ms" (selectedTabChange)="onTabChange($event)">
+                <mat-tab>
+                  <ng-template mat-tab-label>
+                    <mat-icon class="me-2">people</mat-icon>
+                    {{ 'USERS_PAGE.TABS.USERS' | translate }}
+                  </ng-template>
+                  
+                  <div class="mat-elevation-z2 mt-3">
+                    <div class="text-center p-4" *ngIf="isLoading">
+                      <mat-spinner diameter="40"></mat-spinner>
+                    </div>
+                    <table mat-table [dataSource]="dataSource" matSort *ngIf="!isLoading">
+                      
+                      <ng-container matColumnDef="profileImage">
+                        <th mat-header-cell *matHeaderCellDef></th>
+                        <td mat-cell *matCellDef="let user">
+                          <img [src]="user.profileImage" class="profile-image" alt="Avatar" *ngIf="user.profileImage; else placeholder">
+                          <ng-template #placeholder>
+                            <div class="profile-placeholder">{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</div>
+                          </ng-template>
+                        </td>
+                      </ng-container>
+                      
+                      <ng-container matColumnDef="firstName">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'USERS_PAGE.TABLE.FIRST_NAME' | translate }}</th>
+                        <td mat-cell *matCellDef="let user">{{ user.firstName }}</td>
+                      </ng-container>
+                      <ng-container matColumnDef="lastName">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'USERS_PAGE.TABLE.LAST_NAME' | translate }}</th>
+                        <td mat-cell *matCellDef="let user">{{ user.lastName }}</td>
+                      </ng-container>
+                      <ng-container matColumnDef="email">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'USERS_PAGE.TABLE.EMAIL' | translate }}</th>
+                        <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+                      </ng-container>
+                      <ng-container matColumnDef="bu">
+                        <th mat-header-cell *matHeaderCellDef>{{ 'USERS_PAGE.TABLE.BU' | translate }}</th>
+                        <td mat-cell *matCellDef="let user">{{ user.bu }}</td>
+                      </ng-container>
+                      <ng-container matColumnDef="dept">
+                        <th mat-header-cell *matHeaderCellDef>{{ 'USERS_PAGE.TABLE.DEPT' | translate }}</th>
+                        <td mat-cell *matCellDef="let user">{{ user.dept }}</td>
+                      </ng-container>
+                      <ng-container matColumnDef="active">
+                        <th mat-header-cell *matHeaderCellDef>{{ 'USERS_PAGE.TABLE.ACTIVE' | translate }}</th>
+                        <td mat-cell *matCellDef="let user">
+                          <mat-slide-toggle [checked]="user.active" (change)="toggleActive(user)"></mat-slide-toggle>
+                        </td>
+                      </ng-container>
+                      <ng-container matColumnDef="actions">
+                        <th mat-header-cell *matHeaderCellDef></th>
+                        <td mat-cell *matCellDef="let user">
+                          <button mat-icon-button color="accent" (click)="$event.stopPropagation(); editUser(user)" [matTooltip]="'USERS_PAGE.TOOLTIPS.EDIT_USER' | translate" class="me-1">
+                            <mat-icon>edit</mat-icon>
+                          </button>
+                          <button mat-icon-button color="warn" (click)="$event.stopPropagation(); deleteUser(user)" [matTooltip]="'USERS_PAGE.TOOLTIPS.DELETE_USER' | translate">
+                            <mat-icon>delete</mat-icon>
+                          </button>
+                        </td>
+                      </ng-container>
+                      
+                      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                      <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="editUser(row)" matRipple></tr>
+                      
+                      <tr class="mat-row" *matNoDataRow>
+                        <td class="mat-cell p-4 text-center text-muted" [attr.colspan]="displayedColumns.length">
+                          {{ 'USERS_PAGE.NO_USERS_FOUND' | translate }}
+                        </td>
+                      </tr>
+                    </table>
+                    
+                    <mat-paginator 
+                      *ngIf="!isLoading"
+                      [length]="totalRecords" 
+                      [pageIndex]="currentPage" 
+                      [pageSize]="pageSize"
+                      [pageSizeOptions]="pageSizeOptions"
+                      showFirstLastButtons>
+                    </mat-paginator>
+                  </div>
+                </mat-tab>
+                
+                <mat-tab>
+                  <ng-template mat-tab-label>
+                    <mat-icon class="me-2">person_off</mat-icon>
+                    {{ 'USERS_PAGE.TABS.NOT_ACTIVE' | translate }}
+                  </ng-template>
+                  
+                  <div class="mat-elevation-z2 mt-3">
+                    <div class="text-center p-4" *ngIf="isLoading">
+                      <mat-spinner diameter="40"></mat-spinner>
+                    </div>
+                    <table mat-table [dataSource]="dataSource" matSort *ngIf="!isLoading">
+                      
+                      <ng-container matColumnDef="profileImage">
+                        <th mat-header-cell *matHeaderCellDef></th>
+                        <td mat-cell *matCellDef="let user">
+                          <img [src]="user.profileImage" class="profile-image" alt="Avatar" *ngIf="user.profileImage; else placeholder">
+                          <ng-template #placeholder>
+                            <div class="profile-placeholder">{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</div>
+                          </ng-template>
+                        </td>
+                      </ng-container>
+                      
+                      <ng-container matColumnDef="firstName">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'USERS_PAGE.TABLE.FIRST_NAME' | translate }}</th>
+                        <td mat-cell *matCellDef="let user">{{ user.firstName }}</td>
+                      </ng-container>
+                      <ng-container matColumnDef="lastName">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'USERS_PAGE.TABLE.LAST_NAME' | translate }}</th>
+                        <td mat-cell *matCellDef="let user">{{ user.lastName }}</td>
+                      </ng-container>
+                      <ng-container matColumnDef="email">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'USERS_PAGE.TABLE.EMAIL' | translate }}</th>
+                        <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+                      </ng-container>
+                      <ng-container matColumnDef="bu">
+                        <th mat-header-cell *matHeaderCellDef>{{ 'USERS_PAGE.TABLE.BU' | translate }}</th>
+                        <td mat-cell *matCellDef="let user">{{ user.bu }}</td>
+                      </ng-container>
+                      <ng-container matColumnDef="dept">
+                        <th mat-header-cell *matHeaderCellDef>{{ 'USERS_PAGE.TABLE.DEPT' | translate }}</th>
+                        <td mat-cell *matCellDef="let user">{{ user.dept }}</td>
+                      </ng-container>
+                      <ng-container matColumnDef="active">
+                        <th mat-header-cell *matHeaderCellDef>{{ 'USERS_PAGE.TABLE.ACTIVE' | translate }}</th>
+                        <td mat-cell *matCellDef="let user">
+                          <mat-slide-toggle [checked]="user.active" (change)="toggleActive(user)"></mat-slide-toggle>
+                        </td>
+                      </ng-container>
+                      <ng-container matColumnDef="actions">
+                        <th mat-header-cell *matHeaderCellDef></th>
+                        <td mat-cell *matCellDef="let user">
+                          <button mat-icon-button color="accent" (click)="$event.stopPropagation(); editUser(user)" [matTooltip]="'USERS_PAGE.TOOLTIPS.EDIT_USER' | translate" class="me-1">
+                            <mat-icon>edit</mat-icon>
+                          </button>
+                          <button mat-icon-button color="warn" (click)="$event.stopPropagation(); deleteUser(user)" [matTooltip]="'USERS_PAGE.TOOLTIPS.DELETE_USER' | translate">
+                            <mat-icon>delete</mat-icon>
+                          </button>
+                        </td>
+                      </ng-container>
+                      
+                      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                      <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="editUser(row)" matRipple></tr>
+                      
+                      <tr class="mat-row" *matNoDataRow>
+                        <td class="mat-cell p-4 text-center text-muted" [attr.colspan]="displayedColumns.length">
+                          No users found
+                        </td>
+                      </tr>
+                    </table>
+                    
+                    <mat-paginator 
+                      *ngIf="!isLoading"
+                      [length]="totalRecords" 
+                      [pageIndex]="currentPage" 
+                      [pageSize]="pageSize"
+                      [pageSizeOptions]="pageSizeOptions"
+                      showFirstLastButtons>
+                    </mat-paginator>
+                  </div>
+                </mat-tab>
+                <mat-tab>
+                  <ng-template mat-tab-label>
+                    <mat-icon class="me-2">admin_panel_settings</mat-icon>
+                    {{ 'USERS_PAGE.TABS.ROLES' | translate }}
+                  </ng-template>
+                  <div class="p-4">{{ 'USERS_PAGE.TABS.ROLES_CONTENT' | translate }}</div>
+                </mat-tab>
+              </mat-tab-group>
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
+</div>
+</section>

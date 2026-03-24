@@ -1,0 +1,131 @@
+<div class="addContainer">
+  <div class="modalHeader">
+    <div class="avatarDetails">
+      <div class="modalTitle">
+        {{ dialogTitle }}
+      </div>
+    </div>
+    <button mat-icon-button mat-dialog-close class="modal-close-button" aria-label="Close dialog" type="button">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div mat-dialog-content>
+    <form class="register-form m-4" [formGroup]="newsForm" (ngSubmit)="submit()">
+
+      <!-- Title & Subtitle -->
+      <div class="row">
+        <div class="col-xl-6 col-lg-6 col-md-12 mb-2">
+          <mat-form-field appearance="outline" class="example-full-width mb-3">
+            <mat-label>Title</mat-label>
+            <input matInput formControlName="title" required>
+            <mat-error *ngIf="newsForm.get('title')?.hasError('required')">Title is required</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-xl-6 col-lg-6 col-md-12 mb-2">
+          <mat-form-field appearance="outline" class="example-full-width mb-3">
+            <mat-label>Sub Title</mat-label>
+            <input matInput formControlName="sub_title" required>
+            <mat-error *ngIf="newsForm.get('sub_title')?.hasError('required')">Sub Title is required</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Author -->
+      <div class="row">
+        <div class="col-xl-6 col-lg-6 col-md-12 mb-2">
+          <mat-form-field appearance="outline" class="example-full-width mb-3">
+            <mat-label>Author</mat-label>
+            <input matInput formControlName="author" required>
+            <mat-error *ngIf="newsForm.get('author')?.hasError('required')">Author is required</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Image Upload -->
+      <div class="row">
+        <div class="col-xl-6 col-lg-6 col-md-12 mb-2">
+          <label>Upload Image</label>
+          <input type="file" accept="image/*" (change)="onImageUpload($event)">
+        </div>
+
+        <!-- File Upload -->
+        <div class="col-xl-6 col-lg-6 col-md-12 mb-2">
+          <label>Attach File</label>
+          <input type="file" (change)="onFileUpload($event)">
+        </div>
+      </div>
+
+      <!-- Dropdowns for Department & Role -->
+      <div class="row">
+        <div class="col-xl-6 col-lg-6 col-md-12 mb-2">
+          <mat-form-field appearance="outline" class="example-full-width mb-3">
+            <mat-label>Department</mat-label>
+            <mat-select formControlName="department">
+              <mat-option *ngFor="let dept of departments" [value]="dept.id">{{ dept.name }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-checkbox formControlName="allDepartments">All Departments</mat-checkbox>
+        </div>
+
+        <div class="col-xl-6 col-lg-6 col-md-12 mb-2">
+          <mat-form-field appearance="outline" class="example-full-width mb-3">
+            <mat-label>Role</mat-label>
+            <mat-select formControlName="role">
+              <mat-option *ngFor="let role of roles" [value]="role.id">{{ role.name }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-checkbox formControlName="allRoles">All Roles</mat-checkbox>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="settings-section mt-3">
+        <h4>Settings</h4>
+
+        <!-- Push Notification -->
+        <mat-label>Push Notification</mat-label>
+        <mat-radio-group formControlName="pushNotification">
+          <mat-radio-button value="yes">Yes</mat-radio-button>
+          <mat-radio-button value="no">No</mat-radio-button>
+        </mat-radio-group>
+
+        <br />
+
+        <!-- Publication Time -->
+        <mat-label>Publication Time</mat-label>
+        <mat-radio-group formControlName="publicationTime">
+          <mat-radio-button value="direct">Direct</mat-radio-button>
+          <mat-radio-button value="on_date">On Date</mat-radio-button>
+        </mat-radio-group>
+
+        <div *ngIf="newsForm.get('publicationTime')?.value === 'on_date'">
+          <mat-form-field appearance="outline" class="example-full-width mt-2">
+            <mat-label>Publish Date</mat-label>
+            <input matInput [matDatepicker]="publishPicker" formControlName="publishDate">
+            <mat-datepicker-toggle matSuffix [for]="publishPicker"></mat-datepicker-toggle>
+            <mat-datepicker #publishPicker></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Content Editor -->
+      <div class="row mt-3">
+        <div class="col-12">
+          <mat-label>Content</mat-label>
+          <editor formControlName="content"></editor>
+          <!-- Assuming TinyMCE Angular integration -->
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="row mt-4">
+        <div class="col-12">
+          <button mat-flat-button class="formSubmitBtn" [disabled]="!newsForm.valid" type="submit">Save</button>
+          <button mat-flat-button mat-dialog-close class="formCancelBtn" tabindex="-1">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

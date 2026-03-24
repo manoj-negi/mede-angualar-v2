@@ -1,0 +1,130 @@
+<section class="add-user-dashboard content">
+  <div class="add-user-main">
+    <div class="dashboard-header">
+      <app-breadcrumb [title]="breadscrums[0].title" [items]="breadscrums[0].items" [active_item]="breadscrums[0].active" [itemLinks]="['/admin/users/list']" [activeItemLink]="editUserBreadcrumbLink">
+      </app-breadcrumb>
+    </div>
+
+    <div class="add-user-body">
+      <!-- Form card -->
+      <mat-card class="add-user-card">
+        <div class="card-title">{{ 'USERS_FORM.CARD_TITLE' | translate }}</div>
+        <mat-card-content>
+          <div *ngIf="isLoadingData" class="text-center p-4">
+            <mat-spinner diameter="40"></mat-spinner>
+            <p class="mt-3">{{ 'USERS_FORM.LOADING_USER_DATA' | translate }}</p>
+          </div>
+          
+          <form [formGroup]="userForm" class="add-user-form" (ngSubmit)="onSubmit()" *ngIf="!isLoadingData">
+            
+            <!-- First Name and Last Name - Side by Side -->
+            <div class="form-row two-columns">
+              <mat-form-field appearance="fill" class="user-field">
+                <mat-label>{{ 'USERS_FORM.FIELDS.FIRST_NAME' | translate }}</mat-label>
+                <input matInput formControlName="user_first_name" required />
+                <mat-error *ngIf="userForm.get('user_first_name')?.hasError('required')">
+                  {{ getErrorMessage('user_first_name') }}
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="fill" class="user-field">
+                <mat-label>{{ 'USERS_FORM.FIELDS.LAST_NAME' | translate }}</mat-label>
+                <input matInput formControlName="user_last_name" required />
+                <mat-error *ngIf="userForm.get('user_last_name')?.hasError('required')">
+                  {{ getErrorMessage('user_last_name') }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- Business Unit - Label on left, Dropdown on right -->
+            <div class="form-row label-dropdown">
+              <div class="field-label">{{ 'USERS_FORM.FIELDS.BUSINESS_UNIT' | translate }}</div>
+              <mat-form-field appearance="fill" class="user-field">
+                <mat-label>{{ 'USERS_FORM.FIELDS.SELECT_BU' | translate }}</mat-label>
+                <mat-select formControlName="business_unit_id" required>
+                  <mat-option *ngFor="let bu of businessUnits" [value]="bu.business_unit_id">
+                    {{ bu.business_unit_name }}
+                  </mat-option>
+                </mat-select>
+                <mat-error *ngIf="userForm.get('business_unit_id')?.hasError('required')">
+                  {{ getErrorMessage('business_unit_id') }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- Department - Label on left, Dropdown on right -->
+            <div class="form-row label-dropdown">
+              <div class="field-label">{{ 'USERS_FORM.FIELDS.DEPARTMENT' | translate }}</div>
+              <mat-form-field appearance="fill" class="user-field">
+                <mat-label>{{ 'USERS_FORM.FIELDS.SELECT_DEPARTMENT' | translate }}</mat-label>
+                <mat-select formControlName="department_id" required [disabled]="!userForm.get('business_unit_id')?.value">
+                  <mat-option *ngFor="let dept of filteredDepartments" [value]="dept.department_id">
+                    {{ dept.department_name }}
+                  </mat-option>
+                </mat-select>
+                <mat-error *ngIf="userForm.get('department_id')?.hasError('required')">
+                  {{ getErrorMessage('department_id') }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- Roles - Label on left, Dropdown on right -->
+            <div class="form-row label-dropdown">
+              <div class="field-label">{{ 'USERS_FORM.FIELDS.ROLES' | translate }}</div>
+              <mat-form-field appearance="fill" class="user-field">
+                <mat-label>{{ 'USERS_FORM.FIELDS.SELECT_ROLE' | translate }}</mat-label>
+                <mat-select formControlName="user_role_id" required>
+                  <mat-option *ngFor="let role of roles" [value]="role.user_role_id">
+                    {{ role.user_role_name }}
+                  </mat-option>
+                </mat-select>
+                <mat-error *ngIf="userForm.get('user_role_id')?.hasError('required')">
+                  {{ getErrorMessage('user_role_id') }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- Country - Label on left, Dropdown on right -->
+            <div class="form-row label-dropdown">
+              <div class="field-label">{{ 'USERS_FORM.FIELDS.COUNTRY' | translate }}</div>
+              <mat-form-field appearance="fill" class="user-field">
+                <mat-label>{{ 'USERS_FORM.FIELDS.SELECT_COUNTRY' | translate }}</mat-label>
+                <mat-select formControlName="country_id" required>
+                  <mat-option *ngFor="let country of countries" [value]="country.country_id || country.id">
+                    {{ country.country_name || country.name }}
+                  </mat-option>
+                </mat-select>
+                <mat-error *ngIf="userForm.get('country_id')?.hasError('required')">
+                  {{ getErrorMessage('country_id') }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- Active Status -->
+            <div class="form-row label-dropdown">
+              <div class="field-label">{{ 'USERS_FORM.FIELDS.ACTIVE' | translate }}</div>
+              <mat-slide-toggle 
+                [checked]="userForm.get('is_active')?.value === 1"
+                (change)="onActiveToggleChange($event)"
+                color="primary">
+                {{ userForm.get('is_active')?.value === 1 ? ('COMMON.ACTIVE' | translate) : ('COMMON.INACTIVE' | translate) }}
+              </mat-slide-toggle>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="form-actions">
+              <button mat-stroked-button type="button" (click)="onCancel()" [disabled]="isLoading">
+                {{ 'COMMON.CANCEL' | translate }}
+              </button>
+              <button mat-flat-button color="primary" type="submit" [disabled]="isLoading">
+                <span *ngIf="isLoading">{{ 'USERS_FORM.ACTIONS.UPDATING' | translate }}</span>
+                <span *ngIf="!isLoading">{{ 'USERS_FORM.ACTIONS.UPDATE' | translate }}</span>
+              </button>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</section>
+

@@ -1,0 +1,84 @@
+.date-link {
+  color: #007bff;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 500;
+  
+  &:hover {
+    text-decoration: underline;
+    color: #0056b3;
+  }
+}
+
+.action-btn {
+  margin-left: 8px;
+  
+  &.add-btn {
+    color: #28a745;
+  }
+  
+  &.refresh-btn {
+    color: #fd7e14;
+  }
+  
+  &.export-btn {
+    color: #007bff;
+  }
+  
+  &.edit-btn {
+    color: #ffc107;
+  }
+  
+  &.delete-btn {
+    color: #dc3545;
+  }
+}
+
+.material-tbl-container {
+  .mat-table {
+    width: 100%;
+    
+    .mat-header-cell {
+      text-align: center;
+      color: #495057;
+      border-bottom: 2px solid #dee2e6;
+      padding: 16px 8px;
+    }
+    
+    .mat-cell {
+      text-align: center;
+      vertical-align: middle;
+      padding: 16px 8px;
+    }
+    
+    .mat-row {
+      &:hover {
+        background-color: #f8f9fa;
+      }
+      
+      &:nth-child(even) {
+        background-color: #fafbfc;
+      }
+    }
+  }
+  
+  .no-results {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+    font-style: italic;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    margin: 20px 0;
+  }
+}
+
+/* Stronger header typography to match other sections */
+.mat-mdc-header-cell {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}

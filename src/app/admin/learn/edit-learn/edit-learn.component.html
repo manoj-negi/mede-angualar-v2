@@ -1,0 +1,225 @@
+<section class="content">
+  <div class="content-block">
+    @for (breadscrum of breadscrums; track breadscrum) {
+    <div class="block-header">
+      <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active" [itemLinks]="['/admin/learn/list']" [activeItemLink]="editLearnBreadcrumbLink">
+      </app-breadcrumb>
+    </div>
+    }
+
+    <div class="row clearfix" *ngIf="!isLoading; else loadingTemplate">
+      <div class="col-xl-8 col-lg-8 col-md-12 col-sm-12">
+        <div class="card">
+          <div class="header">
+            <h2>{{ 'LEARN_FORM.EDIT.CARD_TITLE' | translate }}</h2>
+          </div>
+          <div class="body">
+            <form class="m-4" [formGroup]="learnForm" (ngSubmit)="onSubmit()">
+
+              <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'LEARN_FORM.FIELDS.COURSE_TITLE' | translate }}</mat-label>
+                    <input matInput formControlName="courseTitle" maxlength="150" required />
+                    <mat-hint align="end">{{ learnForm.get('courseTitle')?.value?.length || 0 }} / 150</mat-hint>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'LEARN_FORM.FIELDS.COURSE_DESCRIPTION' | translate }}</mat-label>
+                    <input matInput formControlName="courseDescription" maxlength="150" required />
+                    <mat-hint align="end">{{ learnForm.get('courseDescription')?.value?.length || 0 }} / 150</mat-hint>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'LEARN_FORM.FIELDS.KNOWLEDGE_AREA' | translate }}</mat-label>
+                    <mat-select formControlName="knowledgeArea" required>
+                      <mat-option *ngFor="let area of knowledgeAreas" [value]="area.knowledge_area_id">{{ area.knowledge_area_name }}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <mat-tab-group animationDuration="0ms">
+
+                <mat-tab>
+                  <ng-template mat-tab-label>
+                    <mat-icon class="me-2">image</mat-icon>
+                    {{ 'LEARN_FORM.TABS.IMAGE' | translate }}
+                  </ng-template>
+                  <div class="p-3">
+                    <label class="fw-bold mb-2 d-block">{{ 'LEARN_FORM.FIELDS.UPLOAD_IMAGE' | translate }}</label>
+                    <input type="file" accept="image/*" (change)="onImageUpload($event)" />
+                    <p class="mt-3 mb-0" *ngIf="selectedImage">
+                      <strong>{{ 'LEARN_FORM.FIELDS.SELECTED_IMAGE' | translate }}:</strong> {{ selectedImage }}
+                    </p>
+                  </div>
+                </mat-tab>
+
+                <mat-tab>
+                  <ng-template mat-tab-label>
+                    <mat-icon class="me-2">group</mat-icon>
+                    {{ 'LEARN_FORM.TABS.ASSIGN_USERS' | translate }}
+                  </ng-template>
+                  <div class="p-3">
+                    <div class="row align-items-center">
+                      <div class="col-md-4">
+                        <mat-radio-group formControlName="userSelectionType" (change)="onSelectionChange($event.value)" class="d-flex flex-column">
+                          <mat-radio-button value="1" class="mb-2">{{ 'LEARN_FORM.ASSIGN.BY_DEPARTMENTS' | translate }}</mat-radio-button>
+                          <mat-radio-button value="2">{{ 'LEARN_FORM.ASSIGN.BY_ROLES' | translate }}</mat-radio-button>
+                        </mat-radio-group>
+                      </div>
+                      <div class="col-md-8">
+                        <div *ngIf="learnForm.get('userSelectionType')?.value === '1'" class="d-flex align-items-center">
+                          <mat-slide-toggle formControlName="allDepartments">{{ 'LEARN_FORM.ASSIGN.ALL_DEPARTMENTS' | translate }}</mat-slide-toggle>
+                          <mat-form-field class="example-full-width ms-4" appearance="outline">
+                            <mat-label>{{ 'LEARN_FORM.ASSIGN.SELECT_DEPARTMENT' | translate }}</mat-label>
+                            <mat-select formControlName="department" multiple [compareWith]="compareById" [disabled]="learnForm.get('allDepartments')?.value">
+                              <mat-option *ngFor="let dept of departments" [value]="dept.department_id">{{ dept.department_name }}</mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                        <div *ngIf="learnForm.get('userSelectionType')?.value === '2'" class="d-flex align-items-center">
+                          <mat-slide-toggle formControlName="allRoles">{{ 'LEARN_FORM.ASSIGN.ALL_ROLES' | translate }}</mat-slide-toggle>
+                           <mat-form-field class="example-full-width ms-4" appearance="outline">
+                             <mat-label>{{ 'LEARN_FORM.ASSIGN.SELECT_ROLE' | translate }}</mat-label>
+                             <mat-select formControlName="role" multiple [compareWith]="compareById" [disabled]="learnForm.get('allRoles')?.value">
+                               <mat-option *ngFor="let role of roles" [value]="role.user_role_id">{{ role.user_role_name }}</mat-option>
+                             </mat-select>
+                           </mat-form-field>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </mat-tab>
+
+                <mat-tab>
+                  <ng-template mat-tab-label>
+                    <mat-icon class="me-2">toggle_on</mat-icon>
+                    {{ 'LEARN_FORM.TABS.STATUS' | translate }}
+                  </ng-template>
+                  <div class="p-3">
+                    <div class="d-flex align-items-center mb-4">
+                      <span class="fw-bold me-3">{{ 'LEARN_FORM.FIELDS.ACTIVE_LABEL' | translate }}</span>
+                      <mat-slide-toggle
+                        color="primary"
+                        [checked]="learnForm.get('status')?.value === 'active'"
+                        (change)="learnForm.get('status')?.setValue($event.checked ? 'active' : 'inactive')">
+                      </mat-slide-toggle>
+                    </div>
+                    <div class="mb-4">
+                      <span class="fw-bold me-3">{{ 'LEARN_FORM.FIELDS.LOCK_STATUS' | translate }}</span>
+                      <mat-radio-group formControlName="isLocked" class="d-inline-flex">
+                        <mat-radio-button value="0" class="me-3">{{ 'LEARN_FORM.FIELDS.UNLOCKED' | translate }}</mat-radio-button>
+                        <mat-radio-button value="1">{{ 'LEARN_FORM.FIELDS.LOCKED' | translate }}</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                    <div class="d-flex align-items-center">
+                      <span class="fw-bold me-3">{{ 'LEARN_FORM.FIELDS.POSITION' | translate }}</span>
+                      <mat-form-field class="example-full-width" appearance="outline" style="max-width: 200px;">
+                        <input matInput type="number" formControlName="sortOrder" min="0" required>
+                        <mat-error *ngIf="learnForm.get('sortOrder')?.hasError('required')">
+                          {{ 'LEARN_FORM.FIELDS.POSITION_REQUIRED' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="learnForm.get('sortOrder')?.hasError('min')">
+                          {{ 'LEARN_FORM.FIELDS.POSITION_MIN' | translate }}
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </mat-tab>
+              </mat-tab-group>
+
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mt-4">
+                  <button mat-flat-button color="primary" type="submit" [disabled]="!learnForm.valid || isLoading" class="me-2">
+                    {{ isLoading ? ('LEARN_FORM.ACTIONS.UPDATING' | translate) : ('LEARN_FORM.ACTIONS.UPDATE' | translate) }}
+                  </button>
+                  <button mat-stroked-button type="button" (click)="onCancel()" [disabled]="isLoading">
+                    {{ 'LEARN_FORM.ACTIONS.CANCEL' | translate }}
+                  </button>
+                </div>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12">
+        <div class="card">
+          <div class="header">
+            <h2>{{ 'LEARN_FORM.SUMMARY.TITLE' | translate }}</h2>
+          </div>
+          <div class="body">
+            <div class="summary-content">
+              <div class="summary-section mb-3">
+                <div class="summary-title fw-bold mb-1">{{ 'LEARN_FORM.SUMMARY.COURSE_TITLE' | translate }}</div>
+                <div>{{ learnForm.get('courseTitle')?.value || '-' }}</div>
+              </div>
+
+              <div class="summary-section mb-3">
+                <div class="summary-title fw-bold mb-1">{{ 'LEARN_FORM.SUMMARY.COURSE_DESCRIPTION' | translate }}</div>
+                <div>{{ learnForm.get('courseDescription')?.value || '-' }}</div>
+              </div>
+
+              <div class="summary-section mb-3">
+                <div class="summary-title fw-bold mb-1">{{ 'LEARN_FORM.SUMMARY.KNOWLEDGE_AREA' | translate }}</div>
+                <div>{{ getSelectedKnowledgeAreaName() }}</div>
+              </div>
+
+              <div class="summary-section mb-3">
+                <div class="summary-title fw-bold mb-1">{{ 'LEARN_FORM.SUMMARY.IMAGE' | translate }}</div>
+                <div>{{ selectedImage || ('LEARN_FORM.SUMMARY.NO_IMAGE' | translate) }}</div>
+              </div>
+
+              <div class="summary-section mb-3">
+                <div class="summary-title fw-bold mb-1">{{ 'LEARN_FORM.SUMMARY.AUDIENCE' | translate }}</div>
+                <div *ngIf="learnForm.get('userSelectionType')?.value === '1'">
+                  <div *ngIf="learnForm.get('allDepartments')?.value">{{ 'LEARN_FORM.SUMMARY.ALL_DEPARTMENTS' | translate }}</div>
+                  <div *ngIf="!learnForm.get('allDepartments')?.value">
+                    {{ 'LEARN_FORM.SUMMARY.DEPARTMENTS_SELECTED' | translate:{ count: getSelectedDepartmentsCount() } }}
+                  </div>
+                </div>
+                <div *ngIf="learnForm.get('userSelectionType')?.value === '2'">
+                  <div *ngIf="learnForm.get('allRoles')?.value">{{ 'LEARN_FORM.SUMMARY.ALL_ROLES' | translate }}</div>
+                  <div *ngIf="!learnForm.get('allRoles')?.value">
+                    {{ 'LEARN_FORM.SUMMARY.ROLES_SELECTED' | translate:{ count: getSelectedRolesCount() } }}
+                  </div>
+                </div>
+              </div>
+
+              <div class="summary-section mb-3">
+                <div class="summary-title fw-bold mb-1">{{ 'LEARN_FORM.SUMMARY.STATUS' | translate }}</div>
+                <div>
+                  {{ learnForm.get('status')?.value === 'active' ? ('COMMON.ACTIVE' | translate) : ('COMMON.INACTIVE' | translate) }}
+                </div>
+              </div>
+
+              <div class="summary-section mb-3">
+                <div class="summary-title fw-bold mb-1">{{ 'LEARN_FORM.SUMMARY.LOCK_STATUS' | translate }}</div>
+                <div>
+                  {{ learnForm.get('isLocked')?.value === '1' ? ('COMMON.LOCKED' | translate) : ('LEARN_FORM.FIELDS.UNLOCKED' | translate) }}
+                </div>
+              </div>
+
+              <div class="summary-section mb-3">
+                <div class="summary-title fw-bold mb-1">{{ 'LEARN_FORM.SUMMARY.POSITION' | translate }}</div>
+                <div>{{ learnForm.get('sortOrder')?.value || 0 }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #loadingTemplate>
+      <div class="text-center p-5">
+        <mat-spinner diameter="50"></mat-spinner>
+        <p class="mt-3">{{ 'LEARN_FORM.LOADING.EDIT' | translate }}</p>
+      </div>
+    </ng-template>
+  </div>
+</section>

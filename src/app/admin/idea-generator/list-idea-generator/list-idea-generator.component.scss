@@ -1,0 +1,75 @@
+.status-filter {
+  .status-select {
+    min-width: 200px;
+  }
+}
+
+.idea-image {
+  border: 1px solid #e0e0e0;
+}
+
+// Remove any custom title styling to use default theme color
+// .idea-title {
+//   font-weight: 500;
+//   color: #333; // This was causing the black color
+// }
+
+.count-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  background-color: #f5f5f5;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #666;
+  min-width: 24px;
+  text-align: center;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  
+  &.status-recent {
+    background-color: #e3f2fd;
+    color: #1976d2;
+  }
+  
+  &.status-approved {
+    background-color: #e8f5e8;
+    color: #388e3c;
+  }
+  
+  &.status-implemented {
+    background-color: #fff3e0;
+    color: #f57c00;
+  }
+  
+  &.status-rejected {
+    background-color: #ffebee;
+    color: #d32f2f;
+  }
+  
+  &.status-unknown {
+    background-color: #f5f5f5;
+    color: #757575;
+  }
+}
+
+.action-btn {
+  margin-left: 8px;
+}
+
+/* Stronger header typography (shared across tables) */
+.mat-mdc-header-cell {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+
+

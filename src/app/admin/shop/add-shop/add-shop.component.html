@@ -1,0 +1,139 @@
+<section class="add-shop-dashboard content">
+  <div class="add-shop-main">
+    <!-- Breadcrumb/Header -->
+    <div class="dashboard-header">
+      <app-breadcrumb [title]="breadscrums[0].title" [items]="breadscrums[0].items"
+        [active_item]="breadscrums[0].active" [itemLinks]="breadscrums[0].itemLinks || []" [activeItemLink]="breadscrums[0].activeItemLink || null"></app-breadcrumb>
+    </div>
+
+    <div class="add-shop-body">
+      <!-- Product Form Area -->
+      <mat-card class="add-shop-card">
+        <mat-card-header>
+          <mat-card-title>{{ 'SHOP_FORM.CARD_TITLE' | translate }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="add-shop-form">
+            <!-- Product Name Input -->
+            <div class="inputs-row">
+              <mat-form-field appearance="outline" class="shop-field">
+                <mat-label>{{ 'SHOP_FORM.FIELDS.PRODUCT_NAME' | translate }}</mat-label>
+                <input matInput formControlName="product_name" maxlength="150" required>
+                <mat-error *ngIf="productForm.get('product_name')?.hasError('required')">{{ 'SHOP_FORM.FIELDS.PRODUCT_NAME_REQUIRED' | translate }}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- Tabbed Product Sections -->
+            <mat-tab-group class="shop-tabs">
+              <mat-tab [label]="'SHOP_FORM.TABS.DETAILS' | translate">
+                <div class="tab-section">
+                  <!-- Product Description -->
+                  <mat-form-field appearance="outline" class="shop-field">
+                    <mat-label>{{ 'SHOP_FORM.FIELDS.PRODUCT_DESCRIPTION' | translate }}</mat-label>
+                    <textarea matInput formControlName="product_description" rows="3"></textarea>
+                  </mat-form-field>
+
+                  <!-- Stock and Price -->
+                  <div class="form-row">
+                    <mat-form-field appearance="outline" class="shop-field">
+                      <mat-label>{{ 'SHOP_FORM.FIELDS.IN_STOCK' | translate }}</mat-label>
+                      <input matInput type="number" formControlName="total_stock_count" min="0" required>
+                      <mat-error *ngIf="productForm.get('total_stock_count')?.hasError('required')">{{ 'SHOP_FORM.FIELDS.STOCK_COUNT_REQUIRED' | translate }}</mat-error>
+                      <mat-error *ngIf="productForm.get('total_stock_count')?.hasError('min')">{{ 'SHOP_FORM.FIELDS.STOCK_COUNT_MIN' | translate }}</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="shop-field">
+                      <mat-label>{{ 'SHOP_FORM.FIELDS.COIN_PRICE' | translate }}</mat-label>
+                      <input matInput type="number" formControlName="product_price" min="0" required>
+                      <mat-error *ngIf="productForm.get('product_price')?.hasError('required')">{{ 'SHOP_FORM.FIELDS.PRICE_REQUIRED' | translate }}</mat-error>
+                      <mat-error *ngIf="productForm.get('product_price')?.hasError('min')">{{ 'SHOP_FORM.FIELDS.PRICE_MIN' | translate }}</mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <!-- Image Upload -->
+                  <div class="file-field">
+                    <label>{{ 'SHOP_FORM.FIELDS.IMAGE_HELPER' | translate }}</label>
+                    <div class="file-input">
+                      <input type="text" [value]="selectedFileName || ('SHOP_FORM.FIELDS.IMAGE_HELPER' | translate)" readonly />
+                      <button mat-button type="button" (click)="fileInput.click()">{{ 'SHOP_FORM.FIELDS.BROWSE' | translate }}</button>
+                    </div>
+                    <input #fileInput type="file" (change)="onFileSelected($event)" hidden />
+                  </div>
+                </div>
+              </mat-tab>
+              <mat-tab [label]="'SHOP_FORM.TABS.SETTINGS' | translate">
+                <div class="tab-section">
+                  <!-- Generic Toggle -->
+                  <div class="setup-row">
+                    <span class="setup-label">{{ 'SHOP_FORM.FIELDS.GENERIC_PRODUCT' | translate }}</span>
+                    <mat-slide-toggle formControlName="is_generic"></mat-slide-toggle>
+                  </div>
+                </div>
+              </mat-tab>
+              <mat-tab [label]="'SHOP_FORM.TABS.STATUS' | translate">
+                <div class="tab-section">
+                  <span class="setup-label">{{ 'SHOP_FORM.FIELDS.STATUS' | translate }}</span>
+                  <mat-radio-group formControlName="is_active" class="status-group">
+                    <mat-radio-button value="active">{{ 'COMMON.ACTIVE' | translate }}</mat-radio-button>
+                    <mat-radio-button value="inactive">{{ 'COMMON.INACTIVE' | translate }}</mat-radio-button>
+                  </mat-radio-group>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+
+            <!-- Actions -->
+            <div class="actions-row mt-4">
+              <button mat-flat-button color="warn" type="button" (click)="onCancel()">{{ 'COMMON.CANCEL' | translate }}</button>
+              <button mat-flat-button color="primary" [disabled]="!productForm.valid" type="submit">{{ 'SHOP_FORM.ACTIONS.PUBLISH' | translate }}</button>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Summary Sidebar -->
+      <mat-card class="shop-summary-panel" *ngIf="productForm">
+        <mat-card-header>
+          <mat-card-title>{{ 'SHOP_FORM.SUMMARY.TITLE' | translate }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="shop-summary">
+            <div class="summary-section">
+              <div class="summary-title">{{ 'SHOP_FORM.SUMMARY.PRODUCT_NAME' | translate }}</div>
+              <div>{{ productForm.get('product_name')?.value || '-' }}</div>
+            </div>
+
+            <div class="summary-section">
+              <div class="summary-title">{{ 'SHOP_FORM.SUMMARY.DESCRIPTION' | translate }}</div>
+              <div>{{ productForm.get('product_description')?.value || '-' }}</div>
+            </div>
+
+            <div class="summary-section">
+              <div class="summary-title">{{ 'SHOP_FORM.SUMMARY.STOCK_COUNT' | translate }}</div>
+              <div>{{ productForm.get('total_stock_count')?.value || '-' }}</div>
+            </div>
+
+            <div class="summary-section">
+              <div class="summary-title">{{ 'SHOP_FORM.SUMMARY.PRICE' | translate }}</div>
+              <div>{{ productForm.get('product_price')?.value || '-' }} {{ 'SHOP_FORM.SUMMARY.COINS' | translate }}</div>
+            </div>
+
+            <div class="summary-section">
+              <div class="summary-title">{{ 'SHOP_FORM.SUMMARY.GENERIC' | translate }}</div>
+              <div>{{ productForm.get('is_generic')?.value ? ('COMMON.YES' | translate) : ('COMMON.NO' | translate) }}</div>
+            </div>
+
+            <div class="summary-section">
+              <div class="summary-title">{{ 'SHOP_FORM.SUMMARY.STATUS' | translate }}</div>
+              <div>{{ productForm.get('is_active')?.value === 'inactive' ? ('COMMON.INACTIVE' | translate) : ('COMMON.ACTIVE' | translate) }}</div>
+            </div>
+
+            <div class="summary-section" *ngIf="uploadedImageName || selectedFileName">
+              <div class="summary-title">{{ 'SHOP_FORM.SUMMARY.IMAGE' | translate }}</div>
+              <div>{{ uploadedImageName || selectedFileName }}</div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,225 @@
+.level-form {
+  padding: 1.5rem;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #b0b0b0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.level-tabs {
+  margin-top: 16px;
+  background: transparent;
+}
+
+.level-tabs ::ng-deep .mat-mdc-tab-group-stretch-tabs .mdc-tab {
+  flex: 1;
+}
+
+.level-tabs ::ng-deep .mdc-tab {
+  background: #1f2534;
+  border-radius: 10px 10px 0 0;
+  margin-right: 12px;
+  min-height: 48px;
+  transition: all 0.2s ease-in-out;
+  padding: 0 24px;
+  opacity: 1;
+}
+
+.level-tabs ::ng-deep .mdc-tab:last-child {
+  margin-right: 0;
+}
+
+.level-tabs ::ng-deep .mdc-tab__content {
+  justify-content: center;
+}
+
+.level-tabs ::ng-deep .mdc-tab__text-label {
+  color: #d3d8e8;
+  font-weight: 600;
+  text-transform: capitalize;
+  font-size: 14px;
+}
+
+.level-tabs ::ng-deep .mdc-tab--active {
+  box-shadow: 0 8px 20px rgba(36, 207, 155, 0.25);
+}
+
+.level-tabs ::ng-deep .mdc-tab--active .mdc-tab__text-label {
+  color: #ffffff;
+}
+
+.level-tabs ::ng-deep .mat-mdc-tab-indicator {
+  display: none;
+}
+
+.level-tabs ::ng-deep .mdc-tab__ripple::before,
+.level-tabs ::ng-deep .mdc-tab__ripple::after {
+  background: transparent;
+}
+
+.tab-section {
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  margin-top: 16px;
+}
+
+.header-tabs-container {
+  margin-top: 24px;
+}
+
+.header-tabs {
+  margin-top: 24px;
+  background: transparent;
+}
+
+.header-tabs ::ng-deep .mat-mdc-tab-group-stretch-tabs .mdc-tab {
+  flex: 1;
+}
+
+.header-tabs ::ng-deep .mdc-tab {
+  background: #1f2534;
+  border-radius: 10px 10px 0 0;
+  margin-right: 12px;
+  min-height: 44px;
+  padding: 0 18px;
+  opacity: 1;
+  transition: all 0.2s ease-in-out;
+}
+
+.header-tabs ::ng-deep .mdc-tab:last-child {
+  margin-right: 0;
+}
+
+.header-tabs ::ng-deep .mdc-tab__content {
+  justify-content: center;
+}
+
+.header-tabs ::ng-deep .mdc-tab__text-label {
+  color: #d3d8e8;
+  font-weight: 600;
+  text-transform: capitalize;
+  font-size: 13px;
+}
+
+.header-tabs ::ng-deep .mdc-tab--active {
+  background: rgba(36, 207, 155, 0.15);
+  border-bottom: 2px solid #24cf9b;
+}
+
+.header-tabs ::ng-deep .mdc-tab--active .mdc-tab__text-label {
+  color: #24cf9b;
+}
+
+.header-tabs ::ng-deep .mat-mdc-tab-indicator {
+  display: none;
+}
+
+.header-tabs ::ng-deep .mdc-tab__ripple::before,
+.header-tabs ::ng-deep .mdc-tab__ripple::after {
+  background: transparent;
+}
+
+.header-tab-section {
+  padding: 24px;
+  background: rgba(14, 22, 34, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.file-upload-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 12px 16px;
+  gap: 16px;
+}
+
+.file-display {
+  flex: 1;
+  color: #b0b7c3;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.full-width-field {
+  width: 100%;
+}
+
+.movie-type-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.movie-type-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.status-tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.status-panel {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 12px 18px;
+}
+
+.error-text {
+  margin-top: 8px;
+  color: #f87171;
+  font-size: 13px;
+}
+
+.pill-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pill-button {
+  background: #343b4f;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: #d3d8e8;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  min-width: 140px;
+  text-align: center;
+  transition: all 0.2s ease-in-out;
+}
+
+.pill-button:hover {
+  border-color: #38c172;
+  color: #ffffff;
+}
+
+.pill-button.active {
+  border-color: transparent;
+  color: #fff;
+}
+
+
+

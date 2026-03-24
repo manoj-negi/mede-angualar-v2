@@ -1,0 +1,178 @@
+<section class="content">
+  <div class="content-block">
+    <div class="block-header">
+      <app-breadcrumb [title]="breadscrums[0].title" [items]="breadscrums[0].items"
+        [active_item]="breadscrums[0].active" [itemLinks]="breadscrums[0].itemLinks || []" [activeItemLink]="breadscrums[0].activeItemLink || null"></app-breadcrumb>
+    </div>
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="card">
+          <div class="materialTableHeader">
+            <div class="left">
+              <ul class="header-buttons-left">
+                <li class="tbl-title">
+                  <h2>{{ 'PRIKBORD_PAGE.TITLE' | translate }}</h2>
+                </li>
+                <li class="tbl-search-box">
+                  <label for="search-input"><i class="material-icons search-icon">search</i></label>
+                  <input id="search-input" [placeholder]="'PRIKBORD_PAGE.SEARCH_PLACEHOLDER' | translate" type="text"
+                    #filter (keyup)="applyFilter($event)" class="search-field"
+                    [attr.aria-label]="'PRIKBORD_PAGE.SEARCH_PLACEHOLDER' | translate">
+                </li>
+              </ul>
+            </div>
+            <div class="right">
+              <div class="right-side-btn">
+                <button mat-icon-button [hidden]=!selection.hasValue() (click)="removeSelectedRows()"
+                  class="action-btn delete-btn" [matTooltip]="'PRIKBORD_PAGE.TOOLTIPS.DELETE' | translate">
+                  <mat-icon>delete_outline</mat-icon>
+                </button>
+
+                <app-table-show-hide-column [columnDefinitions]="columnDefinitions"></app-table-show-hide-column>
+                <button mat-icon-button (click)="refresh()" class="action-btn refresh-btn col-black"
+                  [matTooltip]="'PRIKBORD_PAGE.TOOLTIPS.REFRESH' | translate">
+                  <mat-icon>refresh</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="body">
+            <div class="table-responsive">
+              <div class="material-tbl-container">
+                <div *ngIf="isLoading" class="loading-container">
+                  <mat-spinner diameter="50"></mat-spinner>
+                  <p>{{ 'PRIKBORD_PAGE.LOADING' | translate }}</p>
+                </div>
+
+                <mat-table *ngIf="!isLoading" #table [dataSource]="dataSource" matSort class="mat-cell">
+                  <!-- Checkbox Column -->
+                  <ng-container matColumnDef="select">
+                    <mat-header-cell *matHeaderCellDef>
+                      <mat-checkbox (change)="$event ? masterToggle() : null"
+                        [checked]="selection.hasValue() && isAllSelected()" color="primary"
+                        [indeterminate]="selection.hasValue() && !isAllSelected()">
+                      </mat-checkbox>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? selection.toggle(row) : null"
+                        [checked]="selection.isSelected(row)" color="primary">
+                      </mat-checkbox>
+                    </mat-cell>
+                  </ng-container>
+
+                  <!-- Image Column -->
+                  <ng-container matColumnDef="prik_image">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PRIKBORD_PAGE.TABLE.IMAGE' | translate
+                      }}</mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <img [src]="row.prik_image || 'assets/images/default.png'" alt="image" width="40" height="40"
+                        style="border-radius:4px; object-fit:cover;" />
+                    </mat-cell>
+                  </ng-container>
+
+                  <!-- Title Column -->
+                  <ng-container matColumnDef="title">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PRIKBORD_PAGE.TABLE.TITLE' | translate
+                      }}</mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <a href="javascript:void(0)" (click)="editPrikbord(row)" class="title-link">
+                        {{row.title}}
+                      </a>
+                    </mat-cell>
+                  </ng-container>
+
+                  <!-- Details Column -->
+                  <ng-container matColumnDef="description">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PRIKBORD_PAGE.TABLE.DETAILS' | translate
+                      }}</mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <div class="message-content">{{ row.description || '—' }}</div>
+                    </mat-cell>
+                  </ng-container>
+
+                  <!-- Created At Column -->
+                  <ng-container matColumnDef="created_at">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PRIKBORD_PAGE.TABLE.DATE' | translate
+                      }}</mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      {{row.created_at | date:'EEE dd MMM yyyy'}}
+                    </mat-cell>
+                  </ng-container>
+
+                  <!-- User Name Column -->
+                  <ng-container matColumnDef="user_full_name">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PRIKBORD_PAGE.TABLE.USER' | translate
+                      }}</mat-header-cell>
+                    <mat-cell *matCellDef="let row">{{row.user_full_name}}</mat-cell>
+                  </ng-container>
+
+                  <!-- Views Count Column -->
+                  <ng-container matColumnDef="total_views">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PRIKBORD_PAGE.TABLE.VIEWS' | translate
+                      }}</mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <span class="count-badge views">{{row.total_views || 0}}</span>
+                    </mat-cell>
+                  </ng-container>
+
+                  <!-- Likes Count Column -->
+                  <ng-container matColumnDef="likes_count">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PRIKBORD_PAGE.TABLE.LIKES' | translate
+                      }}</mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <span class="count-badge likes">{{row.likes_count || 0}}</span>
+                    </mat-cell>
+                  </ng-container>
+
+                  <!-- Comments Count Column -->
+                  <ng-container matColumnDef="total_comments">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PRIKBORD_PAGE.TABLE.COMMENTS' | translate
+                      }}</mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <span class="count-badge comments">{{row.total_comments || 0}}</span>
+                    </mat-cell>
+                  </ng-container>
+
+                  <!-- Open Toggle Column -->
+                  <ng-container matColumnDef="is_open">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PRIKBORD_PAGE.TABLE.OPEN' | translate
+                      }}</mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <mat-slide-toggle [checked]="row.is_open === 1" (change)="onStatusToggle(row, $event)"
+                        color="primary">
+                      </mat-slide-toggle>
+                    </mat-cell>
+                  </ng-container>
+
+                  <!-- Actions Column -->
+                  <ng-container matColumnDef="actions">
+                    <mat-header-cell *matHeaderCellDef>{{ 'PRIKBORD_PAGE.TABLE.ACTIONS' | translate }}</mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <button mat-icon-button color="accent" (click)="$event.stopPropagation(); editPrikbord(row)"
+                        class="tbl-action-btn">
+                        <app-feather-icons [icon]="'edit'" [class]="'tbl-fav-edit'"></app-feather-icons>
+                      </button>
+                      <button mat-icon-button color="accent" (click)="$event.stopPropagation(); deletePrikbord(row)"
+                        class="tbl-action-btn">
+                        <app-feather-icons [icon]="'trash-2'" [class]="'tbl-fav-delete'"></app-feather-icons>
+                      </button>
+                    </mat-cell>
+                  </ng-container>
+
+                  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                </mat-table>
+                <div class="no-results" *ngIf="!isLoading && (!dataSource || !dataSource.data.length)">
+                  {{ 'PRIKBORD_PAGE.NO_RESULTS' | translate }}
+                </div>
+                <mat-paginator #paginator [length]="totalRecords" [pageIndex]="currentPage" [pageSize]="pageSize"
+                  [pageSizeOptions]="pageSizeOptions">
+                </mat-paginator>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

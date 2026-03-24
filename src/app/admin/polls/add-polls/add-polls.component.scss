@@ -1,0 +1,149 @@
+@use "sass:color";
+
+.add-poll-dashboard {
+  padding: 20px;
+}
+
+.add-poll-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-header {
+  margin-bottom: 20px;
+}
+
+.add-poll-body {
+  display: flex;
+  gap: 20px;
+}
+
+.add-poll-card {
+  flex: 1;
+}
+
+.add-poll-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.inputs-row {
+  margin-bottom: 20px;
+}
+
+.poll-field {
+  width: 100%;
+}
+
+.poll-tabs {
+  margin-bottom: 20px;
+}
+
+.tab-section {
+  padding: 20px;
+}
+
+.setup-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* Users tab alignment similar to news add */
+.grid-1 {
+  > mat-radio-group {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+
+    mat-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .mat-radio-button {
+      display: inline-flex;
+      margin-right: 16px;
+      align-items: center;
+    }
+  }
+
+  .users-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .users-row mat-form-field { width: 100%; margin: 0; }
+
+  .users-row .label { font-weight: 500; }
+
+  .users-row mat-slide-toggle { justify-self: start; }
+
+  @media (max-width: 720px) {
+    .users-row { grid-template-columns: 1fr; }
+  }
+}
+
+.setup-label {
+  margin-right: 20px;
+  font-weight: 500;
+}
+
+.poll-type-group,
+.answers-group,
+.status-group {
+  display: flex;
+  gap: 20px;
+}
+
+.actions-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.poll-summary-panel {
+  width: 300px;
+  border-left: 1px solid #ccc;
+  padding-left: 20px;
+}
+
+.poll-summary {
+  h3 {
+    margin-top: 0;
+  }
+}
+
+.summary-section {
+  margin-bottom: 20px;
+}
+
+.summary-title {
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+/* Publish button visual states: grey when disabled, green when enabled */
+.actions-row .btn-publish[disabled] {
+  background-color: #6c757d !important; /* bootstrap secondary grey */
+  border-color: #6c757d !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  opacity: 1 !important; /* override mat default opacity */
+}
+
+.actions-row .btn-publish:not([disabled]) {
+  background-color: #28a745 !important; /* green */
+  border-color: #28a745 !important;
+  color: #ffffff !important;
+}
+
+.actions-row .btn-publish:not([disabled]):hover {
+  background-color: color.adjust(#28a745, $lightness: -8%) !important;
+}
+

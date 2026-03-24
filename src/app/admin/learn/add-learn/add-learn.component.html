@@ -1,0 +1,82 @@
+<section class="content">
+  <div class="content-block">
+    @for (breadscrum of breadscrums; track breadscrum) {
+    <div class="block-header">
+      <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active" [itemLinks]="breadscrum.itemLinks || []" [activeItemLink]="breadscrum.activeItemLink || null">
+      </app-breadcrumb>
+    </div>
+    }
+    <div class="row clearfix">
+      <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+        <div class="card">
+          <div class="header">
+            <h2>Add Learn</h2>
+          </div>
+          <div class="body">
+            <form class="m-4" [formGroup]="form" (ngSubmit)="onSubmit()">
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                  <mat-form-field class="example-full-width mb-3" appearance="outline">
+                    <mat-label>Name</mat-label>
+                    <input matInput formControlName="name" required>
+                    @if (form.get('name')?.hasError('required')) {
+                    <mat-error>
+                      Name is required
+                    </mat-error>
+                    }
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <mat-tab-group animationDuration="0ms">
+                <mat-tab>
+                  <ng-template mat-tab-label>
+                    <mat-icon class="me-2">group</mat-icon>
+                    Assign Users
+                  </ng-template>
+                  <div class="p-3">
+                    <div class="row align-items-center">
+                      <div class="col-md-4">
+                        <mat-radio-group formControlName="userSelectionType" class="d-flex flex-column">
+                          <mat-radio-button value="1" class="mb-2">By Departments</mat-radio-button>
+                          <mat-radio-button value="2">By Roles</mat-radio-button>
+                        </mat-radio-group>
+                      </div>
+                      <div class="col-md-8">
+                        <div *ngIf="form.get('userSelectionType')?.value === '1'" class="d-flex align-items-center">
+                          <mat-slide-toggle formControlName="allDepartments">All Departments</mat-slide-toggle>
+                          <mat-form-field class="example-full-width ms-4" appearance="outline">
+                            <mat-label>Select Department</mat-label>
+                            <mat-select formControlName="department" multiple [compareWith]="compareById" [disabled]="form.get('allDepartments')?.value">
+                              <mat-option *ngFor="let dept of departments" [value]="dept.department_id">{{ dept.department_name }}</mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                        <div *ngIf="form.get('userSelectionType')?.value === '2'" class="d-flex align-items-center">
+                          <mat-slide-toggle formControlName="allRoles">All Roles</mat-slide-toggle>
+                          <mat-form-field class="example-full-width ms-4" appearance="outline">
+                            <mat-label>Select Role</mat-label>
+                            <mat-select formControlName="role" multiple [compareWith]="compareById" [disabled]="form.get('allRoles')?.value">
+                              <mat-option *ngFor="let role of roles" [value]="role.user_role_id">{{ role.user_role_name }}</mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </mat-tab>
+              </mat-tab-group>
+
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2 mt-3">
+                  <button class="btn-space" [disabled]="!form.valid" mat-flat-button color="accent">Submit</button>
+                  <button type="button" mat-flat-button class="formCancelBtn">Cancel</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

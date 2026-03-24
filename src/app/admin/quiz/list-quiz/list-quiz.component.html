@@ -1,0 +1,169 @@
+<section class="content">
+  <div class="content-block">
+    <div class="block-header">
+      <app-breadcrumb
+        [title]="'QUIZ_PAGE.BREADCRUMB_TITLE'"
+        [items]="['MENUITEMS.QUIZ.TEXT']"
+        [active_item]="'QUIZ_PAGE.TITLE'"
+        [itemLinks]="['/admin/quiz/list']"
+        [activeItemLink]="'/admin/quiz/list'">
+      </app-breadcrumb>
+    </div>
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="card">
+          <div class="materialTableHeader">
+            <div class="left">
+              <ul class="header-buttons-left">
+                <li class="tbl-title">
+                  <h2>{{ 'QUIZ_PAGE.TITLE' | translate }}</h2>
+                </li>
+                <li class="tbl-search-box">
+                  <label for="search-input"><i class="material-icons search-icon">search</i></label>
+                  <input id="search-input" type="text" #filter (keyup)="applyFilter($event)" class="search-field"
+                    [placeholder]="'QUIZ_PAGE.SEARCH_PLACEHOLDER' | translate"
+                    [attr.aria-label]="'QUIZ_PAGE.SEARCH_PLACEHOLDER' | translate">
+                </li>
+              </ul>
+            </div>
+            <div class="right">
+              <div class="right-side-btn">
+                <button mat-icon-button [hidden]=!selection.hasValue() (click)="removeSelectedRows()"
+                  class="action-btn delete-btn" [matTooltip]="'QUIZ_PAGE.TOOLTIPS.DELETE' | translate">
+                  <mat-icon>delete_outline</mat-icon>
+                </button>
+
+                <!-- Add (green) -->
+                <button mat-icon-button (click)="addNew()" class="action-btn add-btn"
+                  [matTooltip]="'QUIZ_PAGE.TOOLTIPS.ADD' | translate">
+                  <mat-icon class="add-icon">add_circle_outline</mat-icon>
+                </button>
+
+                <!-- Refresh -->
+                <button mat-icon-button (click)="refresh()" class="action-btn refresh-btn col-black"
+                  [matTooltip]="'QUIZ_PAGE.TOOLTIPS.REFRESH' | translate">
+                  <mat-icon>refresh</mat-icon>
+                </button>
+
+                <!-- Show / Hide columns -->
+                <app-table-show-hide-column [columnDefinitions]="columnDefinitions"></app-table-show-hide-column>
+
+                <!-- Export / Download -->
+                <button mat-icon-button (click)="exportExcel()" class="action-btn export-btn"
+                  [matTooltip]="'QUIZ_PAGE.TOOLTIPS.EXPORT' | translate">
+                  <mat-icon class="material-icons-outlined">file_download</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="body">
+            <div class="table-responsive">
+              <div class="material-tbl-container">
+                <div *ngIf="isLoading" class="loading-container">
+                  <mat-spinner diameter="50"></mat-spinner>
+                  <p>{{ 'QUIZ_PAGE.LOADING' | translate }}</p>
+                </div>
+
+                <mat-table *ngIf="!isLoading" #table [dataSource]="dataSource" matSort class="mat-cell">
+                  <!-- Checkbox Column -->
+                  <ng-container matColumnDef="select">
+                    <mat-header-cell *matHeaderCellDef>
+                      <mat-checkbox (change)="$event ? masterToggle() : null"
+                        [checked]="selection.hasValue() && isAllSelected()" color="primary"
+                        [indeterminate]="selection.hasValue() && !isAllSelected()">
+                      </mat-checkbox>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? selection.toggle(row) : null"
+                        [checked]="selection.isSelected(row)" color="primary">
+                      </mat-checkbox>
+                    </mat-cell>
+                  </ng-container>
+
+                  <!-- Question Type Column -->
+                  <ng-container matColumnDef="question_type_display">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'QUIZ_PAGE.TABLE.TYPE' | translate
+                      }}</mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <span class="question-type-badge">
+                        {{row.question_type_display}}
+                      </span>
+                    </mat-cell>
+                  </ng-container>
+
+                  <!-- Question Column -->
+                  <ng-container matColumnDef="question">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'QUIZ_PAGE.TABLE.QUESTION' | translate
+                      }}</mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <a href="javascript:void(0)" (click)="editQuiz(row)" class="question-link">
+                        {{row.question}}
+                      </a>
+                    </mat-cell>
+                  </ng-container>
+
+                  <!-- Knowledge Area Column -->
+                  <ng-container matColumnDef="knowledge_area_name">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'QUIZ_PAGE.TABLE.KNOWLEDGE_AREA' | translate
+                      }}</mat-header-cell>
+                    <mat-cell *matCellDef="let row">{{row.knowledge_area_name}}</mat-cell>
+                  </ng-container>
+
+                  <!-- Category Column -->
+                  <ng-container matColumnDef="quiz_category_name">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'QUIZ_PAGE.TABLE.CATEGORY' | translate
+                      }}</mat-header-cell>
+                    <mat-cell *matCellDef="let row">{{row.quiz_category_name}}</mat-cell>
+                  </ng-container>
+
+                  <!-- Created At Column -->
+                  <ng-container matColumnDef="create_date">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'QUIZ_PAGE.TABLE.DATE' | translate
+                      }}</mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      {{row.create_date | date:'EEE dd MMM yyyy'}}
+                    </mat-cell>
+                  </ng-container>
+
+                  <!-- Status Toggle Column -->
+                  <ng-container matColumnDef="is_active">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'QUIZ_PAGE.TABLE.ACTIVE' | translate
+                      }}</mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <mat-slide-toggle [checked]="row.is_active === 1" (change)="onStatusToggle(row, $event)"
+                        color="primary">
+                      </mat-slide-toggle>
+                    </mat-cell>
+                  </ng-container>
+
+                  <!-- Actions Column -->
+                  <ng-container matColumnDef="actions">
+                    <mat-header-cell *matHeaderCellDef>{{ 'QUIZ_PAGE.TABLE.ACTIONS' | translate }}</mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <button mat-icon-button color="accent" (click)="$event.stopPropagation(); editQuiz(row)"
+                        class="tbl-action-btn" [matTooltip]="'QUIZ_PAGE.TOOLTIPS.EDIT' | translate">
+                        <app-feather-icons [icon]="'edit'" [class]="'tbl-fav-edit'"></app-feather-icons>
+                      </button>
+                      <button mat-icon-button color="accent" (click)="$event.stopPropagation(); deleteQuiz(row)"
+                        class="tbl-action-btn" [matTooltip]="'QUIZ_PAGE.TOOLTIPS.DELETE' | translate">
+                        <app-feather-icons [icon]="'trash-2'" [class]="'tbl-fav-delete'"></app-feather-icons>
+                      </button>
+                    </mat-cell>
+                  </ng-container>
+
+                  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                </mat-table>
+                <div class="no-results" *ngIf="!dataSource || !dataSource.data.length">
+                  {{ 'QUIZ_PAGE.NO_RESULTS' | translate }}
+                </div>
+                <mat-paginator #paginator [pageSizeOptions]="[5, 10, 20]" [pageSize]="10"
+                  showFirstLastButtons></mat-paginator>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

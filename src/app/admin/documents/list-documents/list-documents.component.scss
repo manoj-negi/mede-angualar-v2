@@ -1,0 +1,16 @@
+.document-link {
+  color: #007bff;
+  text-decoration: none;
+  cursor: pointer;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Stronger header typography (shared across tables) */
+.advance-table .mat-mdc-header-cell {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+

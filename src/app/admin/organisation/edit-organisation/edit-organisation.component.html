@@ -1,0 +1,43 @@
+<section class="content">
+  <div class="content-block">
+    @for (breadscrum of breadscrums; track breadscrum) {
+    <div class="block-header">
+      <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active" [itemLinks]="breadscrum.itemLinks || []" [activeItemLink]="breadscrum.activeItemLink || null">
+      </app-breadcrumb>
+    </div>
+    }
+    <div class="row clearfix">
+      <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+        <div class="card">
+          <div class="header">
+            <h2>{{ 'ORGANISATION_PAGE.EDIT_ORGANISATION.TITLE' | translate }}</h2>
+          </div>
+          <div class="body">
+            <form class="m-4" [formGroup]="form" (ngSubmit)="onSubmit()">
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                  <mat-form-field class="example-full-width mb-3" appearance="outline">
+                    <mat-label>{{ 'ORGANISATION_PAGE.EDIT_ORGANISATION.NAME' | translate }}</mat-label>
+                    <input matInput formControlName="name" required>
+                    @if (form.get('name')?.hasError('required')) {
+                    <mat-error>
+                      {{ 'ORGANISATION_PAGE.EDIT_ORGANISATION.NAME_REQUIRED' | translate }}
+                    </mat-error>
+                    }
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                  <button class="btn-space" [disabled]="!form.valid " mat-flat-button
+                    color="accent">{{ 'ORGANISATION_PAGE.EDIT_ORGANISATION.SUBMIT' | translate }}</button>
+                  <button type="button" mat-flat-button class="formCancelBtn">{{ 'ORGANISATION_PAGE.EDIT_ORGANISATION.CANCEL' | translate }}</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

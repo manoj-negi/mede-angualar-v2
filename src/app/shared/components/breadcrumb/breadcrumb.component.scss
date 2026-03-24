@@ -1,0 +1,44 @@
+/* Breadcrumb component styles - all items use consistent color */
+.breadcrumb {
+  li {
+    color: #a5abb1;
+  }
+
+  .breadcrumb-item {
+    color: #a5abb1;
+
+    a {
+      color: #a5abb1 !important;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+
+    &.active {
+      color: #a5abb1 !important;
+
+      a {
+        color: #a5abb1 !important;
+      }
+    }
+  }
+
+  .breadcrumb-item + .breadcrumb-item::before {
+    color: #a5abb1 !important;
+  }
+
+  .breadcrumb-icon {
+    color: #a5abb1 !important;
+
+    .feather {
+      color: #a5abb1 !important;
+    }
+  }
+
+  .page-title {
+    color: #a5abb1;
+  }
+}

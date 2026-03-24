@@ -1,0 +1,13 @@
+<div class="success-dialog-container">
+  <h2 mat-dialog-title class="success-title">
+    <mat-icon class="success-icon">check_circle</mat-icon>
+    {{ 'USERS_DIALOG.SUCCESS.TITLE' | translate }}
+  </h2>
+  <div mat-dialog-content class="success-content">
+    <p>{{ 'USERS_DIALOG.SUCCESS.MESSAGE' | translate }}</p>
+  </div>
+  <div mat-dialog-actions class="success-actions">
+    <button mat-flat-button color="primary" (click)="onOkClick()">{{ 'COMMON.OK' | translate }}</button>
+  </div>
+</div>
+

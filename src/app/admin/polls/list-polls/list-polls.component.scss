@@ -1,0 +1,89 @@
+// Modern Angular Material styling only
+.question-link {
+  color: #007bff;
+  text-decoration: none;
+  cursor: pointer;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.poll-type-badge {
+  background-color: #6c757d;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.count-badge {
+  background-color: #17a2b8;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  min-width: 33px;
+  display: inline-block;
+  text-align: center;
+}
+
+.votes-btn {
+  color: #6c757d;
+  
+  &:hover {
+    color: #007bff;
+  }
+}
+
+// Modern action button styling
+.action-btn {
+  margin-left: 8px;
+  
+  &.delete-btn {
+    color: #dc3545;
+  }
+  
+  &.add-btn {
+    color: #28a745;
+  }
+  
+  &.refresh-btn {
+    color: #fd7e14;
+  }
+  
+  &.export-btn {
+    color: #007bff;
+  }
+}
+
+// Modern table styling using Angular Material
+/* Table header + cell alignment */
+.mat-table {
+  .mat-header-cell {
+    text-align: center;
+    color: #495057;
+  }
+  
+  .mat-cell {
+    text-align: center;
+    vertical-align: middle;
+  }
+}
+
+/* Stronger header typography (shared across tables) */
+.mat-mdc-header-cell {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .poll-type-badge,
+  .count-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+}

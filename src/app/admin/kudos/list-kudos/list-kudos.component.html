@@ -1,0 +1,118 @@
+<div class="row clearfix mt-4">
+    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+      <section class="content">
+        <div class="content-block">
+          <div class="block-header">
+            @for (breadscrum of breadscrums; track breadscrum) {
+            <app-breadcrumb
+              [title]="breadscrum.title"
+              [items]="breadscrum.items"
+              [active_item]="breadscrum.active"
+              [itemLinks]="breadscrum.itemLinks || []"
+              [activeItemLink]="breadscrum.activeItemLink || null"
+            ></app-breadcrumb>
+            }
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="d-flex flex-wrap align-items-center mb-4">
+              <button mat-flat-button color="primary" class="me-2 mb-2" (click)="addNew()">
+                <mat-icon>add</mat-icon> {{ 'KUDOS_PAGE.BUTTONS.ADD' | translate }}
+              </button>
+              <div class="flex-grow-1"></div> 
+              <mat-form-field appearance="outline" class="mb-2" style="min-width: 300px;">
+                <mat-label>{{ 'KUDOS_PAGE.SEARCH' | translate }}</mat-label>
+                <mat-icon matPrefix>search</mat-icon>
+                <input matInput #filter (keyup)="applyFilter($event)" [placeholder]="'KUDOS_PAGE.SEARCH_PLACEHOLDER' | translate">
+              </mat-form-field>
+            </div>
+
+            <!-- Loading State -->
+            <div *ngIf="isLoading" class="text-center py-4">
+              <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+              <p class="mt-2">{{ 'KUDOS_PAGE.LOADING' | translate }}</p>
+            </div>
+
+            <!-- Data Table -->
+            <div *ngIf="!isLoading" class="table-responsive mat-elevation-z2">
+              <table mat-table [dataSource]="dataSource" matSort>
+                <ng-container matColumnDef="image">
+                  <th mat-header-cell *matHeaderCellDef>{{ 'KUDOS_PAGE.TABLE.IMAGE' | translate }}</th>
+                  <td mat-cell *matCellDef="let item" (click)="$event.stopPropagation()">
+                    <div *ngIf="item.kudo_icon; else noImage" class="image-container">
+                      <img [src]="item.kudo_icon" 
+                           [alt]="item.kudo_name" 
+                           width="40" 
+                           height="40" 
+                           style="border-radius: 4px; object-fit: cover;">
+                    </div>
+                    <ng-template #noImage>
+                      <div class="no-image-placeholder" style="width: 40px; height: 40px; border-radius: 4px; background-color: #f5f5f5; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #999;">
+                        {{ 'KUDOS_PAGE.TABLE.NO_IMAGE' | translate }}
+                      </div>
+                    </ng-template>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="name">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'KUDOS_PAGE.TABLE.NAME' | translate }}</th>
+                  <td mat-cell *matCellDef="let item" (click)="onRowClick(item)" style="cursor: pointer;">{{ item.kudo_name }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="description">
+                  <th mat-header-cell *matHeaderCellDef>{{ 'KUDOS_PAGE.TABLE.DESCRIPTION' | translate }}</th>
+                  <td mat-cell *matCellDef="let item" (click)="$event.stopPropagation()">{{ item.kudo_description }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="type">
+                  <th mat-header-cell *matHeaderCellDef>{{ 'KUDOS_PAGE.TABLE.TYPE' | translate }}</th>
+                  <td mat-cell *matCellDef="let item" (click)="$event.stopPropagation()">{{ item.kudo_type }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="active">
+                  <th mat-header-cell *matHeaderCellDef>{{ 'KUDOS_PAGE.TABLE.ACTIVE' | translate }}</th>
+                  <td mat-cell *matCellDef="let item" (click)="$event.stopPropagation()">
+                    <span class="badge" [ngClass]="item.isActive() ? 'badge-success' : 'badge-danger'">
+                      {{ item.isActive() ? ('KUDOS_PAGE.TABLE.ACTIVE' | translate) : ('KUDOS_PAGE.TABLE.INACTIVE' | translate) }}
+                    </span>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                  <th mat-header-cell *matHeaderCellDef>{{ 'KUDOS_PAGE.TABLE.ACTIONS' | translate }}</th>
+                  <td mat-cell *matCellDef="let item" class="text-end" (click)="$event.stopPropagation()">
+                    <button mat-icon-button color="accent" (click)="editCall(item)" [matTooltip]="'KUDOS_PAGE.TABLE.EDIT' | translate">
+                      <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button color="warn" (click)="deleteItem(item)" [matTooltip]="'KUDOS_PAGE.TABLE.DELETE' | translate">
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                <tr class="mat-row" *matNoDataRow>
+                  <td class="mat-cell p-4 text-center text-muted" [attr.colspan]="displayedColumns.length">
+                    {{ 'KUDOS_PAGE.TABLE.NO_RESULTS' | translate }}
+                  </td>
+                </tr>
+              </table>
+            </div>
+
+            <!-- Pagination -->
+            <mat-paginator 
+              *ngIf="!isLoading" 
+              #paginator 
+              [length]="dataSource.data.length" 
+              [pageIndex]="0" 
+              [pageSize]="25"
+              [pageSizeOptions]="[10, 25, 50, 100]">
+            </mat-paginator>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>

@@ -1,0 +1,91 @@
+<section class="content">
+  <div class="content-block">
+    @for (breadscrum of breadscrums; track breadscrum) {
+    <div class="block-header">
+      <app-breadcrumb
+        [title]="breadscrum.title"
+        [items]="breadscrum.items"
+        [active_item]="breadscrum.active"
+        [itemLinks]="breadscrum.itemLinks || []"
+        [activeItemLink]="breadscrum.activeItemLink || null"
+      >
+      </app-breadcrumb>
+    </div>
+    }
+    <div class="row clearfix">
+      <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+        <div class="card">
+          <div class="header">
+            <h2>{{ 'QUIZ_CATEGORIES_PAGE.ADD.TITLE' | translate }}</h2>
+          </div>
+          <div class="body">
+            <form class="m-4" [formGroup]="quizCategoryForm" (ngSubmit)="onSubmit()">
+              <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 mb-2">
+                  <mat-form-field class="example-full-width mb-3 w-100" appearance="outline">
+                    <mat-label>{{ 'QUIZ_CATEGORIES_PAGE.ADD.NAME' | translate }}</mat-label>
+                    <input matInput formControlName="name" required />
+                    @if (quizCategoryForm.get('name')?.hasError('required') && submitted) {
+                    <mat-error>
+                      {{ 'QUIZ_CATEGORIES_PAGE.ADD.NAME_REQUIRED' | translate }}
+                    </mat-error>
+                    }
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 mb-2 d-flex align-items-center gap-3">
+                  <mat-slide-toggle formControlName="active">{{ 'QUIZ_CATEGORIES_PAGE.ADD.ACTIVE' | translate }}</mat-slide-toggle>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                  <mat-form-field class="example-full-width mb-3 w-100" appearance="outline">
+                    <mat-label>{{ 'QUIZ_CATEGORIES_PAGE.ADD.KNOWLEDGE_AREA' | translate }}</mat-label>
+                    <mat-select formControlName="knowledge_area_id" required>
+                      @if (loading) {
+                      <mat-option disabled>{{ 'QUIZ_CATEGORIES_PAGE.ADD.LOADING_KNOWLEDGE_AREAS' | translate }}</mat-option>
+                      } @else {
+                      <mat-option value="">{{ 'QUIZ_CATEGORIES_PAGE.ADD.SELECT_KNOWLEDGE_AREA' | translate }}</mat-option>
+                      @for (ka of knowledgeAreas; track ka.knowledge_area_id) {
+                      <mat-option [value]="ka.knowledge_area_id">{{ ka.knowledge_area_name }}</mat-option>
+                      }
+                      }
+                    </mat-select>
+                    @if (quizCategoryForm.get('knowledge_area_id')?.hasError('required') && submitted) {
+                    <mat-error>
+                      {{ 'QUIZ_CATEGORIES_PAGE.ADD.KNOWLEDGE_AREA_REQUIRED' | translate }}
+                    </mat-error>
+                    }
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                  <label class="mb-2 d-block">{{ 'QUIZ_CATEGORIES_PAGE.ADD.IMAGE' | translate }}</label>
+                  <input type="file" accept="image/*" (change)="onImageUpload($event)" class="mb-2" />
+                  @if (selectedImage) {
+                  <div class="mt-2">
+                    <span class="text-muted">{{ selectedImage }}</span>
+                  </div>
+                  }
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                  <button class="btn-space" [disabled]="!quizCategoryForm.valid" mat-flat-button color="accent">
+                    {{ 'QUIZ_CATEGORIES_PAGE.ADD.SAVE' | translate }}
+                  </button>
+                  <button type="button" mat-flat-button class="formCancelBtn" (click)="onCancel()">
+                    {{ 'QUIZ_CATEGORIES_PAGE.ADD.CANCEL' | translate }}
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

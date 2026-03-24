@@ -1,0 +1,51 @@
+<div class="edit-idea-category-dialog">
+  <div class="dialog-header">
+    <h2 mat-dialog-title>{{ 'IDEA_CATEGORY_PAGE.EDIT.TITLE' | translate }}</h2>
+    <button mat-icon-button mat-dialog-close class="close-button" [attr.aria-label]="'COMMON.CLOSE' | translate">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content>
+    <div *ngIf="loading" class="loading-container">
+      <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+      <p class="mt-3">{{ 'IDEA_CATEGORY_PAGE.EDIT.LOADING' | translate }}</p>
+    </div>
+
+    <form [formGroup]="ideaCategoryForm" *ngIf="!loading" (ngSubmit)="onSubmit()">
+      <div class="form-container">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'IDEA_CATEGORY_PAGE.EDIT.NAME' | translate }} <span class="required">*</span></mat-label>
+          <input matInput formControlName="idea_category_name" required />
+          <mat-icon matPrefix>label</mat-icon>
+          <mat-error *ngIf="ideaCategoryForm.get('idea_category_name')?.hasError('required')">
+            {{ 'IDEA_CATEGORY_PAGE.EDIT.NAME_REQUIRED' | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-slide-toggle formControlName="is_active" class="full-width">
+          <span>{{ 'IDEA_CATEGORY_PAGE.EDIT.ACTIVE_STATUS' | translate }}</span>
+        </mat-slide-toggle>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" *ngIf="!loading">
+    <button mat-button mat-dialog-close type="button" [disabled]="submitting">
+      {{ 'IDEA_CATEGORY_PAGE.EDIT.CANCEL' | translate }}
+    </button>
+    <button
+      mat-raised-button
+      color="primary"
+      type="submit"
+      [disabled]="ideaCategoryForm.invalid || submitting"
+      (click)="onSubmit()"
+    >
+      <span *ngIf="submitting">
+        <mat-progress-spinner mode="indeterminate" diameter="20" class="inline-spinner"></mat-progress-spinner>
+        {{ 'IDEA_CATEGORY_PAGE.EDIT.UPDATING' | translate }}
+      </span>
+      <span *ngIf="!submitting">{{ 'IDEA_CATEGORY_PAGE.EDIT.UPDATE' | translate }}</span>
+    </button>
+  </mat-dialog-actions>
+</div>

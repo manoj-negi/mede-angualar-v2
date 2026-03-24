@@ -1,0 +1,38 @@
+<section class="content">
+  <div class="content-block">
+    @for (breadscrum of breadscrums; track breadscrum) {
+    <div class="block-header">
+      <!-- breadcrumb -->
+      <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active">
+      </app-breadcrumb>
+    </div>
+    }
+    
+    <!-- Coming Soon Section -->
+    <div class="coming-soon-container">
+      <div class="coming-soon-content">
+        <div class="coming-soon-icon">
+          <mat-icon>construction</mat-icon>
+        </div>
+        <h1 class="coming-soon-title">{{ 'DASHBOARD_MAIN.COMING_SOON.TITLE' | translate }}</h1>
+        <p class="coming-soon-description">
+          {{ 'DASHBOARD_MAIN.COMING_SOON.DESCRIPTION' | translate }}
+        </p>
+        <div class="coming-soon-features">
+          <div class="feature-item">
+            <mat-icon>analytics</mat-icon>
+            <span>{{ 'DASHBOARD_MAIN.COMING_SOON.FEATURES.ADVANCED_ANALYTICS' | translate }}</span>
+          </div>
+          <div class="feature-item">
+            <mat-icon>dashboard</mat-icon>
+            <span>{{ 'DASHBOARD_MAIN.COMING_SOON.FEATURES.INTERACTIVE_DASHBOARD' | translate }}</span>
+          </div>
+          <div class="feature-item">
+            <mat-icon>insights</mat-icon>
+            <span>{{ 'DASHBOARD_MAIN.COMING_SOON.FEATURES.REALTIME_INSIGHTS' | translate }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

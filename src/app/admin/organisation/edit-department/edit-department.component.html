@@ -1,0 +1,65 @@
+<div class="edit-department-dialog">
+  <div class="dialog-header">
+    <h2 mat-dialog-title>{{ 'ORGANISATION_PAGE.EDIT_DEPARTMENT.TITLE' | translate }}</h2>
+    <button mat-icon-button mat-dialog-close class="close-button" [attr.aria-label]="'COMMON.CLOSE' | translate">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content>
+    <div *ngIf="loading" class="loading-container">
+      <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+      <p class="mt-3">{{ 'ORGANISATION_PAGE.EDIT_DEPARTMENT.LOADING' | translate }}</p>
+    </div>
+
+    <form [formGroup]="departmentForm" *ngIf="!loading" (ngSubmit)="onSubmit()">
+      <div class="form-container">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'ORGANISATION_PAGE.EDIT_DEPARTMENT.BUSINESS_UNIT' | translate }} <span class="required">*</span></mat-label>
+          <mat-select formControlName="business_unit_id" required>
+            <mat-option *ngFor="let bu of businessUnits" [value]="bu.business_unit_id">
+              {{ bu.business_unit_name }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matPrefix>business</mat-icon>
+          <mat-error *ngIf="departmentForm.get('business_unit_id')?.hasError('required')">
+            {{ 'ORGANISATION_PAGE.EDIT_DEPARTMENT.BUSINESS_UNIT_REQUIRED' | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'ORGANISATION_PAGE.EDIT_DEPARTMENT.DEPARTMENT_NAME' | translate }} <span class="required">*</span></mat-label>
+          <input matInput formControlName="department_name" required />
+          <mat-icon matPrefix>label</mat-icon>
+          <mat-error *ngIf="departmentForm.get('department_name')?.hasError('required')">
+            {{ 'ORGANISATION_PAGE.EDIT_DEPARTMENT.DEPARTMENT_NAME_REQUIRED' | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-slide-toggle formControlName="is_active" class="full-width">
+          <span>{{ 'ORGANISATION_PAGE.EDIT_DEPARTMENT.ACTIVE_STATUS' | translate }}</span>
+        </mat-slide-toggle>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" *ngIf="!loading">
+    <button mat-button mat-dialog-close type="button" [disabled]="submitting">
+      {{ 'ORGANISATION_PAGE.EDIT_DEPARTMENT.CANCEL' | translate }}
+    </button>
+    <button
+      mat-raised-button
+      color="primary"
+      type="submit"
+      [disabled]="departmentForm.invalid || submitting"
+      (click)="onSubmit()"
+    >
+      <span *ngIf="submitting">
+        <mat-progress-spinner mode="indeterminate" diameter="20" class="inline-spinner"></mat-progress-spinner>
+        {{ 'ORGANISATION_PAGE.EDIT_DEPARTMENT.UPDATING' | translate }}
+      </span>
+      <span *ngIf="!submitting">{{ 'ORGANISATION_PAGE.EDIT_DEPARTMENT.UPDATE' | translate }}</span>
+    </button>
+  </mat-dialog-actions>
+</div>
+

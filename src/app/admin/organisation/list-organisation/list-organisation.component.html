@@ -1,0 +1,192 @@
+<div class="row clearfix mt-4">
+    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+      <section class="content">
+        <div class="content-block">
+          <div class="block-header">
+            @for (breadscrum of breadscrums; track breadscrum) {
+            <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active" [itemLinks]="breadscrum.itemLinks || []" [activeItemLink]="breadscrum.activeItemLink || null">
+            </app-breadcrumb>
+            }
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="d-flex flex-wrap align-items-center mb-4">
+              <button mat-flat-button color="primary" class="me-2 mb-2" (click)="createBU()">
+                <mat-icon>add</mat-icon> {{ 'ORGANISATION_PAGE.BUTTONS.CREATE_BU' | translate }}
+              </button>
+              <button mat-stroked-button class="me-2 mb-2" (click)="createDept()">
+                <mat-icon>add_circle_outline</mat-icon> {{ 'ORGANISATION_PAGE.BUTTONS.CREATE_DEPT' | translate }}
+              </button>
+              <div class="flex-grow-1"></div> 
+              <mat-form-field appearance="outline" class="mb-2" style="min-width: 300px;">
+                <mat-label>{{ 'ORGANISATION_PAGE.SEARCH' | translate }}</mat-label>
+                <mat-icon matPrefix>search</mat-icon>
+                <input matInput (keyup)="applyFilter($event)" [placeholder]="'ORGANISATION_PAGE.SEARCH_PLACEHOLDER' | translate" [value]="searchTerm">
+              </mat-form-field>
+            </div>
+            <!-- Loading and Error States -->
+            <div *ngIf="loading" class="text-center py-4">
+              <mat-icon>refresh</mat-icon>
+              <p>{{ 'ORGANISATION_PAGE.LOADING' | translate }}</p>
+            </div>
+
+            <div *ngIf="error" class="alert alert-danger" role="alert">
+              <mat-icon>error</mat-icon>
+              {{ error }}
+            </div>
+
+            <mat-tab-group animationDuration="0ms" (selectedTabChange)="switchTab($event)" *ngIf="!loading && !error">
+              <!-- Business Units Tab -->
+              <mat-tab>
+                <ng-template mat-tab-label>
+                  <mat-icon class="me-2">business</mat-icon>
+                  {{ 'ORGANISATION_PAGE.TABS.BUSINESS_UNITS' | translate }} ({{ businessUnits.length }})
+                </ng-template>
+                <div class="table-responsive mat-elevation-z2 mt-3">
+                  <table mat-table [dataSource]="paginatedData" matSort>
+                    <ng-container matColumnDef="name">
+                      <th mat-header-cell *matHeaderCellDef mat-sort-header (click)="sortTable('name')">
+                        {{ 'ORGANISATION_PAGE.TABLE.NAME' | translate }} {{ getSortIcon('name') }}
+                      </th>
+                      <td mat-cell *matCellDef="let item" (click)="onRowClick(item)" [style.cursor]="activeTab === 'business-unit' ? 'pointer' : 'default'">{{ getItemName(item) }}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="description">
+                      <th mat-header-cell *matHeaderCellDef>{{ 'ORGANISATION_PAGE.TABLE.DESCRIPTION' | translate }}</th>
+                      <td mat-cell *matCellDef="let item">
+                        <span *ngIf="'business_unit_description' in item">{{ item.business_unit_description }}</span>
+                        <span *ngIf="'department_description' in item">{{ item.department_description }}</span>
+                      </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="active">
+                      <th mat-header-cell *matHeaderCellDef>{{ 'ORGANISATION_PAGE.TABLE.ACTIVE' | translate }}</th>
+                      <td mat-cell *matCellDef="let item" (click)="$event.stopPropagation()">
+                        <mat-slide-toggle [checked]="isItemActive(item)" (change)="toggleActive(item)"></mat-slide-toggle>
+                      </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="actions">
+                      <th mat-header-cell *matHeaderCellDef>{{ 'ORGANISATION_PAGE.TABLE.ACTIONS' | translate }}</th>
+                      <td mat-cell *matCellDef="let item" (click)="$event.stopPropagation()">
+                        <button mat-icon-button color="warn" (click)="deleteItem(item)" [matTooltip]="'ORGANISATION_PAGE.TABLE.DELETE' | translate">
+                          <mat-icon>delete</mat-icon>
+                        </button>
+                      </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="['name', 'description', 'active', 'actions']"></tr>
+                    <tr mat-row *matRowDef="let row; columns: ['name', 'description', 'active', 'actions'];"></tr>
+
+                    <tr class="mat-row" *matNoDataRow>
+                      <td class="mat-cell" colspan="4">{{ 'ORGANISATION_PAGE.TABLE.NO_BUSINESS_UNITS' | translate }}</td>
+                    </tr>
+                  </table>
+                </div>
+
+                <!-- Pagination for Business Units -->
+                <div class="d-flex justify-content-between align-items-center mt-3" *ngIf="activeTab === 'business-unit' && filteredData.length > 0">
+                  <div class="pagination-info">
+                    {{ paginationInfo }}
+                  </div>
+                  <div class="pagination-controls">
+                    <button mat-icon-button (click)="goToPage('first')" [disabled]="currentPage === 1">
+                      <mat-icon>first_page</mat-icon>
+                    </button>
+                    <button mat-icon-button (click)="goToPage('previous')" [disabled]="currentPage === 1">
+                      <mat-icon>chevron_left</mat-icon>
+                    </button>
+                    <span class="mx-2">{{ 'ORGANISATION_PAGE.PAGINATION.PAGE' | translate }} {{ currentPage }} {{ 'ORGANISATION_PAGE.PAGINATION.OF' | translate }} {{ totalPages }}</span>
+                    <button mat-icon-button (click)="goToPage('next')" [disabled]="currentPage === totalPages">
+                      <mat-icon>chevron_right</mat-icon>
+                    </button>
+                    <button mat-icon-button (click)="goToPage('last')" [disabled]="currentPage === totalPages">
+                      <mat-icon>last_page</mat-icon>
+                    </button>
+                  </div>
+                </div>
+              </mat-tab>
+
+              <!-- Departments Tab -->
+              <mat-tab>
+                <ng-template mat-tab-label>
+                  <mat-icon class="me-2">store</mat-icon>
+                  {{ 'ORGANISATION_PAGE.TABS.DEPARTMENTS' | translate }} ({{ departments.length }})
+                </ng-template>
+                <div class="table-responsive mat-elevation-z2 mt-3">
+                  <table mat-table [dataSource]="paginatedData" matSort>
+                    <ng-container matColumnDef="name">
+                      <th mat-header-cell *matHeaderCellDef mat-sort-header (click)="sortTable('name')">
+                        Name {{ getSortIcon('name') }}
+                      </th>
+                      <td mat-cell *matCellDef="let item" (click)="onRowClick(item)" [style.cursor]="activeTab === 'departments' ? 'pointer' : 'default'">{{ getItemName(item) }}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="businessUnit">
+                      <th mat-header-cell *matHeaderCellDef>{{ 'ORGANISATION_PAGE.TABLE.BUSINESS_UNIT' | translate }}</th>
+                      <td mat-cell *matCellDef="let item" (click)="$event.stopPropagation()">
+                        <span *ngIf="'business_unit_name' in item">{{ item.business_unit_name }}</span>
+                      </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="description">
+                      <th mat-header-cell *matHeaderCellDef>{{ 'ORGANISATION_PAGE.TABLE.DESCRIPTION' | translate }}</th>
+                      <td mat-cell *matCellDef="let item">
+                        <span *ngIf="'department_description' in item">{{ item.department_description }}</span>
+                      </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="active">
+                      <th mat-header-cell *matHeaderCellDef>{{ 'ORGANISATION_PAGE.TABLE.ACTIVE' | translate }}</th>
+                      <td mat-cell *matCellDef="let item" (click)="$event.stopPropagation()">
+                        <mat-slide-toggle [checked]="isItemActive(item)" (change)="toggleActive(item)"></mat-slide-toggle>
+                      </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="actions">
+                      <th mat-header-cell *matHeaderCellDef>{{ 'ORGANISATION_PAGE.TABLE.ACTIONS' | translate }}</th>
+                      <td mat-cell *matCellDef="let item" (click)="$event.stopPropagation()">
+                        <button mat-icon-button color="warn" (click)="deleteItem(item)" [matTooltip]="'ORGANISATION_PAGE.TABLE.DELETE' | translate">
+                          <mat-icon>delete</mat-icon>
+                        </button>
+                      </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="['name', 'businessUnit', 'description', 'active', 'actions']"></tr>
+                    <tr mat-row *matRowDef="let row; columns: ['name', 'businessUnit', 'description', 'active', 'actions'];"></tr>
+
+                    <tr class="mat-row" *matNoDataRow>
+                      <td class="mat-cell" colspan="5">{{ 'ORGANISATION_PAGE.TABLE.NO_DEPARTMENTS' | translate }}</td>
+                    </tr>
+                  </table>
+                </div>
+
+                <!-- Pagination for Departments -->
+                <div class="d-flex justify-content-between align-items-center mt-3" *ngIf="activeTab === 'departments' && filteredData.length > 0">
+                  <div class="pagination-info">
+                    {{ paginationInfo }}
+                  </div>
+                  <div class="pagination-controls">
+                    <button mat-icon-button (click)="goToPage('first')" [disabled]="currentPage === 1">
+                      <mat-icon>first_page</mat-icon>
+                    </button>
+                    <button mat-icon-button (click)="goToPage('previous')" [disabled]="currentPage === 1">
+                      <mat-icon>chevron_left</mat-icon>
+                    </button>
+                    <span class="mx-2">{{ 'ORGANISATION_PAGE.PAGINATION.PAGE' | translate }} {{ currentPage }} {{ 'ORGANISATION_PAGE.PAGINATION.OF' | translate }} {{ totalPages }}</span>
+                    <button mat-icon-button (click)="goToPage('next')" [disabled]="currentPage === totalPages">
+                      <mat-icon>chevron_right</mat-icon>
+                    </button>
+                    <button mat-icon-button (click)="goToPage('last')" [disabled]="currentPage === totalPages">
+                      <mat-icon>last_page</mat-icon>
+                    </button>
+                  </div>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>

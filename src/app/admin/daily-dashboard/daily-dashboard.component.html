@@ -1,0 +1,96 @@
+<section class="content">
+  <div class="content-block">
+    <div class="block-header">
+      <app-breadcrumb
+        [title]="breadscrums[0].title"
+        [items]="breadscrums[0].items"
+        [active_item]="breadscrums[0].active"
+        [itemLinks]="breadscrums[0].itemLinks || []"
+        [activeItemLink]="breadscrums[0].activeItemLink || null">
+      </app-breadcrumb>
+    </div>
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="card">
+          <div class="materialTableHeader">
+            <div class="left">
+              <ul class="header-buttons-left">
+                <li class="tbl-title">
+                  <h2>{{ 'DAILY_DASHBOARD_PAGE.TITLE' | translate }}</h2>
+                </li>
+                <li class="tbl-search-box">
+                  <button mat-stroked-button color="primary" (click)="addNew()">
+                    {{ 'DAILY_DASHBOARD_PAGE.BUTTONS.ADD' | translate }}
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <div class="right">
+              <div class="right-side-btn">
+                <app-table-show-hide-column [columnDefinitions]="columnDefinitions"></app-table-show-hide-column>
+                <button mat-icon-button (click)="refresh()" class="action-btn refresh-btn col-black"
+                  [matTooltip]="'DAILY_DASHBOARD_PAGE.TOOLTIPS.REFRESH' | translate">
+                  <mat-icon>refresh</mat-icon>
+                </button>
+                <button mat-icon-button (click)="exportExcel()" class="action-btn export-btn"
+                  [matTooltip]="'DAILY_DASHBOARD_PAGE.TOOLTIPS.EXPORT' | translate">
+                  <mat-icon class="material-icons-outlined">file_download</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="body">
+            <div class="table-responsive">
+              <div class="material-tbl-container">
+                <mat-table #table [dataSource]="dataSource" matSort class="mat-cell">
+                  <ng-container *ngFor="let column of columnDefinitions" [matColumnDef]="column.def">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                      {{ column.labelKey ? (column.labelKey | translate) : column.label }}
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                      <ng-container [ngSwitch]="column.type">
+                        <div *ngSwitchCase="'date'">
+                          <a href="javascript:void(0)" (click)="onDateClick(row)" class="date-link">
+                            {{ row[column.def] | date:'EEE dd MMM yyyy' }}
+                          </a>
+                        </div>
+                        <div *ngSwitchCase="'text'">
+                          {{ row[column.def] }}
+                        </div>
+                        <div *ngSwitchCase="'actionBtn'">
+                          <button mat-icon-button (click)="editDashboard(row)" class="action-btn edit-btn"
+                            [matTooltip]="'DAILY_DASHBOARD_PAGE.TOOLTIPS.EDIT' | translate">
+                            <mat-icon>edit</mat-icon>
+                          </button>
+                          <button mat-icon-button (click)="deleteDashboard(row)" class="action-btn delete-btn"
+                            [matTooltip]="'DAILY_DASHBOARD_PAGE.TOOLTIPS.DELETE' | translate">
+                            <mat-icon>delete</mat-icon>
+                          </button>
+                        </div>
+                        <div *ngSwitchDefault>
+                          {{ row[column.def] }}
+                        </div>
+                      </ng-container>
+                    </mat-cell>
+                  </ng-container>
+
+                  <mat-header-row *matHeaderRowDef="getDisplayedColumns()"></mat-header-row>
+                  <mat-row *matRowDef="let row; columns: getDisplayedColumns();"
+                    [style.cursor]="'pointer'" matRipple>
+                  </mat-row>
+                </mat-table>
+
+                <div class="no-results" [style.display]="dataSource.filteredData.length === 0 ? '' : 'none'">
+                  {{ 'DAILY_DASHBOARD_PAGE.NO_RESULTS' | translate }}
+                </div>
+
+                <mat-paginator #paginator [pageSizeOptions]="[10, 25, 50, 100]" showFirstLastButtons></mat-paginator>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,214 @@
+<section class="content">
+  <div class="content-block">
+    <div class="block-header">
+      <app-breadcrumb 
+        [title]="'MODULE_FORM.PAGE_TITLE' | translate" 
+        [items]="['MODULE_FORM.BREADCRUMB.ROOT']" 
+        [active_item]="'MODULE_FORM.BREADCRUMB.ACTIVE'"
+        [itemLinks]="['/admin/learn/list']"
+        [activeItemLink]="'/admin/learn/create-module'">
+      </app-breadcrumb>
+    </div>
+
+    <div class="row clearfix">
+      <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+        <div class="card">
+          <div class="header">
+            <h2>{{ 'MODULE_FORM.ADD.CARD_TITLE' | translate }}</h2>
+          </div>
+          <div class="body">
+            <form class="m-4" [formGroup]="moduleForm" (ngSubmit)="onPublish()">
+
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'MODULE_FORM.FIELDS.SELECT_LEARN' | translate }}</mat-label>
+                    <mat-select formControlName="selectedLearn" required>
+                      <mat-option *ngFor="let course of learningCourses" [value]="course.course_id">
+                        {{ course.course_name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'MODULE_FORM.FIELDS.TITLE' | translate }}</mat-label>
+                    <input matInput formControlName="moduleTitle" maxlength="150" required />
+                    <mat-hint align="end">{{ moduleForm.get('moduleTitle')?.value?.length || 0 }} / 150</mat-hint>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{ 'MODULE_FORM.FIELDS.DESCRIPTION' | translate }}</mat-label>
+                    <input matInput formControlName="moduleDescription" maxlength="150" required />
+                    <mat-hint align="end">{{ moduleForm.get('moduleDescription')?.value?.length || 0 }} / 150</mat-hint>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <mat-tab-group animationDuration="0ms">
+
+                <mat-tab>
+                  <ng-template mat-tab-label>
+                    <mat-icon class="me-2">layers</mat-icon>
+                    {{ 'MODULE_FORM.TABS.LEVELS' | translate }}
+                  </ng-template>
+                  <div class="p-3 mt-3">
+                    <div class="row">
+                      <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 mb-3">
+                         <mat-form-field class="example-full-width" appearance="outline">
+                          <mat-label>{{ 'MODULE_FORM.FIELDS.INTRO_LEVEL' | translate }}</mat-label>
+                          <input matInput type="number" formControlName="introLevel" />
+                        </mat-form-field>
+                      </div>
+                      <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 mb-3">
+                        <mat-form-field class="example-full-width" appearance="outline">
+                          <mat-label>{{ 'MODULE_FORM.FIELDS.CONTENT_LEVELS' | translate }}</mat-label>
+                          <input matInput type="number" formControlName="contentLevels" />
+                        </mat-form-field>
+                      </div>
+                      <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 mb-3">
+                        <mat-form-field class="example-full-width" appearance="outline">
+                          <mat-label>{{ 'MODULE_FORM.FIELDS.CLOSURE_LEVEL' | translate }}</mat-label>
+                          <input matInput type="number" formControlName="closureLevel" />
+                        </mat-form-field>
+                      </div>
+                      <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 mb-3">
+                        <mat-form-field class="example-full-width" appearance="outline">
+                          <mat-label>{{ 'MODULE_FORM.FIELDS.TOTAL_LEVELS' | translate }}</mat-label>
+                          <input matInput type="number" formControlName="totalLevels" readonly />
+                        </mat-form-field>
+                      </div>
+                    </div>
+                  </div>
+                </mat-tab>
+
+                <mat-tab>
+                  <ng-template mat-tab-label>
+                    <mat-icon class="me-2">image</mat-icon>
+                    {{ 'MODULE_FORM.TABS.IMAGES' | translate }}
+                  </ng-template>
+                   <div class="p-3">
+                      <div class="row">
+                        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-4">
+                          <div class="image-upload-section">
+                            <label class="image-upload-label">{{ 'MODULE_FORM.IMAGES.MODULE_LABEL' | translate }}</label>
+                            <div class="image-upload-area" (click)="moduleImageInput.click()">
+                              <input 
+                                #moduleImageInput
+                                type="file" 
+                                id="module-image-input"
+                                accept=".jpg,.jpeg" 
+                                (change)="onModuleImageUpload($event)"
+                                style="display: none"
+                              />
+                              <div class="upload-placeholder">
+                                <mat-icon class="upload-icon">cloud_upload</mat-icon>
+                                <span class="upload-text">{{ 'MODULE_FORM.IMAGES.UPLOAD_HINT' | translate }}</span>
+                              </div>
+                            </div>
+                            <div class="image-upload-info">{{ 'MODULE_FORM.IMAGES.MODULE_INFO' | translate }}</div>
+                            <button 
+                              mat-stroked-button 
+                              type="button" 
+                              class="remove-btn"
+                              (click)="removeModuleImage(); moduleImageInput.value = ''"
+                              [disabled]="!selectedModuleImage">
+                              {{ 'COMMON.DELETE' | translate }}
+                            </button>
+                            <p class="mt-2 mb-0 text-muted" *ngIf="selectedModuleImage">
+                              <strong>{{ 'LEARN_FORM.FIELDS.SELECTED_IMAGE' | translate }}:</strong> {{ selectedModuleImage }}
+                            </p>
+                          </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-4">
+                          <div class="image-upload-section">
+                            <label class="image-upload-label">{{ 'MODULE_FORM.IMAGES.BADGE_LABEL' | translate }}</label>
+                            <div class="image-upload-area" (click)="badgeImageInput.click()">
+                              <input 
+                                #badgeImageInput
+                                type="file" 
+                                id="badge-image-input"
+                                accept=".png,.svg" 
+                                (change)="onBadgeImageUpload($event)"
+                                style="display: none"
+                              />
+                              <div class="upload-placeholder">
+                                <mat-icon class="upload-icon">cloud_upload</mat-icon>
+                                <span class="upload-text">{{ 'MODULE_FORM.IMAGES.UPLOAD_HINT' | translate }}</span>
+                              </div>
+                            </div>
+                            <div class="image-upload-info">{{ 'MODULE_FORM.IMAGES.BADGE_INFO' | translate }}</div>
+                            <button 
+                              mat-stroked-button 
+                              type="button" 
+                              class="remove-btn"
+                              (click)="removeBadgeImage(); badgeImageInput.value = ''"
+                              [disabled]="!selectedBadgeImage">
+                              {{ 'COMMON.DELETE' | translate }}
+                            </button>
+                            <p class="mt-2 mb-0 text-muted" *ngIf="selectedBadgeImage">
+                              <strong>{{ 'LEARN_FORM.FIELDS.SELECTED_IMAGE' | translate }}:</strong> {{ selectedBadgeImage }}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                   </div>
+                </mat-tab>
+
+                <mat-tab>
+                   <ng-template mat-tab-label>
+                    <mat-icon class="me-2">psychology</mat-icon>
+                    {{ 'MODULE_FORM.TABS.TEST' | translate }}
+                  </ng-template>
+                  <div class="p-3">
+                    <div class="row">
+                      <div class="col-md-4 mb-3 d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">{{ 'MODULE_FORM.FIELDS.TEST_PASS' | translate }}</span>
+                        <mat-slide-toggle color="primary" formControlName="testPass"></mat-slide-toggle>
+                      </div>
+                      <div class="col-md-4 mb-3 d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">{{ 'MODULE_FORM.FIELDS.SHOW_RESULTS' | translate }}</span>
+                        <mat-slide-toggle color="primary" formControlName="showResults"></mat-slide-toggle>
+                      </div>
+                      <div class="col-md-4 mb-3 d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">{{ 'MODULE_FORM.FIELDS.FEEDBACK_REQUIRED' | translate }}</span>
+                        <mat-slide-toggle color="primary" formControlName="feedbackRequired"></mat-slide-toggle>
+                      </div>
+                    </div>
+                  </div>
+                </mat-tab>
+
+                <mat-tab>
+                  <ng-template mat-tab-label>
+                    <mat-icon class="me-2">toggle_on</mat-icon>
+                    {{ 'MODULE_FORM.TABS.STATUS' | translate }}
+                  </ng-template>
+                   <div class="p-3 d-flex align-items-center">
+                    <span class="fw-bold me-3">{{ 'LEARN_FORM.FIELDS.ACTIVE_LABEL' | translate }}</span>
+                    <mat-slide-toggle color="primary" formControlName="status"></mat-slide-toggle>
+                  </div>
+                </mat-tab>
+
+              </mat-tab-group>
+
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mt-4">
+                  <button mat-flat-button color="primary" type="submit" [disabled]="!moduleForm.valid" class="me-2">
+                    {{ 'MODULE_FORM.ACTIONS.PUBLISH' | translate }}
+                  </button>
+                  <button mat-stroked-button type="button" (click)="onCancel()">
+                    {{ 'MODULE_FORM.ACTIONS.CANCEL' | translate }}
+                  </button>
+                </div>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

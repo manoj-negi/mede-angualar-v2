@@ -1,0 +1,596 @@
+{
+  "routes": [
+    {
+      "path": "",
+      "title": "MENUITEMS.MAIN.TEXT",
+      "iconType": "",
+      "icon": "",
+      "class": "",
+      "groupTitle": true,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": []
+    },
+    {
+      "path": "/admin/dashboard/main",
+      "title": "MENUITEMS.DASHBOARD.MENU.DASHBOARD1",
+      "iconType": "material-icons-outlined",
+      "icon": "space_dashboard",
+      "class": "",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": []
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.NEWS.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "article",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/news/list",
+          "title": "MENUITEMS.NEWS.MENU.ALL-NEWS",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.POLLS.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "how_to_vote",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/polls/list",
+          "title": "MENUITEMS.POLLS.MENU.ALL-POLLS",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.QUIZ.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "quiz",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/quiz/list",
+          "title": "MENUITEMS.QUIZ.MENU.ALL-QUIZZES",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.DAILY-DASHBOARD.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "dashboard",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/daily-dashboard/list",
+          "title": "MENUITEMS.DAILY-DASHBOARD.MENU.ALL-DAILY-DASHBOARD",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.LEARN.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "school",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/learn/list",
+          "title": "MENUITEMS.LEARN.MENU.ALL-LEARN",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.PORTAL.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "web",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/portal/list",
+          "title": "MENUITEMS.PORTAL.MENU.ALL-PORTAL",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.IDEA-GENERATOR.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "lightbulb",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/idea-generator/list",
+          "title": "MENUITEMS.IDEA-GENERATOR.MENU.ALL-IDEA-GENERATOR",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.PRIKBORD.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "push_pin",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/prikbord/list",
+          "title": "MENUITEMS.PRIKBORD.MENU.ALL-PRIKBORD",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.QUESTION-FACTORY.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "contact_support",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/question-factory/list",
+          "title": "MENUITEMS.QUESTION-FACTORY.MENU.ALL-QUESTION-FACTORY",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.SHOP.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "store",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/shop/list",
+          "title": "MENUITEMS.SHOP.MENU.ALL-SHOP",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.DOCUMENTS.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "article",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/documents/list",
+          "title": "MENUITEMS.DOCUMENTS.MENU.ALL-DOCUMENTS",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.SEND-PUSH-NOTIFICATION.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "send",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/send-push-notification/list",
+          "title": "MENUITEMS.SEND-PUSH-NOTIFICATION.MENU.ALL-SEND-PUSH-NOTIFICATION",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+    {
+      "path": "",
+      "title": "MENUITEMS.MAIN.USERS",
+      "iconType": "",
+      "icon": "",
+      "class": "",
+      "groupTitle": true,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": []
+    },
+    {
+      "path": "",
+      "title": "MENUITEMS.USERS.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "people",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/users/list",
+          "title": "MENUITEMS.USERS.MENU.ALL-USERS",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+    {
+      "path": "",
+      "title": "MENUITEMS.MAIN.CONFIGURATION",
+      "iconType": "",
+      "icon": "",
+      "class": "",
+      "groupTitle": true,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": []
+    },
+    {
+      "path": "",
+      "title": "MENUITEMS.FEATURES.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "star",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/features/list",
+          "title": "MENUITEMS.FEATURES.MENU.ALL-FEATURES",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.ORGANISATION.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "group_work",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/organisation/list",
+          "title": "MENUITEMS.ORGANISATION.MENU.ALL-ORGANISATION",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.IDEA-CATEGORY.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "category",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/idea-category/list",
+          "title": "MENUITEMS.IDEA-CATEGORY.MENU.ALL-IDEA-CATEGORY",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.KNOWLEDGE-AREAS.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "local_library",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/knowledge-areas/list",
+          "title": "MENUITEMS.KNOWLEDGE-AREAS.MENU.ALL-KNOWLEDGE-AREAS",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.TAGS.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "label",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/tags/list",
+          "title": "MENUITEMS.TAGS.MENU.ALL-TAGS",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.QUIZ-CATEGORIES.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "category",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/quiz-categories/list",
+          "title": "MENUITEMS.QUIZ-CATEGORIES.MENU.ALL-QUIZ-CATEGORIES",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.KUDOS.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "emoji_events",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/kudos/list",
+          "title": "MENUITEMS.KUDOS.MENU.ALL-KUDOS",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    },
+
+    {
+      "path": "",
+      "title": "MENUITEMS.PROFILE.TEXT",
+      "iconType": "material-icons-outlined",
+      "icon": "person",
+      "class": "menu-toggle",
+      "groupTitle": false,
+      "badge": "",
+      "badgeClass": "",
+      "role": ["ADMIN"],
+      "submenu": [
+        {
+          "path": "/admin/profile/list",
+          "title": "MENUITEMS.PROFILE.MENU.ALL-PROFILE",
+          "iconType": "",
+          "icon": "",
+          "class": "ml-menu",
+          "groupTitle": false,
+          "badge": "",
+          "badgeClass": "",
+          "role": [""],
+          "submenu": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+<section class="content">
+  <div class="content-block">
+    <app-breadcrumb [title]="breadscrums[0].title" [items]="breadscrums[0].items" [active_item]="breadscrums[0].active" [itemLinks]="breadscrums[0].itemLinks || []" [activeItemLink]="breadscrums[0].activeItemLink || null">
+    </app-breadcrumb>
+    <mat-tab-group (selectedIndexChange)="onTabChanged($event)">
+      <mat-tab [label]="'SHOP_PAGE.TABS.PRODUCTS' | translate">
+        <div class="mt-4">
+          <div class="materialTableHeader">
+            <div class="left">
+              <ul class="header-buttons-left ms-0">
+                <li class="tbl-title">
+                  <h2>{{ 'SHOP_PAGE.PRODUCTS.TITLE' | translate }}</h2>
+                </li>
+                <li class="tbl-search-box">
+                  <label for="products-search-input"><i class="material-icons search-icon">search</i></label>
+                  <input id="products-search-input" [placeholder]="'SHOP_PAGE.PRODUCTS.SEARCH_PLACEHOLDER' | translate"
+                    type="text" (keyup)="applyProductsFilter($event)" class="browser-default search-field"
+                    [attr.aria-label]="'SHOP_PAGE.PRODUCTS.SEARCH_PLACEHOLDER' | translate">
+                </li>
+              </ul>
+            </div>
+            <div class="right">
+              <div class="right-side-btn">
+                <button mat-raised-button color="primary" (click)="addProduct()" class="action-btn add-btn">
+                  <mat-icon>add</mat-icon>
+                  {{ 'SHOP_PAGE.PRODUCTS.CREATE_BUTTON' | translate }}
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="responsive_table">
+            <table mat-table [dataSource]="productsDataSource" matSort #productsSort="matSort"
+              class="mat-cell advance-table">
+              <ng-container matColumnDef="product_id">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'SHOP_PAGE.PRODUCTS.TABLE.PRODUCT_ID' |
+                  translate }}</th>
+                <td mat-cell *matCellDef="let product">{{product.product_id}}</td>
+              </ng-container>
+              <ng-container matColumnDef="product_name">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'SHOP_PAGE.PRODUCTS.TABLE.PRODUCT_NAME' |
+                  translate }}</th>
+                <td mat-cell *matCellDef="let product">
+                  <a href="javascript:void(0)" (click)="editProduct(product)" class="product-link">
+                    {{product.product_name}}
+                  </a>
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="product_price">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'SHOP_PAGE.PRODUCTS.TABLE.PRICE' | translate }}
+                </th>
+                <td mat-cell *matCellDef="let product">{{product.product_price}}</td>
+              </ng-container>
+              <ng-container matColumnDef="total_stock_count">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'SHOP_PAGE.PRODUCTS.TABLE.TOTAL_STOCK' |
+                  translate }}</th>
+                <td mat-cell *matCellDef="let product">{{product.total_stock_count}}</td>
+              </ng-container>
+              <ng-container matColumnDef="stock_left_count">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'SHOP_PAGE.PRODUCTS.TABLE.STOCK_LEFT' |
+                  translate }}</th>
+                <td mat-cell *matCellDef="let product">{{product.stock_left_count}}</td>
+              </ng-container>
+              <ng-container matColumnDef="is_active">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'SHOP_PAGE.PRODUCTS.TABLE.ACTIVE' | translate
+                  }}</th>
+                <td mat-cell *matCellDef="let product" (click)="$event.stopPropagation()">
+                  <mat-slide-toggle color="primary" [checked]="product.is_active === 1"
+                    (change)="toggleProductStatus(product, $event.checked)" (click)="$event.stopPropagation()">
+                  </mat-slide-toggle>
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef>{{ 'SHOP_PAGE.PRODUCTS.TABLE.ACTIONS' | translate }}</th>
+                <td mat-cell *matCellDef="let product" (click)="$event.stopPropagation()">
+                  <button mat-icon-button color="accent" (click)="$event.stopPropagation(); editProduct(product)"
+                    class="tbl-action-btn" [matTooltip]="'SHOP_PAGE.TOOLTIPS.EDIT' | translate">
+                    <app-feather-icons [icon]="'edit'" [class]="'tbl-fav-edit'"></app-feather-icons>
+                  </button>
+                  <button mat-icon-button color="accent" (click)="$event.stopPropagation(); deleteProduct(product)"
+                    class="tbl-action-btn" [matTooltip]="'SHOP_PAGE.TOOLTIPS.DELETE' | translate">
+                    <app-feather-icons [icon]="'trash-2'" [class]="'tbl-fav-delete'"></app-feather-icons>
+                  </button>
+                </td>
+              </ng-container>
+              <tr mat-header-row *matHeaderRowDef="productsDisplayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: productsDisplayedColumns;" (click)="editProduct(row)"
+                style="cursor: pointer;"></tr>
+            </table>
+            @if (isLoading) {
+            <div class="tbl-spinner">
+              <mat-progress-spinner color="primary" [diameter]="40" mode="indeterminate">
+              </mat-progress-spinner>
+            </div>
+            }
+          </div>
+          <mat-paginator #productsPaginator [pageSizeOptions]="[5, 10, 25, 100]"></mat-paginator>
+        </div>
+      </mat-tab>
+      <mat-tab [label]="'SHOP_PAGE.TABS.ORDERS' | translate">
+        <div class="mt-4">
+          <div class="materialTableHeader">
+            <div class="left">
+              <ul class="header-buttons-left ms-0">
+                <li class="tbl-title">
+                  <h2>{{ 'SHOP_PAGE.ORDERS.TITLE' | translate }}</h2>
+                </li>
+                <li class="tbl-search-box">
+                  <label for="orders-search-input"><i class="material-icons search-icon">search</i></label>
+                  <input id="orders-search-input" [placeholder]="'SHOP_PAGE.ORDERS.SEARCH_PLACEHOLDER' | translate"
+                    type="text" (keyup)="applyOrdersFilter($event)" class="browser-default search-field"
+                    [attr.aria-label]="'SHOP_PAGE.ORDERS.SEARCH_PLACEHOLDER' | translate">
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="responsive_table">
+            <table mat-table [dataSource]="ordersDataSource" matSort #ordersSort="matSort"
+              class="mat-cell advance-table">
+              <ng-container matColumnDef="order_id">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'SHOP_PAGE.ORDERS.TABLE.ORDER_ID' | translate
+                  }}</th>
+                <td mat-cell *matCellDef="let order">{{order.order_id}}</td>
+              </ng-container>
+              <ng-container matColumnDef="product_name">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'SHOP_PAGE.ORDERS.TABLE.PRODUCT_NAME' |
+                  translate }}</th>
+                <td mat-cell *matCellDef="let order">{{order.product_name}}</td>
+              </ng-container>
+              <ng-container matColumnDef="ordered_by">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'SHOP_PAGE.ORDERS.TABLE.ORDERED_BY' | translate
+                  }}</th>
+                <td mat-cell *matCellDef="let order">{{order.ordered_by}}</td>
+              </ng-container>
+              <ng-container matColumnDef="order_price">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'SHOP_PAGE.ORDERS.TABLE.PRICE' | translate }}
+                </th>
+                <td mat-cell *matCellDef="let order">{{order.order_price}}</td>
+              </ng-container>
+              <ng-container matColumnDef="order_status">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'SHOP_PAGE.ORDERS.TABLE.STATUS' | translate }}
+                </th>
+                <td mat-cell *matCellDef="let order">{{ getOrderStatusText(order.order_status) }}</td>
+              </ng-container>
+              <ng-container matColumnDef="creation_datetime">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'SHOP_PAGE.ORDERS.TABLE.DATE' | translate }}
+                </th>
+                <td mat-cell *matCellDef="let order">{{order.creation_datetime | date:'EEE dd MMM yyyy'}}</td>
+              </ng-container>
+              <ng-container matColumnDef="order_actions">
+                <th mat-header-cell *matHeaderCellDef>{{ 'SHOP_PAGE.ORDERS.TABLE.ACTIONS' | translate }}</th>
+                <td mat-cell *matCellDef="let order" (click)="$event.stopPropagation()">
+                  <button mat-icon-button color="accent" (click)="$event.stopPropagation(); deleteOrder(order)"
+                    class="tbl-action-btn" [matTooltip]="'SHOP_PAGE.TOOLTIPS.DELETE' | translate">
+                    <app-feather-icons [icon]="'trash-2'" [class]="'tbl-fav-delete'"></app-feather-icons>
+                  </button>
+                </td>
+              </ng-container>
+              <tr mat-header-row *matHeaderRowDef="ordersDisplayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: ordersDisplayedColumns;"></tr>
+            </table>
+            @if (isLoading) {
+            <div class="tbl-spinner">
+              <mat-progress-spinner color="primary" [diameter]="40" mode="indeterminate">
+              </mat-progress-spinner>
+            </div>
+            }
+          </div>
+          <mat-paginator #ordersPaginator [pageSizeOptions]="[5, 10, 25, 100]"></mat-paginator>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</section>

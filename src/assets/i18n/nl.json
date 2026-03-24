@@ -1,0 +1,2084 @@
+{
+  "LOGIN": {
+    "TITLE": "Welkom bij Smart"
+  },
+  "MENUITEMS": {
+    "MAIN": {
+      "TEXT": "Inhoud",
+      "USERS": "Gebruikers",
+      "CONFIGURATION": "Configuratie"
+    },
+    "FROUNT-OFFICE": {
+      "TEXT": "Frontoffice",
+      "MENU": {
+        "ADMISSION": "Toelatingsaanvraag",
+        "VISITORS": "Bezoekersboek",
+        "COMPLAINTS": "Klachten"
+      }
+    },
+    "DASHBOARD": {
+      "TEXT": "Dashboard",
+      "MENU": {
+        "DASHBOARD1": "Dashboard",
+        "DASHBOARD2": "Dashboard 2",
+        "TEACHER-DASHBOARD": "Docenten-dashboard",
+        "STUDENT-DASHBOARD": "Studenten-dashboard"
+      }
+    },
+    "NEWS": {
+      "TEXT": "Nieuws",
+      "MENU": {
+        "ALL-NEWS": "Nieuws",
+        "ADD-NEWS": "Nieuws toevoegen",
+        "EDIT-NEWS": "Nieuws bewerken",
+        "NEWS-STATUS": "Nieuwsstatus"
+      }
+    },
+    "POLLS": {
+      "TEXT": "Peilingen",
+      "MENU": {
+        "ALL-POLLS": "Alle peilingen",
+        "ADD-POLL": "Peiling toevoegen",
+        "EDIT-POLL": "Peiling bewerken",
+        "POLL-STATUS": "Peilingstatus"
+      }
+    },
+    "QUIZ": {
+      "TEXT": "Quiz",
+      "MENU": {
+        "ALL-QUIZZES": "Quizzen",
+        "ADD-QUIZ": "Quiz toevoegen",
+        "EDIT-QUIZ": "Quiz bewerken",
+        "QUIZ-STATUS": "Quizstatus"
+      }
+    },
+    "DAILY-DASHBOARD": {
+      "TEXT": "Dagelijks dashboard",
+      "MENU": {
+        "ALL-DAILY-DASHBOARD": "Dagelijks dashboard",
+        "ADD-DAILY-DASHBOARD": "Dagelijks dashboard toevoegen",
+        "EDIT-DAILY-DASHBOARD": "Dagelijks dashboard bewerken",
+        "DAILY-DASHBOARD-STATUS": "Status dagelijks dashboard"
+      }
+    },
+    "LEARN": {
+      "TEXT": "Leren",
+      "MENU": {
+        "ALL-LEARN": "Leren",
+        "ADD-LEARN": "Leren toevoegen",
+        "EDIT-LEARN": "Leren bewerken",
+        "LEARN-STATUS": "Leerstatus"
+      }
+    },
+    "PORTAL": {
+      "TEXT": "Portaal",
+      "MENU": {
+        "ALL-PORTAL": "Portaal",
+        "ADD-PORTAL": "Portaal toevoegen",
+        "EDIT-PORTAL": "Portaal bewerken",
+        "PORTAL-STATUS": "Portaalstatus"
+      }
+    },
+    "IDEA-GENERATOR": {
+      "TEXT": "Ideeëngenerator",
+      "MENU": {
+        "ALL-IDEA-GENERATOR": "Ideeëngenerator",
+        "ADD-IDEA-GENERATOR": "Ideeëngenerator toevoegen",
+        "EDIT-IDEA-GENERATOR": "Ideeëngenerator bewerken",
+        "IDEA-GENERATOR-STATUS": "Status ideeëngenerator"
+      }
+    },
+    "PRIKBORD": {
+      "TEXT": "Prikbord",
+      "MENU": {
+        "ALL-PRIKBORD": "Prikbord",
+        "ADD-PRIKBORD": "Prikbord toevoegen",
+        "EDIT-PRIKBORD": "Prikbord bewerken",
+        "PRIKBORD-STATUS": "Prikbordstatus"
+      }
+    },
+    "QUESTION-FACTORY": {
+      "TEXT": "Vragenfabriek",
+      "MENU": {
+        "ALL-QUESTION-FACTORY": "Vragenfabriek",
+        "ADD-QUESTION-FACTORY": "Vragenfabriek toevoegen",
+        "EDIT-QUESTION-FACTORY": "Vragenfabriek bewerken",
+        "QUESTION-FACTORY-STATUS": "Vragenfabriekstatus"
+      }
+    },
+    "SHOP": {
+      "TEXT": "Winkel",
+      "MENU": {
+        "ALL-SHOP": "Winkel",
+        "ADD-SHOP": "Winkel toevoegen",
+        "EDIT-SHOP": "Winkel bewerken",
+        "SHOP-STATUS": "Winkelstatus"
+      }
+    },
+    "DOCUMENTS": {
+      "TEXT": "Documenten",
+      "MENU": {
+        "ALL-DOCUMENTS": "Documenten",
+        "ADD-DOCUMENTS": "Documenten toevoegen",
+        "EDIT-DOCUMENTS": "Documenten bewerken",
+        "DOCUMENTS-STATUS": "Documentenstatus"
+      }
+    },
+    "SEND-PUSH-NOTIFICATION": {
+      "TEXT": "Pushmelding verzenden",
+      "MENU": {
+        "ALL-SEND-PUSH-NOTIFICATION": "Pushmeldingen",
+        "ADD-SEND-PUSH-NOTIFICATION": "Pushmelding toevoegen",
+        "EDIT-SEND-PUSH-NOTIFICATION": "Pushmelding bewerken",
+        "SEND-PUSH-NOTIFICATION-STATUS": "Pushmeldingstatus"
+      }
+    },
+    "USERS": {
+      "TEXT": "Gebruikers",
+      "MENU": {
+        "ALL-USERS": "Gebruikers",
+        "ADD-USERS": "Gebruiker toevoegen",
+        "EDIT-USERS": "Gebruiker bewerken",
+        "USERS-STATUS": "Gebruikersstatus"
+      }
+    },
+    "FEATURES": {
+      "TEXT": "Functies",
+      "MENU": {
+        "ALL-FEATURES": "Functies",
+        "ADD-FEATURES": "Functie toevoegen",
+        "EDIT-FEATURES": "Functie bewerken",
+        "FEATURES-STATUS": "Functiestatus"
+      }
+    },
+    "ORGANISATION": {
+      "TEXT": "Organisatie",
+      "MENU": {
+        "ALL-ORGANISATION": "Organisatie",
+        "ADD-ORGANISATION": "Organisatie toevoegen",
+        "EDIT-ORGANISATION": "Organisatie bewerken",
+        "ORGANISATION-STATUS": "Organisatiestatus"
+      }
+    },
+    "IDEA-CATEGORY": {
+      "TEXT": "Idee categorie",
+      "MENU": {
+        "ALL-IDEA-CATEGORY": "Idee categorie",
+        "ADD-IDEA-CATEGORY": "Idee categorie toevoegen",
+        "EDIT-IDEA-CATEGORY": "Idee categorie bewerken",
+        "IDEA-CATEGORY-STATUS": "Status idee categorie"
+      }
+    },
+    "KNOWLEDGE-AREAS": {
+      "TEXT": "Kennisgebieden",
+      "MENU": {
+        "ALL-KNOWLEDGE-AREAS": "Kennisgebieden",
+        "ADD-KNOWLEDGE-AREAS": "Kennisgebied toevoegen",
+        "EDIT-KNOWLEDGE-AREAS": "Kennisgebied bewerken",
+        "KNOWLEDGE-AREAS-STATUS": "Kennisgebiedstatus"
+      }
+    },
+    "TAGS": {
+      "TEXT": "Tags",
+      "MENU": {
+        "ALL-TAGS": "Tags",
+        "ADD-TAGS": "Tag toevoegen",
+        "EDIT-TAGS": "Tag bewerken",
+        "TAGS-STATUS": "Tagstatus"
+      }
+    },
+    "QUIZ-CATEGORIES": {
+      "TEXT": "Quizcategorieën",
+      "MENU": {
+        "ALL-QUIZ-CATEGORIES": "Quizcategorieën",
+        "ADD-QUIZ-CATEGORIES": "Quizcategorie toevoegen",
+        "EDIT-QUIZ-CATEGORIES": "Quizcategorie bewerken",
+        "QUIZ-CATEGORIES-STATUS": "Quizcategorie status"
+      }
+    },
+    "KUDOS": {
+      "TEXT": "Kudos",
+      "MENU": {
+        "ALL-KUDOS": "Kudos",
+        "ADD-KUDOS": "Kudos toevoegen",
+        "EDIT-KUDOS": "Kudos bewerken",
+        "KUDOS-STATUS": "Kudosstatus"
+      }
+    },
+    "PROFILE": {
+      "TEXT": "Profiel",
+      "MENU": {
+        "ALL-PROFILE": "Profiel",
+        "ADD-PROFILE": "Profiel toevoegen",
+        "EDIT-PROFILE": "Profiel bewerken",
+        "PROFILE-STATUS": "Profielstatus"
+      }
+    },
+    "APPS": {
+      "TEXT": "Apps"
+    },
+    "CALENDAR": {
+      "TEXT": "Kalender"
+    },
+    "TASK": {
+      "TEXT": "Taak"
+    },
+    "CONTACTS": {
+      "TEXT": "Contacten"
+    }
+  },
+  "TABLE": {
+    "SHOW_HIDE": "Kolommen tonen/verbergen"
+  },
+  "NEWS_PAGE": {
+    "TITLE": "Alle nieuwsberichten",
+    "SEARCH_PLACEHOLDER": "Zoeken",
+    "NO_RESULTS": "Geen resultaten",
+    "TABLE": {
+      "SELECT": "Selecteren",
+      "IMAGE": "Afbeelding",
+      "TITLE": "Titel",
+      "AUTHOR": "Auteur",
+      "LIKE_COUNT": "Aantal likes",
+      "COMMENT_COUNT": "Aantal reacties",
+      "CONTENT_READ_BY": "Inhoud gelezen door",
+      "DATE": "Datum",
+      "ACTIONS": "Acties"
+    },
+    "TOOLTIPS": {
+      "DELETE": "Verwijderen",
+      "ADD": "Toevoegen",
+      "REFRESH": "Vernieuwen",
+      "EXPORT": "Exporteren naar Excel",
+      "TABLE_SHOW_HIDE": "Kolommen tonen/verbergen"
+    },
+    "CONTEXT_MENU": {
+      "ADD_RECORD": "Record toevoegen",
+      "EDIT_RECORD": "Record bewerken",
+      "DELETE_RECORD": "Record verwijderen",
+      "REFRESH_RECORD": "Record verversen",
+      "DISABLE": "Uitschakelen",
+      "NESTED_MENU": "Genest menu",
+      "ITEM_1": "Item 1",
+      "ITEM_2": "Item 2",
+      "ITEM_3": "Item 3"
+    }
+  },
+  "COMMON": {
+    "CLOSE": "Sluiten",
+    "ADD": "Toevoegen",
+    "DELETE": "Verwijderen",
+    "EDIT": "Bewerken",
+    "REFRESH": "Vernieuwen",
+    "VIEW_ALL": "Alles bekijken",
+    "ACTIONS": "Acties",
+    "YES": "Ja",
+    "NO": "Nee",
+    "ACTIVE": "Actief",
+    "INACTIVE": "Inactief",
+    "LOCKED": "Vergrendeld",
+    "CANCEL": "Annuleren",
+    "NONE": "Geen",
+    "ADMIN": "Beheerder",
+    "OK": "OK"
+  },
+  "NEWS_FORM": {
+    "ADD": {
+      "PAGE_TITLE": "Nieuws toevoegen"
+    },
+    "EDIT": {
+      "PAGE_TITLE": "Nieuws bewerken"
+    },
+    "CARD_TITLE": "Nieuws",
+    "TABS": {
+      "TITLE": "Titel",
+      "CONTENT": "Inhoud",
+      "IMAGE": "Afbeelding",
+      "USERS": "Gebruikers",
+      "ATTACHMENTS": "Bijlagen",
+      "SETTINGS": "Opties"
+    },
+    "FIELDS": {
+      "TITLE": "Titel",
+      "SUBTITLE": "Subtitel",
+      "AUTHOR": "Auteur",
+      "ASSIGN_BASED_ON": "Toewijzen aan gebruikers op basis van",
+      "DEPARTMENTS": "Afdelingen",
+      "ROLES": "Rollen",
+      "ALL_DEPARTMENTS": "Alle afdelingen",
+      "ALL_ROLES": "Alle rollen",
+      "UPLOAD_IMAGE": "Afbeelding uploaden",
+      "ATTACH_FILES": "Bestanden toevoegen",
+      "PUBLISH_DATE": "Publicatiedatum"
+    },
+    "USERS": {
+      "DEPARTMENTS": "Afdelingen",
+      "ROLES": "Rollen"
+    },
+    "SETTINGS": {
+      "PUSH": "Push",
+      "PUSH_YES": "Ja",
+      "PUSH_NO": "Nee",
+      "PUBLICATION_TIME": "Publicatietijd",
+      "PUBLICATION_DIRECT": "Direct",
+      "PUBLICATION_ON_DATE": "Op datum"
+    },
+    "ACTIONS": {
+      "CANCEL": "Annuleren",
+      "PUBLISH": "Publiceren",
+      "UPDATE": "Bijwerken"
+    },
+    "MESSAGES": {
+      "ADD_SUCCESS": "Nieuws is succesvol toegevoegd",
+      "ADD_ERROR": "Fout bij het toevoegen van nieuws",
+      "IMAGE_SIZE_EXCEEDED": "Max. bestandsgrootte overschreden, beperk tot 1MB.",
+      "PUBLISH_SUCCESS": "Succesvol gepubliceerd",
+      "PUBLISH_ERROR": "Niet gepubliceerd",
+      "UPDATE_SUCCESS": "Nieuws is succesvol bijgewerkt",
+      "UPDATE_ERROR": "Fout bij het bijwerken van nieuws",
+      "IMAGE_UPLOAD_SUCCESS": "Afbeelding succesvol geüpload",
+      "IMAGE_UPLOAD_ERROR": "Uploaden van afbeelding mislukt",
+      "FILE_UPLOAD_ERROR": "Uploaden van {{filename}} mislukt"
+    }
+  },
+  "POLLS_PAGE": {
+    "TITLE": "Alle peilingen",
+    "BREADCRUMB_TITLE": "Peilingen",
+    "SEARCH_PLACEHOLDER": "Zoeken",
+    "NO_RESULTS": "Geen resultaten",
+    "TABLE": {
+      "SELECT": "Selecteren",
+      "QUESTION": "Vraag",
+      "TYPE": "Type",
+      "DATE": "Datum",
+      "VOTES": "Aantal stemmen",
+      "ROLES": "Rollen",
+      "DEPARTMENTS": "Afdelingen",
+      "ACTIVE": "Actief",
+      "ACTIONS": "Acties"
+    },
+    "TOOLTIPS": {
+      "DELETE": "Verwijderen",
+      "ADD": "Toevoegen",
+      "REFRESH": "Vernieuwen",
+      "EXPORT": "Exporteren naar Excel",
+      "VIEW_VOTES": "Stemmen bekijken"
+    },
+    "ACTIONS": {
+      "EDIT": "Bewerken",
+      "DELETE": "Verwijderen"
+    },
+    "MESSAGES": {
+      "DELETE_SUCCESS": "{{count}} record(s) succesvol verwijderd.",
+      "DELETE_PARTIAL": "{{deleted}} record(s) verwijderd, {{failed}} mislukt.",
+      "DELETE_FAIL": "Verwijderen van {{count}} record(s) mislukt.",
+      "NO_OPTIONS": "Deze peiling heeft geen opties om weer te geven."
+    }
+  },
+  "POLL_FORM": {
+    "ADD": {
+      "PAGE_TITLE": "Peiling toevoegen"
+    },
+    "EDIT": {
+      "PAGE_TITLE": "Peiling bewerken"
+    },
+    "CARD_TITLE": "Peilingdetails",
+    "SUMMARY_TITLE": "Samenvatting",
+    "TABS": {
+      "SETUP": "Instellen",
+      "ANSWERS": "Antwoorden",
+      "USERS": "Gebruikers",
+      "STATUS": "Status"
+    },
+    "FIELDS": {
+      "QUESTION": "Vraag",
+      "TYPE": "Type",
+      "TYPE_TEXT": "Tekst",
+      "TYPE_PICTURE": "Afbeelding",
+      "ANSWERS": "Antwoorden",
+      "ANSWER": "Antwoord {{index}}",
+      "USERS_BASED_ON": "Toewijzen aan gebruikers op basis van",
+      "DEPARTMENTS": "Afdelingen",
+      "ROLES": "Rollen",
+      "ALL_DEPARTMENTS": "Alle afdelingen",
+      "ALL_ROLES": "Alle rollen",
+      "STATUS": "Status"
+    },
+    "SUMMARY": {
+      "QUESTION": "Vraag",
+      "TYPE": "Type",
+      "ANSWERS": "Antwoorden",
+      "AUDIENCE": "Doelgroep",
+      "STATUS": "Status",
+      "ALL_DEPARTMENTS": "Alle afdelingen",
+      "DEPARTMENTS_SELECTED": "Afdelingen geselecteerd: {{count}}",
+      "ALL_ROLES": "Alle rollen",
+      "ROLES_SELECTED": "Rollen geselecteerd: {{count}}",
+      "ALL_STAFF": "Alle medewerkers"
+    },
+    "STATUS": {
+      "ACTIVE": "Actief",
+      "INACTIVE": "Inactief",
+      "UPDATING": "Bezig met bijwerken..."
+    },
+    "ACTIONS": {
+      "CANCEL": "Annuleren",
+      "PUBLISH": "Publiceren",
+      "UPDATE": "Bijwerken"
+    },
+    "MESSAGES": {
+      "ANSWER_REQUIRED": "Antwoord {{index}} is verplicht",
+      "QUESTION_REQUIRED": "Vraag is verplicht",
+      "FORM_INVALID": "Vul alle verplichte velden correct in.",
+      "CREATE_SUCCESS": "Peiling is succesvol aangemaakt!",
+      "CREATE_ERROR": "Peiling aanmaken mislukt. Probeer het opnieuw.",
+      "UPDATE_SUCCESS": "Peiling is succesvol bijgewerkt!",
+      "UPDATE_ERROR": "Peiling bijwerken mislukt. Probeer het opnieuw."
+    }
+  },
+  "QUIZ_PAGE": {
+    "TITLE": "Alle quizzen",
+    "BREADCRUMB_TITLE": "Quiz",
+    "SEARCH_PLACEHOLDER": "Zoeken",
+    "NO_RESULTS": "Geen resultaten",
+    "LOADING": "Quizzen laden...",
+    "TABLE": {
+      "SELECT": "Selecteren",
+      "TYPE": "Type",
+      "QUESTION": "Vraag",
+      "KNOWLEDGE_AREA": "Kennisgebied",
+      "CATEGORY": "Categorie",
+      "DATE": "Datum",
+      "ACTIVE": "Actief",
+      "ACTIONS": "Acties"
+    },
+    "TOOLTIPS": {
+      "DELETE": "Verwijderen",
+      "ADD": "Toevoegen",
+      "REFRESH": "Vernieuwen",
+      "EXPORT": "Exporteren naar Excel"
+    },
+    "ACTIONS": {
+      "EDIT": "Bewerken",
+      "DELETE": "Verwijderen"
+    },
+    "MESSAGES": {
+      "DELETE_SUCCESS": "Quiz is succesvol verwijderd.",
+      "DELETE_ERROR": "Verwijderen van quiz mislukt."
+    }
+  },
+  "QUIZ_FORM": {
+    "ADD": {
+      "PAGE_TITLE": "Quiz toevoegen"
+    },
+    "EDIT": {
+      "PAGE_TITLE": "Quiz bewerken"
+    },
+    "CARD_TITLE": "Vraag",
+    "SUMMARY_TITLE": "Samenvatting",
+    "FIELDS": {
+      "QUESTION": "Quizvraag",
+      "KNOWLEDGE_AREA": "Kies kennisgebied",
+      "CATEGORY": "Kies categorie",
+      "QUESTION_TYPE": "Vraagtype",
+      "TYPE_TEXT": "Tekst",
+      "TYPE_PICTURE": "Afbeelding",
+      "ANSWERS_COUNT": "Antwoorden",
+      "ANSWERS_SECTION": "Antwoorden",
+      "CORRECT_ANSWER": "Juiste antwoord",
+      "WRONG_ANSWER": "Onjuist antwoord",
+      "WRONG_ANSWER_2": "Onjuist antwoord (2)",
+      "WRONG_ANSWER_3": "Onjuist antwoord (3)",
+      "EXPLANATION": "Uitleg",
+      "UPLOAD_IMAGE": "Afbeelding uploaden",
+      "ACTIVE": "Actief",
+      "STATUS": "Status"
+    },
+    "STATUS": {
+      "ACTIVE": "Actief",
+      "INACTIVE": "Inactief",
+      "UPDATING": "Bezig met bijwerken..."
+    },
+    "SUMMARY": {
+      "QUESTION": "Vraag",
+      "KNOWLEDGE_AREA": "Kennisgebied",
+      "CATEGORY": "Categorie",
+      "TYPE": "Type",
+      "IMAGE": "Afbeelding",
+      "ANSWERS": "Antwoorden",
+      "EXPLANATION": "Uitleg",
+      "STATUS": "Status",
+      "CORRECT_LABEL": "(Juist)"
+    },
+    "ACTIONS": {
+      "PUBLISH": "Publiceren",
+      "CANCEL": "Annuleren",
+      "UPDATE": "Bijwerken"
+    },
+    "MESSAGES": {
+      "QUESTION_REQUIRED": "Vraag is verplicht",
+      "FORM_INVALID": "Vul alle verplichte velden in",
+      "CREATE_SUCCESS": "Quiz is succesvol aangemaakt!",
+      "CREATE_ERROR": "Quiz aanmaken mislukt",
+      "UPDATE_SUCCESS": "Quiz is succesvol bijgewerkt",
+      "UPDATE_ERROR": "Quiz bijwerken mislukt",
+      "KNOWLEDGE_LOAD_ERROR": "Kennisgebieden laden mislukt",
+      "IMAGE_UPLOAD_SUCCESS": "Afbeelding succesvol geüpload!",
+      "IMAGE_UPLOAD_ERROR": "Uploaden van afbeelding mislukt"
+    }
+  },
+  "DASHBOARD_MAIN": {
+    "BREADCRUMB": {
+      "TITLE": "Dashboard",
+      "ACTIVE": "Binnenkort beschikbaar"
+    },
+    "COMING_SOON": {
+      "TITLE": "Binnenkort beschikbaar",
+      "DESCRIPTION": "We werken hard aan een geweldige dashboardervaring. Blijf op de hoogte voor spannende updates en nieuwe functies!",
+      "FEATURES": {
+        "ADVANCED_ANALYTICS": "Geavanceerde analyses",
+        "INTERACTIVE_DASHBOARD": "Interactief dashboard",
+        "REALTIME_INSIGHTS": "Realtime inzichten"
+      }
+    }
+  },
+  "DASHBOARD2": {
+    "BREADCRUMB": {
+      "TITLE": "Dashboard",
+      "ACTIVE": "Dashboard 2"
+    },
+    "CARDS": {
+      "TOTAL_STUDENTS": {
+        "TITLE": "Totaal aantal studenten",
+        "PERCENT": "18% hoger dan vorige maand"
+      },
+      "TOTAL_TEACHERS": {
+        "TITLE": "Totaal aantal docenten",
+        "PERCENT": "21% hoger dan vorige maand"
+      },
+      "AWARDS": {
+        "TITLE": "Prijzen",
+        "PERCENT": "37% hoger dan vorige maand"
+      },
+      "TOTAL_EARNING": {
+        "TITLE": "Totale opbrengst",
+        "PERCENT": "10% hoger dan vorige maand"
+      }
+    },
+    "REPORTS": {
+      "FEES_COLLECTION": "Rapport bijdragen",
+      "NEW_ADMISSION": "Rapport nieuwe inschrijvingen"
+    },
+    "CHARTS": {
+      "TEACHER_PERFORMANCE": "Docentprestaties",
+      "STUDENT_PERFORMANCE": "Grafiek studentprestaties",
+      "TEACHER_SERIES_1": "Docent 1",
+      "TEACHER_SERIES_2": "Docent 2",
+      "MONTH_LABEL": "Maand",
+      "PERCENT_SERIES": "Percentage"
+    },
+    "SECTIONS": {
+      "FEE_DETAILS": "Bijdragegegevens",
+      "UPCOMING_CLASS": "Aankomende les",
+      "PROFESSORS_LIST": "Docentenlijst",
+      "TOP_PERFORMER": "Toppresteerder"
+    },
+    "TABLES": {
+      "FEES": {
+        "STD_ID": "Student-ID",
+        "STUDENT_NAME": "Naam student",
+        "FEE_TYPE": "Type bijdrage",
+        "AMOUNT": "Bedrag",
+        "STATUS": "Status",
+        "ACTIONS": "Acties"
+      },
+      "PROFESSORS": {
+        "NAME": "Naam",
+        "DEPARTMENT": "Afdeling",
+        "GENDER": "Geslacht",
+        "DEGREE": "Diploma",
+        "EMAIL": "E-mail",
+        "MOBILE": "Mobiel",
+        "JOINING_DATE": "Startdatum",
+        "ACTIONS": "Acties"
+      }
+    },
+    "LINKS": {
+      "VIEW_ALL": "Alles bekijken"
+    }
+  },
+  "DAILY_DASHBOARD_FORM": {
+    "TITLE": "Dagelijks dashboard",
+    "BREADCRUMB": {
+      "HOME": "Home",
+      "DASHBOARD": "Dashboard",
+      "ACTIVE": "Dagelijkse data toevoegen"
+    },
+    "CARD_TITLE": "Dagelijkse dashboardgegevens toevoegen",
+    "FIELDS": {
+      "DATE": "Datum",
+      "ARRIVING": "Aankomende gasten",
+      "DEPARTING": "Vertrekkende gasten",
+      "TOTAL": "Totaal gasten",
+      "COUNTRY": "Land",
+      "COUNTRY_GUESTS": "Gasten per land"
+    },
+    "BUTTONS": {
+      "ADD_COUNTRY": "Land toevoegen",
+      "REMOVE_COUNTRY": "Land verwijderen",
+      "SAVE": "Opslaan",
+      "CANCEL": "Annuleren"
+    },
+    "MESSAGES": {
+      "LOAD_COUNTRIES_ERROR": "Landen laden mislukt",
+      "CREATE_SUCCESS": "Dagelijks dashboard is succesvol aangemaakt!",
+      "CREATE_ERROR": "Dagelijks dashboard aanmaken mislukt",
+      "FORM_INVALID": "Vul alle verplichte velden in"
+    }
+  },
+  "DAILY_DASHBOARD_PAGE": {
+    "TITLE": "Dagelijks dashboard",
+    "BREADCRUMB": {
+      "TITLE": "Dagelijks dashboard",
+      "HOME": "Home",
+      "ACTIVE": "Dagelijks dashboard"
+    },
+    "BUTTONS": {
+      "ADD": "Dagelijks dashboard toevoegen"
+    },
+    "TABLE": {
+      "DATE": "Datum",
+      "TOTAL_GUEST": "Totaal gasten",
+      "DEPARTING_GUEST": "Vertrekkende gasten",
+      "ARRIVING_GUEST": "Aankomende gasten",
+      "ACTIONS": "Acties"
+    },
+    "TOOLTIPS": {
+      "REFRESH": "Vernieuwen",
+      "EXPORT": "Exporteren naar Excel",
+      "EDIT": "Bewerken",
+      "DELETE": "Verwijderen"
+    },
+    "NO_RESULTS": "Geen resultaten gevonden.",
+    "MESSAGES": {
+      "LOAD_ERROR": "Fout bij het laden van dashboardgegevens",
+      "DELETE_CONFIRM": "Weet je zeker dat je dit dashboarditem wilt verwijderen?",
+      "DELETE_SUCCESS": "Dashboarditem is succesvol verwijderd",
+      "DELETE_ERROR": "Fout bij het verwijderen van het dashboarditem"
+    }
+  },
+  "LEARN_PAGE": {
+    "TITLE": "Leren",
+    "SEARCH_PLACEHOLDER": "Zoeken",
+    "BREADCRUMB": {
+      "TITLE": "Leren",
+      "ACTIVE": "Overzicht"
+    },
+    "BUTTONS": {
+      "CREATE_LEARN": "Leertraject aanmaken",
+      "CREATE_MODULE": "Module aanmaken",
+      "CREATE_LEVEL": "Level aanmaken"
+    },
+    "TABS": {
+      "LEARNS": "Leren",
+      "MODULES": "Modules",
+      "LEVELS": "Levels"
+    },
+    "TOOLTIPS": {
+      "REFRESH": "Vernieuwen",
+      "EXPORT": "Exporteren"
+    },
+    "LOADING": {
+      "LEARNS": "Leren laden...",
+      "MODULES": "Modules laden...",
+      "LEVELS": "Levels laden..."
+    },
+    "TABLE": {
+      "LEARN": {
+        "IMAGE_KA": "Afbeelding kennisgebied",
+        "NAME": "Naam",
+        "DESCRIPTION": "Beschrijving",
+        "KNOWLEDGE_AREA": "Kennisgebied",
+        "ORDER": "Volgorde",
+        "STATUS": "Status",
+        "CREATED_DATE": "Aanmaakdatum",
+        "ACTIONS": "Acties"
+      },
+      "MODULE": {
+        "ROW": "#",
+        "IMAGE": "Afbeelding",
+        "NAME": "Naam",
+        "DESCRIPTION": "Beschrijving",
+        "LEVELS": "Levels",
+        "TEST": "Toets",
+        "PASS_PERCENT": "Slagingspercentage",
+        "FEEDBACK": "Feedback",
+        "RESULTS": "Resultaten",
+        "STATUS": "Status",
+        "ACTIONS": "Acties"
+      },
+      "LEVEL": {
+        "NAME": "Naam",
+        "DESCRIPTION": "Beschrijving",
+        "MODULE": "Module",
+        "COURSE": "Cursus",
+        "ORDER": "Volgorde",
+        "STATUS": "Status",
+        "ACTIVE": "Actief",
+        "CREATED_DATE": "Aanmaakdatum",
+        "ACTIONS": "Acties"
+      }
+    },
+    "LEVEL": {
+      "SELECT_COURSE": "Kies cursus",
+      "SELECT_MODULE": "Kies module",
+      "TYPES": {
+        "INTRO": "Intro",
+        "LEVEL": "Level",
+        "BADGE": "Badge"
+      }
+    }
+  },
+  "LEARN_FORM": {
+    "ADD": {
+      "BREADCRUMB": {
+        "ROOT": "Leren",
+        "ACTIVE": "Leertraject aanmaken"
+      },
+      "CARD_TITLE": "Leertraject aanmaken"
+    },
+    "EDIT": {
+      "BREADCRUMB": {
+        "TITLE": "Leertraject bewerken",
+        "ACTIVE": "Leertraject bewerken"
+      },
+      "CARD_TITLE": "Leertraject bewerken"
+    },
+    "FIELDS": {
+      "COURSE_TITLE": "Cursustitel",
+      "COURSE_DESCRIPTION": "Cursusbeschrijving",
+      "KNOWLEDGE_AREA": "Selecteer kennisgebied",
+      "UPLOAD_IMAGE": "Afbeelding uploaden",
+      "SELECTED_IMAGE": "Gekozen",
+      "ACTIVE_LABEL": "Actief",
+      "LOCK_STATUS": "Vergrendelingsstatus",
+      "UNLOCKED": "Ontgrendeld",
+      "LOCKED": "Vergrendeld",
+      "POSITION": "Positie in mobiele app",
+      "POSITION_REQUIRED": "Positie is verplicht",
+      "POSITION_MIN": "Positie moet 0 of hoger zijn"
+    },
+    "ASSIGN": {
+      "BY_DEPARTMENTS": "Op afdelingen",
+      "BY_ROLES": "Op rollen",
+      "ALL_DEPARTMENTS": "Alle afdelingen",
+      "SELECT_DEPARTMENT": "Selecteer afdeling",
+      "ALL_ROLES": "Alle rollen",
+      "SELECT_ROLE": "Selecteer rol"
+    },
+    "TABS": {
+      "IMAGE": "Afbeelding",
+      "ASSIGN_USERS": "Gebruikers toewijzen",
+      "STATUS": "Status"
+    },
+    "ACTIONS": {
+      "PUBLISH": "Publiceren",
+      "CANCEL": "Annuleren",
+      "UPDATE": "Bijwerken",
+      "UPDATING": "Bezig met bijwerken..."
+    },
+    "SUMMARY": {
+      "TITLE": "Samenvatting",
+      "COURSE_TITLE": "Cursustitel",
+      "COURSE_DESCRIPTION": "Cursusbeschrijving",
+      "KNOWLEDGE_AREA": "Kennisgebied",
+      "IMAGE": "Afbeelding",
+      "NO_IMAGE": "Geen afbeelding geselecteerd",
+      "AUDIENCE": "Doelgroep",
+      "ALL_DEPARTMENTS": "Alle afdelingen",
+      "DEPARTMENTS_SELECTED": "Afdelingen geselecteerd: {{count}}",
+      "ALL_ROLES": "Alle rollen",
+      "ROLES_SELECTED": "Rollen geselecteerd: {{count}}",
+      "STATUS": "Status",
+      "LOCK_STATUS": "Vergrendelingsstatus",
+      "POSITION": "Positie in mobiele app"
+    },
+    "MESSAGES": {
+      "LOAD_KNOWLEDGE_ERROR": "Kennisgebieden laden mislukt",
+      "LOAD_DEPARTMENTS_ERROR": "Afdelingen laden mislukt",
+      "LOAD_ROLES_ERROR": "Rollen laden mislukt",
+      "CREATE_SUCCESS": "Leertraject is succesvol aangemaakt",
+      "CREATE_ERROR": "Leertraject aanmaken mislukt. Probeer het opnieuw.",
+      "UPDATE_SUCCESS": "Leertraject is succesvol bijgewerkt",
+      "UPDATE_ERROR": "Leertraject bijwerken mislukt. Probeer het opnieuw.",
+      "IMAGE_UPLOAD_SUCCESS": "Afbeelding succesvol geüpload",
+      "FORM_INVALID": "Vul alle verplichte velden in",
+      "MISSING_ID": "Cursus-ID ontbreekt",
+      "DATA_NOT_FOUND": "Cursusgegevens niet gevonden",
+      "LOAD_ERROR": "Cursusgegevens laden mislukt: {{error}}"
+    },
+    "LOADING": {
+      "EDIT": "Cursusgegevens laden..."
+    }
+  },
+  "MODULE_FORM": {
+    "PAGE_TITLE": "Module",
+    "BREADCRUMB": {
+      "ROOT": "Leren",
+      "ACTIVE": "Module aanmaken",
+      "EDIT_ACTIVE": "Module bewerken"
+    },
+    "ADD": {
+      "CARD_TITLE": "Module aanmaken"
+    },
+    "EDIT": {
+      "CARD_TITLE": "Module bewerken"
+    },
+    "FIELDS": {
+      "SELECT_LEARN": "Selecteer leertraject",
+      "TITLE": "Moduletitel",
+      "DESCRIPTION": "Modulebeschrijving",
+      "INTRO_LEVEL": "Introductieniveau",
+      "CONTENT_LEVELS": "Inhoudsniveaus",
+      "CLOSURE_LEVEL": "Afsluitend niveau",
+      "TOTAL_LEVELS": "Totaal niveaus",
+      "TEST_PASS": "Toets gehaald",
+      "SHOW_RESULTS": "Resultaten tonen",
+      "FEEDBACK_REQUIRED": "Feedback vereist"
+    },
+    "TABS": {
+      "LEVELS": "Niveaus",
+      "IMAGES": "Afbeeldingen",
+      "TEST": "Toetsinstellingen",
+      "STATUS": "Status"
+    },
+    "IMAGES": {
+      "MODULE_LABEL": "Moduleafbeelding toevoegen",
+      "MODULE_INFO": "Moduleafbeelding (.jpg)",
+      "BADGE_LABEL": "Badge-afbeelding toevoegen",
+      "BADGE_INFO": "Badge-afbeelding (.png, .svg)",
+      "UPLOAD_HINT": "Klik om te uploaden of sleep het bestand"
+    },
+    "ACTIONS": {
+      "PUBLISH": "Publiceren",
+      "CANCEL": "Annuleren",
+      "UPDATE": "Bijwerken"
+    },
+    "MESSAGES": {
+      "LOAD_COURSES_ERROR": "Fout bij het laden van leertrajecten",
+      "FORM_INVALID": "Vul alle verplichte velden in",
+      "SELECT_COURSE": "Selecteer een leertraject",
+      "CREATE_SUCCESS": "Module is succesvol aangemaakt",
+      "CREATE_ERROR": "Module aanmaken mislukt. Probeer het opnieuw.",
+      "MODULE_IMAGE_FORMAT": "Selecteer een JPG-afbeelding",
+      "MODULE_IMAGE_SUCCESS": "Moduleafbeelding is geüpload",
+      "BADGE_IMAGE_FORMAT": "Selecteer een PNG- of SVG-afbeelding",
+      "BADGE_IMAGE_SUCCESS": "Badge-afbeelding is geüpload",
+      "UPDATE_SUCCESS": "Module is succesvol bijgewerkt",
+      "UPDATE_ERROR": "Module bijwerken mislukt. Probeer het opnieuw.",
+      "DATA_NOT_FOUND": "Modulegegevens niet gevonden. Ga terug naar de lijst.",
+      "LOAD_ERROR": "Modulegegevens laden mislukt: {{error}}",
+      "MISSING_ID": "Module-ID ontbreekt",
+      "UPDATE_NOT_IMPLEMENTED": "Bijwerken wordt binnenkort beschikbaar"
+    }
+  },
+  "PORTAL_PAGE": {
+    "TITLE": "Portallijst",
+    "BREADCRUMB": {
+      "TITLE": "Portal",
+      "ROOT": "Portal",
+      "ACTIVE": "Lijst"
+    },
+    "SEARCH_PLACEHOLDER": "Portalen zoeken",
+    "TOOLTIPS": {
+      "ADD": "Portal toevoegen",
+      "REFRESH": "Vernieuwen",
+      "EXPORT": "Exporteren naar Excel"
+    },
+    "TABLE": {
+      "PORTAL_ICON": "Portalpictogram",
+      "PORTAL_NAME": "Portaalnaam",
+      "CREATED_DATE": "Aanmaakdatum",
+      "DESCRIPTION": "Beschrijving",
+      "PORTAL_TYPE": "Type portal",
+      "USER_ROLES": "Gebruikersrollen",
+      "DEPARTMENTS": "Afdelingen",
+      "ACTIVE": "Actief"
+    },
+    "TYPE": {
+      "APP": "App",
+      "WEBSITE": "Website"
+    },
+    "NO_RESULTS": "Geen resultaten gevonden.",
+    "MESSAGES": {
+      "DELETE_SUCCESS": "Portal succesvol verwijderd",
+      "DELETE_ERROR": "Portal verwijderen mislukt",
+      "BULK_DELETE_SUCCESS": "{{deleted}} portal(en) succesvol verwijderd",
+      "BULK_DELETE_PARTIAL": "{{deleted}} portal(en) verwijderd, {{failed}} mislukt",
+      "BULK_DELETE_ERROR": "Geselecteerde portals verwijderen mislukt",
+      "STATUS_UPDATE_SUCCESS": "Portalstatus succesvol bijgewerkt",
+      "STATUS_UPDATE_ERROR": "Portalstatus bijwerken mislukt. Probeer het opnieuw."
+    },
+    "DELETE_DIALOG": {
+      "TITLE": "Portal verwijderen",
+      "MESSAGE": "Weet je zeker dat je {{name}} wilt verwijderen?",
+      "DELETING": "Bezig met verwijderen..."
+    }
+  },
+  "PORTAL_FORM": {
+    "BREADCRUMB": {
+      "ROOT": "Portal",
+      "HOME": "Portal",
+      "ADD_ACTIVE": "Aanmaken",
+      "EDIT_ACTIVE": "Bewerken"
+    },
+    "ADD": {
+      "CARD_TITLE": "Portal aanmaken"
+    },
+    "EDIT": {
+      "CARD_TITLE": "Portal bewerken"
+    },
+    "FIELDS": {
+      "TITLE": "Portaaltitel",
+      "DESCRIPTION": "Portaalbeschrijving",
+      "TYPE": "Type",
+      "ANDROID_LINK": "Android-app link",
+      "IOS_LINK": "iOS-app link",
+      "WEBSITE_LINK": "Website-URL"
+    },
+    "TYPE": {
+      "APP": "App",
+      "WEBSITE": "Website"
+    },
+    "TABS": {
+      "SETUP": "Instellingen",
+      "IMAGE": "Afbeelding",
+      "USERS": "Gebruikers",
+      "STATUS": "Status"
+    },
+    "IMAGE": {
+      "HELPER": "Kies afbeelding - afm. 300 x 200px.",
+      "BROWSE": "Bladeren"
+    },
+    "USERS": {
+      "ASSIGN_LABEL": "Toewijzen aan gebruikers op basis van",
+      "DEPARTMENTS": "Afdelingen",
+      "ROLES": "Rollen",
+      "ALL_STAFF": "Alle medewerkers",
+      "ALL_DEPARTMENTS": "Alle afdelingen",
+      "ALL_ROLES": "Alle rollen"
+    },
+    "STATUS": {
+      "ACTIVE": "Actief"
+    },
+    "ACTIONS": {
+      "PUBLISH": "Publiceren",
+      "UPDATE": "Bijwerken"
+    },
+    "SUMMARY": {
+      "TITLE": "Overzicht",
+      "SETUP": "Instellingen",
+      "TYPE": "Type",
+      "LINKS": "Link(s)",
+      "USERS": "Gebruikers",
+      "STATUS": "Status",
+      "BASED_ON": "Gebaseerd op",
+      "ALL_DEPARTMENTS": "Alle afdelingen",
+      "ALL_ROLES": "Alle rollen",
+      "DEPARTMENTS_SELECTED": "Afdelingen geselecteerd: {{count}}",
+      "ROLES_SELECTED": "Rollen geselecteerd: {{count}}"
+    },
+    "MESSAGES": {
+      "FORM_INVALID": "Vul alle verplichte velden in.",
+      "CREATE_SUCCESS": "Portal succesvol aangemaakt",
+      "CREATE_ERROR": "Portal aanmaken mislukt. Probeer het opnieuw.",
+      "UPDATE_SUCCESS": "Portal succesvol bijgewerkt",
+      "UPDATE_ERROR": "Portal bijwerken mislukt. Probeer het opnieuw.",
+      "LOAD_DEPARTMENTS_ERROR": "Afdelingen laden mislukt",
+      "LOAD_ROLES_ERROR": "Rollen laden mislukt",
+      "LOAD_REFERENCE_ERROR": "Referentiegegevens laden mislukt.",
+      "LOAD_DETAIL_ERROR": "Portalgegevens laden mislukt.",
+      "NOT_FOUND": "Portal niet gevonden."
+    }
+  },
+  "IDEA_GENERATOR_PAGE": {
+    "TITLE": "Ideeëngenerator",
+    "BREADCRUMB": {
+      "TITLE": "Ideeëngenerator",
+      "HOME": "Home",
+      "ACTIVE": "Ideeëngenerator"
+    },
+    "SEARCH_PLACEHOLDER": "Zoeken",
+    "NO_RESULTS": "Geen resultaten gevonden.",
+    "FILTER": {
+      "STATUS": "Filteren op status",
+      "ALL": "Alles"
+    },
+    "STATUS": {
+      "RECENT": "Recent",
+      "APPROVED": "Goedgekeurd",
+      "IMPLEMENTED": "Geïmplementeerd",
+      "REJECTED": "Afgewezen",
+      "UNKNOWN": "Onbekend"
+    },
+    "TABLE": {
+      "IMAGE": "Afbeelding",
+      "TITLE": "Titel",
+      "DATE": "Datum",
+      "NAME": "Naam",
+      "DEPARTMENT": "Afdeling",
+      "VIEWS": "Weergaven",
+      "VOTES": "Stemmen",
+      "COMMENTS": "Reacties",
+      "STATUS": "Status",
+      "ACTIVE": "Actief",
+      "ACTIONS": "Acties"
+    },
+    "TOOLTIPS": {
+      "DELETE": "Verwijderen",
+      "REFRESH": "Vernieuwen"
+    },
+    "MESSAGES": {
+      "DELETE_CONFIRM": "Weet je zeker dat je dit idee wilt verwijderen?",
+      "DELETE_SUCCESS": "Idee succesvol verwijderd",
+      "DELETE_ERROR": "Verwijderen van idee mislukt. Probeer het opnieuw.",
+      "STATUS_UPDATE_SUCCESS": "Ideestatus succesvol bijgewerkt",
+      "STATUS_UPDATE_ERROR": "Ideestatus bijwerken mislukt. Probeer het opnieuw."
+    }
+  },
+  "PRIKBORD_PAGE": {
+    "TITLE": "Alle prikbordberichten",
+    "BREADCRUMB": {
+      "TITLE": "Prikbord",
+      "ACTIVE": "Prikbordlijst"
+    },
+    "SEARCH_PLACEHOLDER": "Zoeken",
+    "NO_RESULTS": "Geen resultaten",
+    "LOADING": "Prikbordberichten laden...",
+    "TABLE": {
+      "IMAGE": "Afbeelding",
+      "TITLE": "Titel",
+      "DETAILS": "Details",
+      "DATE": "Datum",
+      "USER": "Gebruiker",
+      "VIEWS": "Weergaven",
+      "LIKES": "Likes",
+      "COMMENTS": "Reacties",
+      "OPEN": "Open",
+      "ACTIONS": "Acties"
+    },
+    "TOOLTIPS": {
+      "DELETE": "Verwijderen",
+      "REFRESH": "Vernieuwen"
+    },
+    "MESSAGES": {
+      "DELETE_CONFIRM": "Weet je zeker dat je dit prikbord wilt verwijderen?",
+      "DELETE_SUCCESS": "Prikbord succesvol verwijderd",
+      "DELETE_ERROR": "Verwijderen van prikbord mislukt. Probeer het opnieuw.",
+      "STATUS_UPDATE_SUCCESS": "Prikbordstatus succesvol bijgewerkt",
+      "STATUS_UPDATE_ERROR": "Prikbordstatus bijwerken mislukt. Probeer het opnieuw."
+    }
+  },
+  "QUESTION_FACTORY_PAGE": {
+    "TITLE": "Vragenfabriek",
+    "BREADCRUMB": {
+      "TITLE": "Vragenfabriek",
+      "ACTIVE": "Lijst"
+    },
+    "SEARCH_PLACEHOLDER": "Zoeken",
+    "NO_RESULTS": "Geen resultaten",
+    "TABS": {
+      "APPROVED": "Goedgekeurd",
+      "PENDING": "In afwachting",
+      "REJECTED": "Afgewezen"
+    },
+    "TABLE": {
+      "SELECT": "Selecteren",
+      "QUESTION": "Vraag",
+      "KNOWLEDGE_AREA": "KA",
+      "CATEGORY": "Categorie",
+      "CREATOR": "Maker",
+      "ACTIONS": "Acties"
+    },
+    "TOOLTIPS": {
+      "DELETE": "Verwijderen",
+      "REFRESH": "Vernieuwen"
+    },
+    "CONTEXT_MENU": {
+      "EDIT_RECORD": "Record bewerken",
+      "DELETE_RECORD": "Record verwijderen",
+      "REFRESH_RECORD": "Record verversen",
+      "DISABLE": "Uitschakelen",
+      "NESTED_MENU": "Genest menu",
+      "ITEM_1": "Item 1",
+      "ITEM_2": "Item 2",
+      "ITEM_3": "Item 3"
+    },
+    "MESSAGES": {
+      "DELETE_CONFIRM": "Weet je zeker dat je deze vraag wilt verwijderen?",
+      "DELETE_SUCCESS": "Vraag succesvol verwijderd",
+      "DELETE_ERROR": "Verwijderen van vraag mislukt. Probeer het opnieuw.",
+      "BULK_DELETE_SUCCESS": "{{count}} record(s) succesvol verwijderd"
+    }
+  },
+  "SHOP_PAGE": {
+    "BREADCRUMB": {
+      "TITLE": "Winkel",
+      "ACTIVE": "Lijst"
+    },
+    "TABS": {
+      "PRODUCTS": "Producten",
+      "ORDERS": "Bestellingen"
+    },
+    "PRODUCTS": {
+      "TITLE": "Producten",
+      "SEARCH_PLACEHOLDER": "Zoek producten",
+      "CREATE_BUTTON": "Product aanmaken",
+      "TABLE": {
+        "PRODUCT_ID": "Product-ID",
+        "PRODUCT_NAME": "Productnaam",
+        "PRICE": "Prijs",
+        "TOTAL_STOCK": "Totaal voorraad",
+        "STOCK_LEFT": "Voorraad over",
+        "ACTIVE": "Actief",
+        "ACTIONS": "Acties"
+      }
+    },
+    "ORDERS": {
+      "TITLE": "Bestellingen",
+      "SEARCH_PLACEHOLDER": "Zoek bestellingen",
+      "TABLE": {
+        "ORDER_ID": "Bestelnummer",
+        "PRODUCT_NAME": "Productnaam",
+        "ORDERED_BY": "Besteld door",
+        "PRICE": "Prijs",
+        "STATUS": "Status",
+        "DATE": "Datum",
+        "ACTIONS": "Acties"
+      }
+    },
+    "ORDER_STATUS": {
+      "COMPLETED": "Voltooid",
+      "PENDING": "In afwachting"
+    },
+    "MESSAGES": {
+      "PRODUCT_UPDATE_SUCCESS": "Product succesvol bijgewerkt",
+      "PRODUCT_UPDATE_ERROR": "Product bijwerken mislukt",
+      "DELETE_PRODUCT_CONFIRM": "{{name}} verwijderen?",
+      "DELETE_PRODUCT_SUCCESS": "Product succesvol verwijderd",
+      "DELETE_PRODUCT_ERROR": "Product verwijderen mislukt",
+      "DELETE_ORDER_CONFIRM": "Bestelling #{{id}} verwijderen?",
+      "DELETE_ORDER_SUCCESS": "Bestelling succesvol verwijderd",
+      "DELETE_ORDER_ERROR": "Bestelling verwijderen mislukt"
+    }
+  },
+  "SHOP_FORM": {
+    "CARD_TITLE": "Productdetails",
+    "ADD": {
+      "BREADCRUMB": {
+        "TITLE": "Productdetails",
+        "ITEMS": "Winkel",
+        "ACTIVE": "Product toevoegen"
+      }
+    },
+    "EDIT": {
+      "BREADCRUMB": {
+        "TITLE": "Productdetails",
+        "ITEMS": "Winkel",
+        "ACTIVE": "Product bewerken"
+      }
+    },
+    "TABS": {
+      "DETAILS": "Details",
+      "SETTINGS": "Instellingen",
+      "STATUS": "Status"
+    },
+    "FIELDS": {
+      "PRODUCT_NAME": "Productnaam",
+      "PRODUCT_NAME_REQUIRED": "Productnaam is verplicht",
+      "PRODUCT_DESCRIPTION": "Productbeschrijving",
+      "IN_STOCK": "Op voorraad",
+      "STOCK_COUNT_REQUIRED": "Voorraadaantal is verplicht",
+      "STOCK_COUNT_MIN": "Voorraadaantal moet 0 of hoger zijn",
+      "COIN_PRICE": "Muntprijs",
+      "PRICE_REQUIRED": "Prijs is verplicht",
+      "PRICE_MIN": "Prijs moet 0 of hoger zijn",
+      "IMAGE_HELPER": "Kies afbeelding - Afm. 300 x 200px.",
+      "BROWSE": "Bladeren",
+      "GENERIC_PRODUCT": "Generiek product",
+      "STATUS": "Status"
+    },
+    "SUMMARY": {
+      "TITLE": "Samenvatting",
+      "PRODUCT_NAME": "Productnaam",
+      "DESCRIPTION": "Beschrijving",
+      "STOCK_COUNT": "Voorraadaantal",
+      "PRICE": "Prijs",
+      "COINS": "munten",
+      "GENERIC": "Generiek",
+      "STATUS": "Status",
+      "IMAGE": "Afbeelding"
+    },
+    "ACTIONS": {
+      "PUBLISH": "Publiceren",
+      "UPDATE": "Bijwerken"
+    },
+    "MESSAGES": {
+      "CREATE_SUCCESS": "Product succesvol aangemaakt!",
+      "CREATE_ERROR": "Product aanmaken mislukt. Probeer het opnieuw.",
+      "UPDATE_SUCCESS": "Product succesvol bijgewerkt!",
+      "UPDATE_ERROR": "Product bijwerken mislukt. Probeer het opnieuw.",
+      "FORM_INVALID": "Vul alle verplichte velden correct in.",
+      "IMAGE_UPLOAD_SUCCESS": "Afbeelding succesvol geüpload",
+      "IMAGE_UPLOAD_ERROR": "Afbeelding uploaden mislukt"
+    }
+  },
+  "DOCUMENTS_PAGE": {
+    "TITLE": "Alle documenten",
+    "BREADCRUMB": {
+      "TITLE": "Documentenlijst",
+      "ITEMS": "Documenten",
+      "ACTIVE": "Lijst"
+    },
+    "SEARCH_PLACEHOLDER": "Zoeken",
+    "CREATE_BUTTON": "+ Document aanmaken",
+    "NO_RESULTS": "Geen resultaten",
+    "TABLE": {
+      "SELECT": "Selecteren",
+      "DOCUMENT_TITLE": "Titel",
+      "DESCRIPTION": "Beschrijving",
+      "DATE": "Datum",
+      "ACTIONS": "Acties"
+    },
+    "TOOLTIPS": {
+      "DELETE": "Verwijderen",
+      "ADD": "Toevoegen",
+      "REFRESH": "Vernieuwen",
+      "EXPORT": "Xlsx downloaden"
+    },
+    "CONTEXT_MENU": {
+      "ADD_RECORD": "Record toevoegen",
+      "EDIT_RECORD": "Record bewerken",
+      "DELETE_RECORD": "Record verwijderen",
+      "REFRESH_RECORD": "Record verversen",
+      "DISABLE": "Uitschakelen",
+      "NESTED_MENU": "Genest menu",
+      "ITEM_1": "Item 1",
+      "ITEM_2": "Item 2",
+      "ITEM_3": "Item 3"
+    },
+    "MESSAGES": {
+      "DELETE_CONFIRM": "Weet je zeker dat je \"{{title}}\" wilt verwijderen?",
+      "DELETE_SUCCESS": "Document succesvol verwijderd!",
+      "DELETE_ERROR": "Verwijderen van document mislukt. Probeer het opnieuw."
+    }
+  },
+  "DOCUMENTS_FORM": {
+    "CARD_TITLE": "Document",
+    "ADD": {
+      "BREADCRUMB": {
+        "TITLE": "Document",
+        "ITEMS": "Documenten",
+        "ACTIVE": "Document aanmaken"
+      }
+    },
+    "EDIT": {
+      "BREADCRUMB": {
+        "TITLE": "Document",
+        "ITEMS": "Documenten",
+        "ACTIVE": "Document bewerken"
+      }
+    },
+    "TABS": {
+      "CONTENT": "Inhoud",
+      "USERS": "Gebruikers",
+      "STATUS": "Status"
+    },
+    "FIELDS": {
+      "DOCUMENT_TITLE": "Documenttitel",
+      "DOCUMENT_TITLE_REQUIRED": "Documenttitel is verplicht",
+      "DOCUMENT_DESCRIPTION": "Documentbeschrijving",
+      "DOCUMENT_DESCRIPTION_REQUIRED": "Documentbeschrijving is verplicht",
+      "TYPE": "Type",
+      "FILE": "Bestand",
+      "BROWSE": "Bladeren",
+      "CHOOSE_FILE": "Kies bestand",
+      "STATUS": "Status",
+      "STATUS_INFORMATION": "Informatie",
+      "STATUS_MANDATORY": "Verplicht",
+      "TAGS": "Tags",
+      "ASSIGN_BASED_ON": "Toewijzen aan gebruikers op basis van",
+      "DEPARTMENTS": "Afdelingen",
+      "ROLES": "Rollen",
+      "ALL_DEPARTMENTS": "Alle afdelingen",
+      "ALL_ROLES": "Alle rollen"
+    },
+    "SUMMARY": {
+      "TITLE": "Samenvatting",
+      "DETAILS": "Details",
+      "TITLE_LABEL": "Titel",
+      "DESCRIPTION": "Beschrijving",
+      "USERS": "Gebruikers",
+      "BASED_ON": "Gebaseerd op",
+      "ALL_DEPARTMENTS": "Alle afdelingen",
+      "DEPARTMENTS_SELECTED": "{{count}} afdeling(en) geselecteerd",
+      "ALL_ROLES": "Alle rollen",
+      "ROLES_SELECTED": "{{count}} rol(len) geselecteerd",
+      "CONTENT": "Inhoud",
+      "TYPE": "Type",
+      "FILENAME": "Bestandsnaam",
+      "STATUS": "Status",
+      "TAGS": "Tags"
+    },
+    "ACTIONS": {
+      "PUBLISH": "Publiceren",
+      "UPDATE": "Bijwerken"
+    },
+    "MESSAGES": {
+      "CREATE_SUCCESS": "Document succesvol aangemaakt!",
+      "CREATE_ERROR": "Fout bij het aanmaken van document",
+      "UPDATE_SUCCESS": "Document succesvol bijgewerkt!",
+      "UPDATE_ERROR": "Fout bij het bijwerken van document",
+      "FORM_INVALID": "Vul alle verplichte velden in.",
+      "FILE_UPLOAD_SUCCESS": "Bestand succesvol geüpload",
+      "FILE_UPLOAD_ERROR": "Bestand uploaden mislukt",
+      "WAIT_FOR_UPLOAD": "Wacht tot het bestand is geüpload"
+    }
+  },
+  "PUSH_NOTIFICATION_PAGE": {
+    "TITLE": "Pushmelding verzenden",
+    "BREADCRUMB": {
+      "TITLE": "Pushmelding verzenden",
+      "ACTIVE": "Pushmelding verzenden"
+    },
+    "TYPE": {
+      "GENERAL": "Algemeen",
+      "ALERT": "Waarschuwing",
+      "REMINDER": "Herinnering"
+    },
+    "SENDER": {
+      "ADMIN": "Beheerder",
+      "SYSTEM": "Systeem",
+      "HR_DEPARTMENT": "HR Afdeling"
+    },
+    "FIELDS": {
+      "TYPE": "Type",
+      "TITLE": "Titel",
+      "TITLE_PLACEHOLDER": "Pushmelding titel",
+      "SENDER": "Verzender",
+      "MESSAGE": "Bericht",
+      "MESSAGE_PLACEHOLDER": "Pushmelding bericht",
+      "ASSIGN_BASED_ON": "Toewijzen aan gebruikers op basis van",
+      "DEPARTMENTS": "Afdelingen",
+      "ROLES": "Rollen",
+      "ALL_DEPARTMENTS": "Alle afdelingen",
+      "ALL_ROLES": "Alle rollen",
+      "SELECT_DEPARTMENTS": "Selecteer afdelingen",
+      "SELECT_ROLES": "Selecteer rollen"
+    },
+    "ACTIONS": {
+      "SEND": "VERZENDEN"
+    }
+  },
+  "USERS_PAGE": {
+    "TITLE": "Gebruikers",
+    "BREADCRUMB": {
+      "ALL_USERS": "Alle gebruikers",
+      "USERS": "Gebruikers"
+    },
+    "BUTTONS": {
+      "CREATE_USER": "Gebruiker aanmaken",
+      "UPLOAD_USERS": "Gebruikers uploaden",
+      "CREATE_ROLE": "Rol aanmaken"
+    },
+    "SEARCH": "Zoeken",
+    "SEARCH_PLACEHOLDER": "Zoek op naam, e-mail, etc.",
+    "TABS": {
+      "USERS": "Gebruikers",
+      "NOT_ACTIVE": "Niet actief",
+      "ROLES": "Rollen",
+      "ROLES_CONTENT": "Inhoud voor rollen komt hier."
+    },
+    "TABLE": {
+      "FIRST_NAME": "Voornaam",
+      "LAST_NAME": "Achternaam",
+      "EMAIL": "E-mail",
+      "BU": "BU",
+      "DEPT": "Afdeling",
+      "ACTIVE": "Actief"
+    },
+    "TOOLTIPS": {
+      "EDIT_USER": "Gebruiker bewerken",
+      "DELETE_USER": "Gebruiker verwijderen"
+    },
+    "NO_USERS_FOUND": "Geen gebruikers gevonden",
+    "MESSAGES": {
+      "USER_ID_NOT_FOUND": "Gebruikers-ID niet gevonden",
+      "DELETE_SUCCESS": "Record succesvol verwijderd...!!!",
+      "DELETE_ERROR": "Verwijderen van record mislukt...!!!"
+    }
+  },
+  "USERS_FORM": {
+    "CARD_TITLE": "Gebruikersgegevens",
+    "LOADING_USER_DATA": "Gebruikersgegevens laden...",
+    "ADD": {
+      "BREADCRUMB": {
+        "TITLE": "Gebruiker toevoegen",
+        "ACTIVE": "Gebruiker toevoegen"
+      }
+    },
+    "EDIT": {
+      "BREADCRUMB": {
+        "TITLE": "Gebruiker bewerken",
+        "ACTIVE": "Gebruiker bewerken"
+      }
+    },
+    "FIELDS": {
+      "EMAIL_ADDRESS": "E-mailadres",
+      "FIRST_NAME": "Voornaam",
+      "LAST_NAME": "Achternaam",
+      "BUSINESS_UNIT": "Bedrijfseenheid",
+      "SELECT_BU": "Selecteer BU",
+      "DEPARTMENT": "Afdeling",
+      "SELECT_DEPARTMENT": "Selecteer afdeling",
+      "ROLES": "Rollen",
+      "SELECT_ROLE": "Selecteer rol(len)",
+      "COUNTRY": "Land",
+      "SELECT_COUNTRY": "Selecteer land",
+      "ACTIVE": "Actief"
+    },
+    "ACTIONS": {
+      "SAVE": "OPSLAAN",
+      "SAVING": "Opslaan...",
+      "UPDATE": "BIJWERKEN",
+      "UPDATING": "Bijwerken..."
+    },
+    "MESSAGES": {
+      "CREATE_ERROR": "Gebruiker aanmaken mislukt",
+      "UPDATE_SUCCESS": "Gebruiker succesvol bijgewerkt",
+      "UPDATE_ERROR": "Gebruiker bijwerken mislukt",
+      "FORM_INVALID": "Vul alle verplichte velden in",
+      "INVALID_USER_ID": "Ongeldig gebruikers-ID",
+      "LOAD_USER_ERROR": "Gebruikersgegevens laden mislukt",
+      "LOAD_BUSINESS_UNITS_ERROR": "Bedrijfseenheden laden mislukt",
+      "LOAD_DEPARTMENTS_ERROR": "Afdelingen laden mislukt",
+      "LOAD_ROLES_ERROR": "Rollen laden mislukt",
+      "LOAD_COUNTRIES_ERROR": "Landen laden mislukt",
+      "FIELD_REQUIRED": "{{field}} is verplicht",
+      "INVALID_EMAIL": "Voer een geldig e-mailadres in"
+    }
+  },
+  "USERS_DIALOG": {
+    "DELETE": {
+      "TITLE": "Weet je het zeker?",
+      "MESSAGE": "Weet je zeker dat je wilt verwijderen",
+      "CONFIRM_BUTTON": "Verwijderen"
+    },
+    "SUCCESS": {
+      "TITLE": "Succes",
+      "MESSAGE": "De nieuwe gebruiker is toegevoegd en een welkomst-e-mail is verzonden!"
+    }
+  },
+  "FEATURES_PAGE": {
+    "TITLE": "Functies",
+    "BREADCRUMB": {
+      "TITLE": "Functies",
+      "DASHBOARD": "Dashboard",
+      "ACTIVE": "Functies"
+    },
+    "MODULES": "Modules",
+    "SEARCH_MODULES": "Zoek modules",
+    "SEARCH": "Zoeken",
+    "SEARCH_PLACEHOLDER": "Zoeken",
+    "DESCRIPTION": "Bepaal de volgorde van de modules in de app door ze naar de juiste positie te slepen en neer te zetten.",
+    "LOADING": "Modules laden...",
+    "ACTIVE": "Actief",
+    "INACTIVE": "Inactief",
+    "EDIT_DIALOG": {
+      "NO_IMAGE": "Geen afbeelding",
+      "TITLE": "Aanpassen module details",
+      "LOADING": "Functiegegevens laden...",
+      "MODULE_BANNER": "Module banner",
+      "CHANGE": "Aanpassen",
+      "REMOVE": "Verwijderen",
+      "APP_NAME": "App naam",
+      "APP_NAME_REQUIRED": "App naam is verplicht",
+      "DESCRIPTION": "Beschrijving",
+      "CANCEL": "ANNULEREN",
+      "SAVE": "OPSLAAN",
+      "UPDATING": "Bijwerken..."
+    },
+    "ADD_PAGE": {
+      "TITLE": "Functie toevoegen",
+      "BREADCRUMB": {
+        "FEATURES": "Functies",
+        "ACTIVE": "Functie toevoegen"
+      },
+      "CARD_TITLE": "Nieuwe functie toevoegen",
+      "FEATURE_NAME": "Functienaam",
+      "FEATURE_NAME_PLACEHOLDER": "Voer functienaam in",
+      "FEATURE_NAME_REQUIRED": "Functienaam is verplicht",
+      "STATUS": "Status",
+      "STATUS_REQUIRED": "Status is verplicht",
+      "PRIORITY": "Prioriteit",
+      "PRIORITY_REQUIRED": "Prioriteit is verplicht",
+      "DESCRIPTION": "Beschrijving",
+      "DESCRIPTION_PLACEHOLDER": "Voer functiebeschrijving in",
+      "DESCRIPTION_REQUIRED": "Beschrijving is verplicht",
+      "SAVE_FEATURE": "Functie opslaan",
+      "CANCEL": "Annuleren",
+      "OPTIONS": {
+        "ACTIVE": "Actief",
+        "INACTIVE": "Inactief",
+        "PENDING": "In afwachting",
+        "LOW": "Laag",
+        "MEDIUM": "Gemiddeld",
+        "HIGH": "Hoog",
+        "CRITICAL": "Kritiek"
+      }
+    }
+  },
+  "ORGANISATION_PAGE": {
+    "TITLE": "Organisatie",
+    "BUTTONS": {
+      "CREATE_BU": "BU aanmaken",
+      "CREATE_DEPT": "Afdeling aanmaken"
+    },
+    "SEARCH": "Zoeken",
+    "SEARCH_PLACEHOLDER": "Zoeken...",
+    "LOADING": "Organisatiegegevens laden...",
+    "TABS": {
+      "BUSINESS_UNITS": "Bedrijfseenheden",
+      "DEPARTMENTS": "Afdelingen"
+    },
+    "TABLE": {
+      "NAME": "Naam",
+      "DESCRIPTION": "Beschrijving",
+      "BUSINESS_UNIT": "Bedrijfseenheid",
+      "ACTIVE": "Actief",
+      "ACTIONS": "Acties",
+      "DELETE": "Verwijderen",
+      "NO_BUSINESS_UNITS": "Geen bedrijfseenheden gevonden",
+      "NO_DEPARTMENTS": "Geen afdelingen gevonden"
+    },
+    "PAGINATION": {
+      "PAGE": "Pagina",
+      "OF": "van"
+    },
+    "ADD_ORGANISATION": {
+      "TITLE": "Organisatie toevoegen",
+      "BREADCRUMB": {
+        "TITLE": "Organisatie toevoegen",
+        "ITEMS": "Organisatie",
+        "ACTIVE": "Toevoegen"
+      },
+      "NAME": "Naam",
+      "NAME_REQUIRED": "Naam is verplicht",
+      "SUBMIT": "Verzenden",
+      "CANCEL": "Annuleren"
+    },
+    "EDIT_ORGANISATION": {
+      "TITLE": "Organisatie bewerken",
+      "BREADCRUMB": {
+        "TITLE": "Organisatie bewerken",
+        "ITEMS": "Organisatie",
+        "ACTIVE": "Bewerken"
+      },
+      "NAME": "Naam",
+      "NAME_REQUIRED": "Naam is verplicht",
+      "SUBMIT": "Verzenden",
+      "CANCEL": "Annuleren"
+    },
+    "ADD_BUSINESS_UNIT": {
+      "TITLE": "Bedrijfseenheid toevoegen",
+      "BREADCRUMB": {
+        "TITLE": "Bedrijfseenheid toevoegen",
+        "ITEMS": "Organisatie",
+        "ACTIVE": "Bedrijfseenheid toevoegen"
+      },
+      "NAME": "Naam",
+      "NAME_REQUIRED": "Naam is verplicht",
+      "ACTIVE": "Actief",
+      "SAVE": "Opslaan",
+      "CANCEL": "Annuleren"
+    },
+    "EDIT_BUSINESS_UNIT": {
+      "TITLE": "Bedrijfseenheid bewerken",
+      "LOADING": "Bedrijfseenheidgegevens laden...",
+      "NAME": "Bedrijfseenheid naam",
+      "NAME_REQUIRED": "Bedrijfseenheid naam is verplicht",
+      "ACTIVE_STATUS": "Actieve status",
+      "CANCEL": "Annuleren",
+      "UPDATE": "Bedrijfseenheid bijwerken",
+      "UPDATING": "Bijwerken..."
+    },
+    "ADD_DEPARTMENT": {
+      "TITLE": "Afdeling toevoegen",
+      "BREADCRUMB": {
+        "TITLE": "Afdeling toevoegen",
+        "ITEMS": "Organisatie",
+        "ACTIVE": "Afdeling toevoegen"
+      },
+      "NAME": "Naam",
+      "NAME_REQUIRED": "Naam is verplicht",
+      "BUSINESS_UNIT": "Bedrijfseenheid",
+      "ACTIVE": "Actief",
+      "SAVE": "Opslaan",
+      "CANCEL": "Annuleren"
+    },
+    "EDIT_DEPARTMENT": {
+      "TITLE": "Afdeling bewerken",
+      "LOADING": "Afdelinggegevens laden...",
+      "BUSINESS_UNIT": "Bedrijfseenheid",
+      "BUSINESS_UNIT_REQUIRED": "Bedrijfseenheid is verplicht",
+      "DEPARTMENT_NAME": "Afdeling naam",
+      "DEPARTMENT_NAME_REQUIRED": "Afdeling naam is verplicht",
+      "ACTIVE_STATUS": "Actieve status",
+      "CANCEL": "Annuleren",
+      "UPDATE": "Afdeling bijwerken",
+      "UPDATING": "Bijwerken..."
+    },
+    "DELETE_DIALOG": {
+      "TITLE": "Weet je het zeker?",
+      "DELETE": "Verwijderen",
+      "CANCEL": "Annuleren"
+    }
+  },
+  "IDEA_CATEGORY_PAGE": {
+    "TITLE": "Idee categorie",
+    "BUTTONS": {
+      "CREATE": "Idee categorie aanmaken"
+    },
+    "SEARCH": "Zoeken",
+    "SEARCH_PLACEHOLDER": "Zoek op naam...",
+    "LOADING": "Idee categorieën laden...",
+    "TABLE": {
+      "NAME": "Naam",
+      "ACTIVE": "Actief",
+      "ACTIONS": "Acties",
+      "DELETE": "Categorie verwijderen",
+      "NO_RESULTS": "Geen idee categorieën gevonden"
+    },
+    "PAGINATION": {
+      "PAGE": "Pagina",
+      "OF": "van"
+    },
+    "ADD": {
+      "TITLE": "Idee categorie toevoegen",
+      "BREADCRUMB": {
+        "TITLE": "Idee categorie toevoegen",
+        "ITEMS": "Idee categorie",
+        "ACTIVE": "Toevoegen"
+      },
+      "NAME": "Naam",
+      "NAME_REQUIRED": "Naam is verplicht",
+      "ACTIVE": "Actief",
+      "SAVE": "Opslaan",
+      "CANCEL": "Annuleren"
+    },
+    "EDIT": {
+      "TITLE": "Idee categorie bewerken",
+      "LOADING": "Idee categoriegegevens laden...",
+      "NAME": "Idee categorie naam",
+      "NAME_REQUIRED": "Idee categorie naam is verplicht",
+      "ACTIVE_STATUS": "Actieve status",
+      "CANCEL": "Annuleren",
+      "UPDATE": "Idee categorie bijwerken",
+      "UPDATING": "Bijwerken..."
+    },
+    "DELETE_DIALOG": {
+      "TITLE": "Weet je het zeker?",
+      "DELETE": "Verwijderen",
+      "CANCEL": "Annuleren"
+    }
+  },
+  "KNOWLEDGE_AREAS_PAGE": {
+    "TITLE": "Kennisgebieden",
+    "BUTTONS": {
+      "CREATE": "Kennisgebied aanmaken"
+    },
+    "SEARCH": "Zoeken",
+    "SEARCH_PLACEHOLDER": "Zoek op naam...",
+    "LOADING": "Kennisgebieden laden...",
+    "TABLE": {
+      "NAME": "Naam",
+      "ACTIVE": "Actief",
+      "UNLOCKED": "Ontgrendeld",
+      "SORT_ORDER": "Sorteervolgorde",
+      "CATEGORIES": "Categorieën",
+      "COURSES": "Cursussen",
+      "ACTIONS": "Acties",
+      "DELETE": "Kennisgebied verwijderen",
+      "NO_RESULTS": "Geen kennisgebieden gevonden"
+    },
+    "PAGINATION": {
+      "PAGE": "Pagina",
+      "OF": "van"
+    },
+    "ADD": {
+      "TITLE": "Kennisgebied toevoegen",
+      "BREADCRUMB": {
+        "TITLE": "Kennisgebied toevoegen",
+        "ITEMS": "Kennisgebieden",
+        "ACTIVE": "Toevoegen"
+      },
+      "NAME": "Naam",
+      "NAME_REQUIRED": "Naam is verplicht",
+      "ACTIVE": "Actief",
+      "LOCKED": "Vergrendeld",
+      "DESCRIPTION": "Beschrijving",
+      "DESCRIPTION_REQUIRED": "Beschrijving is verplicht",
+      "IMAGE": "Afbeelding",
+      "SAVE": "Opslaan",
+      "CANCEL": "Annuleren"
+    },
+    "EDIT": {
+      "TITLE": "Kennisgebied bewerken",
+      "LOADING": "Kennisgebiedgegevens laden...",
+      "NAME": "Kennisgebied naam",
+      "NAME_REQUIRED": "Kennisgebied naam is verplicht",
+      "DESCRIPTION": "Beschrijving",
+      "DESCRIPTION_REQUIRED": "Beschrijving is verplicht",
+      "SORT_ORDER": "Sorteervolgorde",
+      "SORT_ORDER_REQUIRED": "Sorteervolgorde is verplicht",
+      "SORT_ORDER_MIN": "Sorteervolgorde moet minimaal 1 zijn",
+      "ACTIVE_STATUS": "Actieve status",
+      "LOCKED_STATUS": "Vergrendelde status",
+      "NO_IMAGE": "Geen afbeelding",
+      "BANNER_ICON": "Banner icoon",
+      "CHANGE": "Aanpassen",
+      "REMOVE": "Verwijderen",
+      "CANCEL": "ANNULEREN",
+      "SAVE": "OPSLAAN",
+      "UPDATING": "Bijwerken..."
+    },
+    "DELETE_DIALOG": {
+      "TITLE": "Weet je het zeker?",
+      "DELETE": "Verwijderen",
+      "CANCEL": "Annuleren"
+    }
+  },
+  "TAGS_PAGE": {
+    "TITLE": "Tags",
+    "BUTTONS": {
+      "CREATE": "Tag aanmaken"
+    },
+    "SEARCH": "Zoeken",
+    "SEARCH_PLACEHOLDER": "Zoek op naam...",
+    "LOADING": "Tags laden...",
+    "TABLE": {
+      "IMAGE": "Afbeelding",
+      "NAME": "Naam",
+      "ACTIVE": "Actief",
+      "ACTIONS": "Acties",
+      "DELETE": "Tag verwijderen",
+      "NO_IMAGE": "Geen afbeelding",
+      "NO_RESULTS": "Geen tags gevonden"
+    },
+    "ADD": {
+      "TITLE": "Tag toevoegen",
+      "BREADCRUMB": {
+        "TITLE": "Tag toevoegen",
+        "ITEMS": "Tags",
+        "ACTIVE": "Toevoegen"
+      },
+      "NAME": "Naam",
+      "NAME_REQUIRED": "Naam is verplicht",
+      "ACTIVE": "Actief",
+      "IMAGE": "Afbeelding",
+      "SAVE": "Opslaan",
+      "CANCEL": "Annuleren"
+    },
+    "EDIT": {
+      "TITLE": "Tag bewerken",
+      "LOADING": "Taggegevens laden...",
+      "NAME": "Tag naam",
+      "NAME_REQUIRED": "Tag naam is verplicht",
+      "ACTIVE_STATUS": "Actieve status",
+      "NO_IMAGE": "Geen afbeelding",
+      "TAG_IMAGE": "Tag afbeelding",
+      "CHANGE": "Aanpassen",
+      "REMOVE": "Verwijderen",
+      "CANCEL": "ANNULEREN",
+      "SAVE": "OPSLAAN",
+      "UPDATING": "Bijwerken..."
+    },
+    "DELETE_DIALOG": {
+      "TITLE": "Weet je het zeker?",
+      "DELETE": "Verwijderen",
+      "CANCEL": "Annuleren"
+    }
+  },
+  "QUIZ_CATEGORIES_PAGE": {
+    "TITLE": "Quizcategorieën",
+    "BREADCRUMB": {
+      "TITLE": "Quizcategorieën",
+      "ACTIVE": "Lijst"
+    },
+    "BUTTONS": {
+      "CREATE": "Quizcategorie aanmaken"
+    },
+    "SEARCH": "Zoeken",
+    "SEARCH_PLACEHOLDER": "Zoek op naam...",
+    "LOADING": "Quizcategorieën laden...",
+    "TABLE": {
+      "IMAGE": "Afbeelding",
+      "NAME": "Naam",
+      "KNOWLEDGE_AREAS": "Kennisgebieden",
+      "ACTIVE": "Actief",
+      "ACTIONS": "Acties",
+      "DELETE": "Quizcategorie verwijderen",
+      "NO_IMAGE": "Geen afbeelding",
+      "NO_RESULTS": "Geen quizcategorieën gevonden"
+    },
+    "ADD": {
+      "TITLE": "Quizcategorie toevoegen",
+      "BREADCRUMB": {
+        "TITLE": "Quizcategorie toevoegen",
+        "ITEMS": "Quizcategorieën",
+        "ACTIVE": "Toevoegen"
+      },
+      "NAME": "Naam",
+      "NAME_REQUIRED": "Naam is verplicht",
+      "ACTIVE": "Actief",
+      "KNOWLEDGE_AREA": "Kennisgebied",
+      "SELECT_KNOWLEDGE_AREA": "Selecteer kennisgebied",
+      "KNOWLEDGE_AREA_REQUIRED": "Kennisgebied is verplicht",
+      "LOADING_KNOWLEDGE_AREAS": "Kennisgebieden laden...",
+      "IMAGE": "Afbeelding",
+      "SAVE": "Opslaan",
+      "CANCEL": "Annuleren"
+    },
+    "EDIT": {
+      "TITLE": "Quizcategorie bewerken",
+      "LOADING": "Quizcategoriegegevens laden...",
+      "NAME": "Quizcategorie naam",
+      "NAME_REQUIRED": "Quizcategorie naam is verplicht",
+      "KNOWLEDGE_AREAS": "Kennisgebieden",
+      "KNOWLEDGE_AREAS_REQUIRED": "Minstens één kennisgebied is verplicht",
+      "LOADING_KNOWLEDGE_AREAS": "Kennisgebieden laden...",
+      "ACTIVE_STATUS": "Actieve status",
+      "NO_IMAGE": "Geen afbeelding",
+      "BANNER_IMAGE": "Banner afbeelding",
+      "CHANGE": "Aanpassen",
+      "REMOVE": "Verwijderen",
+      "CANCEL": "ANNULEREN",
+      "SAVE": "OPSLAAN",
+      "UPDATING": "Bijwerken..."
+    },
+    "DELETE_DIALOG": {
+      "TITLE": "Weet je het zeker?",
+      "DELETE": "Verwijderen",
+      "CANCEL": "Annuleren"
+    }
+  },
+  "KUDOS_PAGE": {
+    "TITLE": "Kudos",
+    "BREADCRUMB": {
+      "TITLE": "Kudos",
+      "ACTIVE": "Lijst"
+    },
+    "BUTTONS": {
+      "ADD": "Kudo toevoegen"
+    },
+    "SEARCH": "Zoeken",
+    "SEARCH_PLACEHOLDER": "Zoek op naam of beschrijving...",
+    "LOADING": "Kudos laden...",
+    "TABLE": {
+      "IMAGE": "Afbeelding",
+      "NAME": "Naam",
+      "DESCRIPTION": "Beschrijving",
+      "TYPE": "Type",
+      "ACTIVE": "Actief",
+      "INACTIVE": "Inactief",
+      "ACTIONS": "Acties",
+      "EDIT": "Kudo bewerken",
+      "DELETE": "Kudo verwijderen",
+      "NO_IMAGE": "Geen afbeelding",
+      "NO_RESULTS": "Geen kudos gevonden"
+    },
+    "ADD": {
+      "TITLE": "Kudos toevoegen",
+      "BREADCRUMB": {
+        "TITLE": "Kudos toevoegen",
+        "ITEMS": "Kudos",
+        "ACTIVE": "Toevoegen"
+      },
+      "NAME": "Naam",
+      "NAME_REQUIRED": "Naam is verplicht",
+      "SUBMIT": "Verzenden",
+      "CANCEL": "Annuleren"
+    },
+    "EDIT": {
+      "TITLE": "Kudo bewerken",
+      "LOADING": "Kudogegevens laden...",
+      "NAME": "Kudo naam",
+      "NAME_REQUIRED": "Kudo naam is verplicht",
+      "SORT_ORDER": "Sorteervolgorde",
+      "SORT_ORDER_REQUIRED": "Sorteervolgorde is verplicht",
+      "SORT_ORDER_MIN": "Sorteervolgorde moet minimaal 1 zijn",
+      "NO_IMAGE": "Geen afbeelding",
+      "KUDO_ICON": "Kudo pictogram",
+      "CHANGE": "Aanpassen",
+      "REMOVE": "Verwijderen",
+      "CANCEL": "ANNULEREN",
+      "SAVE": "OPSLAAN",
+      "UPDATING": "Bijwerken..."
+    },
+    "DELETE_DIALOG": {
+      "TITLE": "Weet je het zeker?",
+      "DELETE": "Verwijderen",
+      "CANCEL": "Annuleren"
+    }
+  },
+  "PROFILE_PAGE": {
+    "TITLE": "Profiel",
+    "BREADCRUMB": {
+      "TITLE": "Profiel",
+      "ACTIVE": "Lijst"
+    },
+    "BUTTONS": {
+      "CREATE_EXPERTISE": "Expertise aanmaken",
+      "CREATE_QUALIFICATION": "Kwalificatie aanmaken",
+      "CREATE_CERTIFICATION": "Certificering aanmaken"
+    },
+    "TABS": {
+      "EXPERTISE": "Expertise",
+      "QUALIFICATION": "Kwalificatie",
+      "CERTIFICATION": "Certificering"
+    },
+    "SEARCH": "Zoeken",
+    "SEARCH_PLACEHOLDER": "Zoek op naam of beschrijving...",
+    "LOADING": {
+      "EXPERTISE": "Expertise laden...",
+      "QUALIFICATION": "Kwalificaties laden...",
+      "CERTIFICATION": "Certificeringen laden..."
+    },
+    "TABLE": {
+      "NAME": "Naam",
+      "DESCRIPTION": "Beschrijving",
+      "ACTIVE": "Actief",
+      "INACTIVE": "Inactief",
+      "ACTIONS": "Acties",
+      "EDIT_EXPERTISE": "Expertise bewerken",
+      "DELETE_EXPERTISE": "Expertise verwijderen",
+      "EDIT_QUALIFICATION": "Kwalificatie bewerken",
+      "DELETE_QUALIFICATION": "Kwalificatie verwijderen",
+      "EDIT_CERTIFICATION": "Certificering bewerken",
+      "DELETE_CERTIFICATION": "Certificering verwijderen",
+      "NO_EXPERTISE": "Geen expertise gevonden",
+      "NO_QUALIFICATION": "Geen kwalificaties gevonden",
+      "NO_CERTIFICATION": "Geen certificeringen gevonden"
+    },
+    "ADD_PROFILE": {
+      "TITLE": "Profiel toevoegen",
+      "BREADCRUMB": {
+        "TITLE": "Profiel toevoegen",
+        "ITEMS": "Profiel",
+        "ACTIVE": "Toevoegen"
+      },
+      "NAME": "Naam",
+      "NAME_REQUIRED": "Naam is verplicht",
+      "SUBMIT": "Verzenden",
+      "CANCEL": "Annuleren"
+    },
+    "EDIT_PROFILE": {
+      "TITLE": "Profiel bewerken",
+      "BREADCRUMB": {
+        "TITLE": "Profiel bewerken",
+        "ITEMS": "Profiel",
+        "ACTIVE": "Bewerken"
+      },
+      "NAME": "Naam",
+      "NAME_REQUIRED": "Naam is verplicht",
+      "SUBMIT": "Verzenden",
+      "CANCEL": "Annuleren"
+    },
+    "ADD_EXPERTISE": {
+      "TITLE": "Expertise toevoegen",
+      "BREADCRUMB": {
+        "TITLE": "Expertise toevoegen",
+        "ITEMS": "Profiel",
+        "ACTIVE": "Expertise toevoegen"
+      },
+      "NAME": "Naam",
+      "NAME_REQUIRED": "Naam is verplicht",
+      "DESCRIPTION": "Beschrijving",
+      "DESCRIPTION_REQUIRED": "Beschrijving is verplicht",
+      "ACTIVE": "Actief",
+      "SAVE": "Opslaan",
+      "CANCEL": "Annuleren"
+    },
+    "EDIT_EXPERTISE": {
+      "TITLE": "Expertise bewerken",
+      "LOADING": "Expertisegegevens laden...",
+      "NAME": "Expertise naam",
+      "NAME_REQUIRED": "Expertise naam is verplicht",
+      "DESCRIPTION": "Beschrijving",
+      "DESCRIPTION_REQUIRED": "Beschrijving is verplicht",
+      "ACTIVE_STATUS": "Actieve status",
+      "CANCEL": "ANNULEREN",
+      "SAVE": "OPSLAAN",
+      "UPDATING": "Bijwerken..."
+    },
+    "ADD_QUALIFICATION": {
+      "TITLE": "Kwalificatie toevoegen",
+      "BREADCRUMB": {
+        "TITLE": "Kwalificatie toevoegen",
+        "ITEMS": "Profiel",
+        "ACTIVE": "Kwalificatie toevoegen"
+      },
+      "NAME": "Naam",
+      "NAME_REQUIRED": "Naam is verplicht",
+      "DESCRIPTION": "Beschrijving",
+      "DESCRIPTION_REQUIRED": "Beschrijving is verplicht",
+      "ACTIVE": "Actief",
+      "SAVE": "Opslaan",
+      "CANCEL": "Annuleren"
+    },
+    "EDIT_QUALIFICATION": {
+      "TITLE": "Kwalificatie bewerken",
+      "LOADING": "Kwalificatiegegevens laden...",
+      "NAME": "Kwalificatie naam",
+      "NAME_REQUIRED": "Kwalificatie naam is verplicht",
+      "DESCRIPTION": "Beschrijving",
+      "DESCRIPTION_REQUIRED": "Beschrijving is verplicht",
+      "ACTIVE_STATUS": "Actieve status",
+      "CANCEL": "ANNULEREN",
+      "SAVE": "OPSLAAN",
+      "UPDATING": "Bijwerken..."
+    },
+    "ADD_CERTIFICATION": {
+      "TITLE": "Certificering toevoegen",
+      "BREADCRUMB": {
+        "TITLE": "Certificering toevoegen",
+        "ITEMS": "Profiel",
+        "ACTIVE": "Certificering toevoegen"
+      },
+      "NAME": "Naam",
+      "NAME_REQUIRED": "Naam is verplicht",
+      "DESCRIPTION": "Beschrijving",
+      "DESCRIPTION_REQUIRED": "Beschrijving is verplicht",
+      "ACTIVE": "Actief",
+      "SAVE": "Opslaan",
+      "CANCEL": "Annuleren"
+    },
+    "EDIT_CERTIFICATION": {
+      "TITLE": "Certificering bewerken",
+      "LOADING": "Certificeringsgegevens laden...",
+      "NAME": "Certificering naam",
+      "NAME_REQUIRED": "Certificering naam is verplicht",
+      "DESCRIPTION": "Beschrijving",
+      "DESCRIPTION_REQUIRED": "Beschrijving is verplicht",
+      "ACTIVE_STATUS": "Actieve status",
+      "CANCEL": "ANNULEREN",
+      "SAVE": "OPSLAAN",
+      "UPDATING": "Bijwerken..."
+    },
+    "DELETE_DIALOG": {
+      "TITLE": "Weet je het zeker?",
+      "DELETE": "Verwijderen",
+      "CANCEL": "Annuleren"
+    }
+  }
+}

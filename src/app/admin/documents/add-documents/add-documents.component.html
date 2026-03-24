@@ -1,0 +1,245 @@
+<section class="portal-create content">
+  <div class="portal-wrapper">
+    <div class="portal-header">
+      <app-breadcrumb
+        [title]="breadscrums[0].title"
+        [items]="breadscrums[0].items"
+        [active_item]="breadscrums[0].active"
+        [itemLinks]="breadscrums[0].itemLinks || []"
+        [activeItemLink]="breadscrums[0].activeItemLink || null"
+      ></app-breadcrumb>
+    </div>
+
+    <div class="portal-main">
+      <mat-card class="portal-card">
+        <mat-card-content>
+          <form [formGroup]="documentForm" (ngSubmit)="onPublish()" class="portal-form">
+            <div class="heading-row">
+              <h2>{{ 'DOCUMENTS_FORM.CARD_TITLE' | translate }}</h2>
+            </div>
+
+            <div class="basic-fields">
+              <div class="field-group">
+                <mat-form-field appearance="outline" class="portal-field">
+                  <mat-label>{{ 'DOCUMENTS_FORM.FIELDS.DOCUMENT_TITLE' | translate }}</mat-label>
+                  <input matInput formControlName="documentTitle" maxlength="150" />
+                  <mat-hint align="end">
+                    {{ documentForm.get('documentTitle')?.value?.length || 0 }}/150
+                  </mat-hint>
+                  <mat-error *ngIf="documentForm.get('documentTitle')?.hasError('required')">
+                    {{ 'DOCUMENTS_FORM.FIELDS.DOCUMENT_TITLE_REQUIRED' | translate }}
+                  </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="field-group">
+                <mat-form-field appearance="outline" class="portal-field">
+                  <mat-label>{{ 'DOCUMENTS_FORM.FIELDS.DOCUMENT_DESCRIPTION' | translate }}</mat-label>
+                  <input matInput formControlName="documentDescription" maxlength="150" />
+                  <mat-hint align="end">
+                    {{ documentForm.get('documentDescription')?.value?.length || 0 }}/150
+                  </mat-hint>
+                  <mat-error *ngIf="documentForm.get('documentDescription')?.hasError('required')">
+                    {{ 'DOCUMENTS_FORM.FIELDS.DOCUMENT_DESCRIPTION_REQUIRED' | translate }}
+                  </mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <mat-tab-group class="portal-tabs" animationDuration="0ms">
+              <mat-tab [label]="'DOCUMENTS_FORM.TABS.CONTENT' | translate">
+                <div class="tab-content">
+                  <div class="tab-row">
+                    <div class="tab-label">{{ 'DOCUMENTS_FORM.FIELDS.TYPE' | translate }}</div>
+                    <mat-radio-group formControlName="fileType" class="radio-group">
+                      <mat-radio-button value="PDF">PDF</mat-radio-button>
+                      <mat-radio-button value="PPT">PPT</mat-radio-button>
+                      <mat-radio-button value="DOC">DOC</mat-radio-button>
+                      <mat-radio-button value="EXCEL">EXCEL</mat-radio-button>
+                      <mat-radio-button value="MOVIE">MOVIE</mat-radio-button>
+                      <mat-radio-button value="YOUTUBE">YOUTUBE</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+
+                  <div class="tab-row">
+                    <div class="tab-label">{{ 'DOCUMENTS_FORM.FIELDS.FILE' | translate }}</div>
+                    <div class="upload-row">
+                      <input
+                        type="file"
+                        #fileInput
+                        (change)="onFileSelected($event)"
+                        hidden
+                      />
+                      <button type="button" mat-stroked-button (click)="fileInput.click()">
+                        {{ 'DOCUMENTS_FORM.FIELDS.BROWSE' | translate }}
+                      </button>
+                      <span class="file-name" *ngIf="selectedFileName">{{ selectedFileName }}</span>
+                      <span class="file-name" *ngIf="!selectedFileName">{{ 'DOCUMENTS_FORM.FIELDS.CHOOSE_FILE' | translate }}</span>
+                    </div>
+                  </div>
+
+                  <div class="tab-row">
+                    <div class="tab-label">{{ 'DOCUMENTS_FORM.FIELDS.STATUS' | translate }}</div>
+                    <mat-radio-group formControlName="documentStatus" class="radio-group">
+                      <mat-radio-button value="information">{{ 'DOCUMENTS_FORM.FIELDS.STATUS_INFORMATION' | translate }}</mat-radio-button>
+                      <mat-radio-button value="mandatory">{{ 'DOCUMENTS_FORM.FIELDS.STATUS_MANDATORY' | translate }}</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+
+                  <div class="tab-row">
+                    <mat-form-field appearance="outline" class="portal-field">
+                      <mat-label>{{ 'DOCUMENTS_FORM.FIELDS.TAGS' | translate }}</mat-label>
+                      <mat-select formControlName="tags" multiple>
+                        <mat-option
+                          *ngFor="let tag of tags"
+                          [value]="tag.document_tag_id || tag.id || tag"
+                        >
+                          {{ tag.document_tag_name || tag.tag_name || tag.name || tag }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </div>
+              </mat-tab>
+
+              <mat-tab [label]="'DOCUMENTS_FORM.TABS.USERS' | translate">
+                <div class="tab-content users-tab">
+                  <div class="tab-row assign-row">
+                    <div class="tab-label">{{ 'DOCUMENTS_FORM.FIELDS.ASSIGN_BASED_ON' | translate }}</div>
+                    <mat-radio-group
+                      class="radio-group"
+                      formControlName="assignBy"
+                      [attr.aria-label]="'DOCUMENTS_FORM.FIELDS.ASSIGN_BASED_ON' | translate"
+                    >
+                      <mat-radio-button value="departments">{{ 'DOCUMENTS_FORM.FIELDS.DEPARTMENTS' | translate }}</mat-radio-button>
+                      <mat-radio-button value="roles">{{ 'DOCUMENTS_FORM.FIELDS.ROLES' | translate }}</mat-radio-button>
+                    </mat-radio-group>
+                  </div>
+
+                  <ng-container *ngIf="selectedAssignment === 'departments'">
+                    <div class="tab-row toggle-row">
+                      <div class="tab-label">{{ 'DOCUMENTS_FORM.FIELDS.ALL_DEPARTMENTS' | translate }}</div>
+                      <mat-slide-toggle formControlName="allDepartments"></mat-slide-toggle>
+                    </div>
+                    <div class="tab-row">
+                      <mat-form-field appearance="outline" class="portal-field">
+                        <mat-label>{{ 'DOCUMENTS_FORM.FIELDS.DEPARTMENTS' | translate }}</mat-label>
+                        <mat-select formControlName="department" multiple [disabled]="documentForm.get('allDepartments')?.value">
+                          <mat-option
+                            *ngFor="let dept of departments"
+                            [value]="dept.department_id"
+                          >
+                            {{ dept.department_name }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                  </ng-container>
+
+                  <ng-container *ngIf="selectedAssignment === 'roles'">
+                    <div class="tab-row toggle-row">
+                      <div class="tab-label">{{ 'DOCUMENTS_FORM.FIELDS.ALL_ROLES' | translate }}</div>
+                      <mat-slide-toggle formControlName="allRoles"></mat-slide-toggle>
+                    </div>
+                    <div class="tab-row">
+                      <mat-form-field appearance="outline" class="portal-field">
+                        <mat-label>{{ 'DOCUMENTS_FORM.FIELDS.ROLES' | translate }}</mat-label>
+                        <mat-select formControlName="role" multiple [disabled]="documentForm.get('allRoles')?.value">
+                          <mat-option
+                            *ngFor="let role of roles"
+                            [value]="role.user_role_id"
+                          >
+                            {{ role.user_role_name }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                  </ng-container>
+                </div>
+              </mat-tab>
+
+              <mat-tab [label]="'DOCUMENTS_FORM.TABS.STATUS' | translate">
+                <div class="tab-content status-tab">
+                  <div class="tab-row toggle-row">
+                    <div class="tab-label">{{ 'COMMON.ACTIVE' | translate }}</div>
+                    <mat-slide-toggle formControlName="isActive"></mat-slide-toggle>
+                  </div>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+
+            <div class="form-actions">
+              <button mat-stroked-button type="button" (click)="onCancel()">{{ 'COMMON.CANCEL' | translate }}</button>
+              <button mat-flat-button color="primary" type="submit" [disabled]="documentForm.invalid">
+                {{ 'DOCUMENTS_FORM.ACTIONS.PUBLISH' | translate }}
+              </button>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="portal-summary">
+        <mat-card-content>
+          <div class="summary-header">{{ 'DOCUMENTS_FORM.SUMMARY.TITLE' | translate }}</div>
+          <div class="summary-block">
+            <div class="summary-title">{{ 'DOCUMENTS_FORM.SUMMARY.DETAILS' | translate }}</div>
+            <div class="summary-item">
+              <span class="summary-label">{{ 'DOCUMENTS_FORM.SUMMARY.TITLE_LABEL' | translate }}</span>
+              <span>{{ documentForm.get('documentTitle')?.value || '-' }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">{{ 'DOCUMENTS_FORM.SUMMARY.DESCRIPTION' | translate }}</span>
+              <span>{{ documentForm.get('documentDescription')?.value || '-' }}</span>
+            </div>
+          </div>
+
+          <div class="summary-block">
+            <div class="summary-title">{{ 'DOCUMENTS_FORM.SUMMARY.USERS' | translate }}</div>
+            <div class="summary-item" *ngIf="selectedAssignment === 'departments'">
+              <span class="summary-label">{{ 'DOCUMENTS_FORM.SUMMARY.BASED_ON' | translate }}</span>
+              <span>{{ 'DOCUMENTS_FORM.FIELDS.DEPARTMENTS' | translate }}</span>
+            </div>
+            <div class="summary-item" *ngIf="selectedAssignment === 'roles'">
+              <span class="summary-label">{{ 'DOCUMENTS_FORM.SUMMARY.BASED_ON' | translate }}</span>
+              <span>{{ 'DOCUMENTS_FORM.FIELDS.ROLES' | translate }}</span>
+            </div>
+            <div class="summary-item" *ngIf="selectedAssignment === 'departments'">
+              <span>{{ summaryDepartments }}</span>
+            </div>
+            <div class="summary-item" *ngIf="selectedAssignment === 'roles'">
+              <span>{{ summaryRoles }}</span>
+            </div>
+          </div>
+
+          <div class="summary-block">
+            <div class="summary-title">{{ 'DOCUMENTS_FORM.SUMMARY.CONTENT' | translate }}</div>
+            <div class="summary-item">
+              <span class="summary-label">{{ 'DOCUMENTS_FORM.SUMMARY.TYPE' | translate }}</span>
+              <span>{{ documentForm.get('fileType')?.value || '-' }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">{{ 'DOCUMENTS_FORM.SUMMARY.FILENAME' | translate }}</span>
+              <span>{{ selectedFileName || uploadedFileName || '-' }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">{{ 'DOCUMENTS_FORM.SUMMARY.STATUS' | translate }}</span>
+              <span>{{ documentForm.get('documentStatus')?.value === 'mandatory' ? ('DOCUMENTS_FORM.FIELDS.STATUS_MANDATORY' | translate) : ('DOCUMENTS_FORM.FIELDS.STATUS_INFORMATION' | translate) }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">{{ 'DOCUMENTS_FORM.SUMMARY.TAGS' | translate }}</span>
+              <span>{{ summaryTags }}</span>
+            </div>
+          </div>
+
+          <div class="summary-block">
+            <div class="summary-title">{{ 'DOCUMENTS_FORM.SUMMARY.STATUS' | translate }}</div>
+            <div class="summary-item status-row">
+              <span>{{ documentForm.get('isActive')?.value ? ('COMMON.ACTIVE' | translate) : ('COMMON.INACTIVE' | translate) }}</span>
+              <mat-icon color="primary" *ngIf="documentForm.get('isActive')?.value">check_circle</mat-icon>
+              <mat-icon color="warn" *ngIf="!documentForm.get('isActive')?.value">cancel</mat-icon>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</section>
